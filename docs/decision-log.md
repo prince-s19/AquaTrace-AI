@@ -72,11 +72,12 @@ Format: **ID · Date · Status · Topic · Decision & Reason · Source / Owner**
 - **Reason**: Prevents silent acceptance-test passes on wrong runtimes and avoids shell differences between Windows and Ubuntu CI.
 - **Owner**: Prince S (temporary — all roles, `DEC-008`).
 
-### `DEC-011` · 2026-12-30 · Active (blocking B1)
+### `DEC-011` · 2026-12-30 · Resolved (by `DEC-015`, `DEC-016`)
 - **Topic**: Lock files withheld until target runtimes are installed
 - **Decision**: Do not generate `requirements.lock` or `web/package-lock.json` on Python `3.10.10` or Node.js `v24.14.1`. Both lock files must be generated directly on Python `3.12` (with hashes, e.g., `pip-compile --generate-hashes`) and Node.js `v26.15.1` (`npm install --package-lock-only`) before running the fresh-clone acceptance test.
 - **Reason**: `pytest` has version-conditional dependencies (`exceptiongroup`, `tomli` when Python `< 3.11`), and Prince S directed not to lower pins or work around missing runtimes. B1 remains **not done** until both runtimes run the acceptance test.
 - **Owner**: Prince S (temporary — all roles, `DEC-008`).
+- **Resolution**: Resolved on `2026-12-30`; lock files generated on pinned runtimes (`DEC-016`) and fresh-clone acceptance test passed on commit `23c1ac5464f811e1bdacb2b4bb7ab6af8b36c3b1` (`pytest`: 2 passed, 0 failed, 0 skipped; `Vitest`: 1 passed, 0 failed, 0 skipped).
 
 ### `DEC-012` · 2026-12-30 · Approved
 - **Topic**: Local Git initialisation and `.gitignore` coverage

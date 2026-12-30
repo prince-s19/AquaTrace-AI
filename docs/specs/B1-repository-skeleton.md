@@ -1,6 +1,6 @@
 # B1 Specification — Repository Skeleton and Lock Files
 
-- **Status**: In progress — **blocked on missing runtimes (`Python 3.12` and `Node.js v26.15.1`)**; lock files and fresh-clone acceptance test pending. Not done.
+- **Status**: **Done** (`2026-12-30`) — acceptance test passed on fresh clone of commit `23c1ac5464f811e1bdacb2b4bb7ab6af8b36c3b1` (`Python 3.12.10`, `Node.js v26.15.1`). Cross-role review performed temporarily by Prince S (`DEC-008`).
 - **Build item**: B1 (`AGENT.md` Section 7; Blueprint v2.0 Section 20)
 - **Date drafted**: `2026-12-30`
 - **Owner**: Prince S (temporary — owns all three roles: data and modelling, frontend and map, platform and chat, pending the team's confirmation; `DEC-008`)
