@@ -12,6 +12,8 @@
 
 Define the versioned configuration files (`config/`) and the 24-site reference table (`data/reference/`) with strict schema validation, so that every study window, cloud threshold, lag window, model setting, risk threshold, evidence-grade rule, and coastal site coordinate has a documented reason and source before any data download begins (B3).
 
+B2 contains no data values. Site coordinates are approved inputs recorded with their source, not data. Thresholds are configuration, not data. Neither may be filled until `OQ-001` and `OQ-003` are approved, and both reference `DEC-018`.
+
 ---
 
 ## 2. Inputs

@@ -135,3 +135,23 @@ Format: **ID · Date · Status · Topic · Decision & Reason · Source / Owner**
 - **Topic**: GitHub remote repository and initial `main` commit scope
 - **Decision / Record**: Configured `origin` remote as `https://github.com/prince-s19/AquaTrace-AI.git` on branch `main` (verified empty before first push). Initial commit includes the 33 B1 skeleton, lock, CI, and documentation files (`AGENT.md`, `docs/AquaTrace_AI_Full_Project_Blueprint.pdf`, `docs/AquaTrace_AI_Project_Blueprint.docx`, `docs/blueprint-errata.md`, `docs/decision-log.md`, `docs/open-questions.md`, `docs/specs/B1-repository-skeleton.md`, `docs/specs/B8-models-and-validation.md`). Excludes `.venv/`, `web/node_modules/`, secrets, and `data/raw/*` contents.
 - **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-018` · 2026-12-30 · Approved
+- **Topic**: Real data only
+- **Decision**: Real data is preferred. Never use generated, simulated, mock, placeholder, or illustrative data for any model input, target, evaluation, chart, public output, or test fixture used as evidence.
+  - **What counts as real data**: A value downloaded from a named provider (Copernicus Data Space, Copernicus Climate Data Store for ERA5 and GloFAS, Copernicus Marine, USGS, India-WRIS, Global Runoff Data Centre, NOAA NCEI), or a field measurement taken under the approved protocol, with a provenance record (source address, retrieval timestamp, checksum, licence, product version).
+  - **Not allowed at any stage**:
+    - Random number generators in any data-producing code, including seasonal templates with noise.
+    - Hardcoded satellite, discharge, weather, or target values, including `"typical"` ranges.
+    - Zero or default values written in place of a failed download.
+    - Values copied from the prototype notebook, prototype CSVs, or earlier reports.
+    - Mock data used as model input or as public output.
+  - **Missing data**: Record missing site/date/variable entries as missing, with the reason, in the data-quality flags. Do not fill silently or interpolate silently. Any gap-filling method must be a documented, reviewed decision in this log, and the filled value must carry its own flag. The site is graded and displayed with that gap on the public map.
+  - **Test fixtures**: Small fixed fixture files are allowed only to verify code logic (for example, that a formula returns the expected output for a known input), labelled `"FIXTURE, NOT DATA"` in their file name and header. No test fixture may be used as evidence of a result, score, or model performance.
+- **Enforcement points**:
+  - **B3**: Every download must write a provenance record; a failed download is an error and stops the pipeline.
+  - **B3 onward**: A check fails the build if any data-producing file imports a random-number library or contains a hardcoded numeric array.
+  - **B8**: Every model run and every reported metric must list the real data files it used, by checksum.
+  - **B10 (release gate)**: Any value without a provenance record blocks release.
+- **Reason**: Eliminates the prototype's synthetic weather, hardcoded inputs, silent zero-fallbacks, and unverifiable metrics (`docs/prototype-audit.md`). Binding across all subsequent build items.
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).

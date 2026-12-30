@@ -33,7 +33,7 @@ May not claim:
 
 ## 3. Hard rules (never break these)
 
-1. **No simulated or invented data in any data-producing code.** No random generators in the pipeline. The pipeline must fail if one is introduced. Test fixtures are allowed only in the test suite and must be labelled as fixtures.
+1. **No simulated or invented data in any data-producing code (`DEC-018`).** Real data is preferred. Generated data is never allowed. No random generators in the pipeline. The pipeline must fail if one is introduced. Test fixtures are allowed only in the test suite and must be labelled as fixtures.
 2. **No hardcoded satellite or discharge values.** Every feature traces to a raw source with a provenance record. Discharge comes from GloFAS (Copernicus Climate Data Store), or from a documented gauge record.
 3. **Every constant has a reason.** Constants live in configuration with a comment and a source. An unexplained number is a defect.
 4. **Leakage audit gate.** No predictor may be a deterministic function of the target, or reconstruct it. The audit runs before training and again before release. A failing audit blocks release.
