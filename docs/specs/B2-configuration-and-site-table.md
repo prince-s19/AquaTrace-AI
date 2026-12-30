@@ -1,6 +1,6 @@
 # B2 Specification — Configuration and Site Table
 
-- **Status**: **Approved — specification only** (`2026-12-30`); placeholders unchanged (site coordinates and threshold values remain blank until confirmed). **Awaiting go-ahead before writing B2 code.**
+- **Status**: **In progress, pending site table and downgrade values** (`2026-12-30`) — schema validators, `config/thresholds.json` (`DEC-020`), pending `config/evidence_grades.json` (`DEC-021`), header-only `data/reference/sites.csv`, and `FIXTURE, NOT DATA` negative tests implemented and passing; **not done** until Prince S supplies the 24 approved site rows and `DEC-021` numeric downgrade thresholds.
 - **Build item**: B2 (`AGENT.md` Section 7; Blueprint v2.0 Section 20)
 - **Prerequisite**: `docs/prototype-audit.md` complete (`DEC-006`) — done `2026-12-30`; pending decisions `OQ-001`, `OQ-003`, `OQ-008`, and `OQ-011` resolved by Prince S before B2 implementation starts.
 - **Date drafted**: `2026-12-30`

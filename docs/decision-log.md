@@ -195,3 +195,15 @@ Format: **ID · Date · Status · Topic · Decision & Reason · Source / Owner**
 - **Topic**: `OQ-011` — Location of Word blueprint v1.0
 - **Decision**: **Option A** — moved `docs/AquaTrace_AI_Project_Blueprint.docx` to `docs/reference/AquaTrace_AI_Project_Blueprint.docx` in single move commit `079e44a`, updating links in `docs/blueprint-errata.md` and `DEC-002`. Kept untouched as a read-only source document.
 - **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-023` · 2026-12-30 · In progress (partial B2)
+- **Topic**: Partial B2 implementation — schema validators, `DEC-020` threshold lock, pending `DEC-021` / site table
+- **Decision / Record**:
+  - **Format & dependencies**: Implemented `config/schema.py` and `data/reference/schema.py` using Python `3.12` stdlib only (`json`, `csv`, `datetime`, `math`, `pathlib`) — **zero new dependencies**, keeping `pyproject.toml` and `requirements.lock` unchanged. Used JSON in `config/` so pending values are represented unambiguously as `null` with `status: "PENDING (DEC-021)"`.
+  - **Locked thresholds (`config/thresholds.json`)**: Recorded all `DEC-020` hard-gate and model-skill RQ values verbatim with `reason`, `source`, `file_classification: "team-approved research thresholds"`, and `locked_date: "2026-12-30"` (before any test score is viewed; exact commit hash reported on push and tracked on `main`).
+  - **Pending downgrade rules (`config/evidence_grades.json`)**: Qualitative Grade `A`/`B`/`C` definitions and `B_to_C` extrapolation rule recorded; `high_cloud_loss_downgrade_threshold_pct` and `small_river_discharge_check_downgrade_rule` left `null` / `PENDING (DEC-021)`.
+  - **Site table (`data/reference/sites.csv`, `data/reference/sites.schema.json`)**: Header row and schema only — **zero site rows** until Prince S supplies the 24 approved rows (`DEC-019`). Screening WGS84 bounds in the validator are set to latitude `[5.0, 24.5]`, longitude `[79.0, 93.0]` (excludes Arabian Sea sites such as prototype `Mumbai`); to be confirmed against the approved 24 rows when supplied.
+  - **Negative tests (`tests/test_b2_schema.py`, `tests/fixtures/FIXTURE_NOT_DATA_*.{json,csv}`)**: Six negative cases using synthetic fixtures explicitly labelled `FIXTURE, NOT DATA` in both filename and header (`DEC-018`), plus positive tests on `config/thresholds.json`, `config/evidence_grades.json`, and empty `data/reference/sites.csv`.
+  - **Verification**: `.venv\Scripts\python.exe ci/run_checks.py` exited `0` (`Python 3.12.10`, `Node.js v26.15.1`; `pytest`: `11 passed, 0 failed, 0 skipped`; `Vitest`: `1 passed, 0 failed, 0 skipped`).
+  - **Status**: B2 remains **in progress, pending site table and downgrade values**. Not done. B3 not started.
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).

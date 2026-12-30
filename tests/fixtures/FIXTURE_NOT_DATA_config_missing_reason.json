@@ -1,0 +1,9 @@
+{
+  "fixture_notice": "FIXTURE, NOT DATA — synthetic unit-test input only; never use as evidence or config.",
+  "constants": {
+    "example_constant": {
+      "value": 10,
+      "source": "FIXTURE, NOT DATA"
+    }
+  }
+}

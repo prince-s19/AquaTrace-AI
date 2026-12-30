@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0.0",
+  "file_classification": "team-approved research thresholds",
+  "locked_date": "2026-12-30",
+  "decision_ref": "DEC-020",
+  "lock_note": "Locked verbatim from DEC-020 before any test score is viewed. Do not alter values to improve a result (AGENT.md Section 11).",
+  "constants": {
+    "random_generators_in_data_code": {
+      "value": 0,
+      "group": "hard_gate",
+      "blocking": true,
+      "reason": "Prevent simulated or noisy template data in any data-producing pipeline stage.",
+      "source": "DEC-020 (OQ-003), DEC-018, AGENT.md Section 3 Rule 1"
+    },
+    "provenance_record_coverage_pct": {
+      "value": 100,
+      "group": "hard_gate",
+      "blocking": true,
+      "reason": "Every raw file must carry source URL, retrieval timestamp, checksum, licence, and product version.",
+      "source": "DEC-020 (OQ-003), DEC-018"
+    },
+    "hardcoded_satellite_or_discharge_values": {
+      "value": 0,
+      "group": "hard_gate",
+      "blocking": true,
+      "reason": "Prevent prototype-style hardcoded inputs or typical-range substitutions.",
+      "source": "DEC-020 (OQ-003), DEC-018, AGENT.md Section 3 Rule 2"
+    },
+    "leakage_audit_failures": {
+      "value": 0,
+      "group": "hard_gate",
+      "blocking": true,
+      "reason": "Block training and release if any predictor deterministically reconstructs the target.",
+      "source": "DEC-020 (OQ-003), AGENT.md Section 3 Rule 4"
+    },
+    "schema_and_invalid_input_checks_pct": {
+      "value": 100,
+      "group": "hard_gate",
+      "blocking": true,
+      "reason": "All valid records must pass schema checks and all invalid/out-of-range test inputs must be rejected.",
+      "source": "DEC-020 (OQ-003), Blueprint v2.0 Section 17"
+    },
+    "chatbot_numeric_error_rate_pct": {
+      "value": 0,
+      "group": "hard_gate",
+      "blocking": true,
+      "reason": "Tightened from draft 2% because the chatbot repeats numbers from the published results file; zero wrong figures allowed.",
+      "source": "DEC-020 (OQ-003), Blueprint v2.0 Section 14"
+    },
+    "chatbot_fabricated_citations_pct": {
+      "value": 0,
+      "group": "hard_gate",
+      "blocking": true,
+      "reason": "Every citation in a chat answer must exist in the verified results or methods record.",
+      "source": "DEC-020 (OQ-003), AGENT.md Section 3 Rule 10"
+    },
+    "chatbot_refusal_accuracy_pct_min": {
+      "value": 95,
+      "group": "hard_gate",
+      "blocking": true,
+      "reason": "Ensure reliable refusal of health, blame, safety, and out-of-scope questions in the B15 evaluation bank.",
+      "source": "DEC-020 (OQ-003), Blueprint v2.0 Section 14"
+    },
+    "wcag_2_1_aa_axe_failures": {
+      "value": 0,
+      "group": "hard_gate",
+      "blocking": true,
+      "reason": "Meet WCAG 2.1 level AA accessibility requirement across all public web pages.",
+      "source": "DEC-020 (OQ-003), AGENT.md Section 10"
+    },
+    "high_or_critical_security_findings_and_leaked_secrets": {
+      "value": 0,
+      "group": "hard_gate",
+      "blocking": true,
+      "reason": "Block release on any open high/critical vulnerability or any exposed secret.",
+      "source": "DEC-020 (OQ-003), AGENT.md Section 3 Rule 7, Blueprint v2.0 Section 15"
+    },
+    "rq1_spearman_rho_min": {
+      "value": 0.5,
+      "group": "model_skill_rq",
+      "blocking": false,
+      "reason": "Reference correlation benchmark between predicted score and in-situ measurement; reported with 95% site-bootstrap CI excluding 0, not a hard release block.",
+      "source": "DEC-020 (OQ-003), Word blueprint v1.0 Section 2 (RQ1)"
+    },
+    "rq1_bootstrap_ci_level_pct": {
+      "value": 95,
+      "group": "model_skill_rq",
+      "blocking": false,
+      "reason": "Confidence level for the site-level bootstrap interval evaluating RQ1 Spearman rho.",
+      "source": "DEC-020 (OQ-003), Word blueprint v1.0 Section 2 (RQ1)"
+    },
+    "rq1_ci_must_exclude_zero": {
+      "value": true,
+      "group": "model_skill_rq",
+      "blocking": false,
+      "reason": "Requires the 95% site-bootstrap interval for RQ1 to exclude 0 before claiming positive association.",
+      "source": "DEC-020 (OQ-003), Word blueprint v1.0 Section 2 (RQ1)"
+    },
+    "rq2_random_vs_spatial_gap_pct_threshold": {
+      "value": 20,
+      "group": "model_skill_rq",
+      "blocking": false,
+      "reason": "If random CV appears more than 20% better than spatial CV, state plainly that random validation is unsuitable.",
+      "source": "DEC-020 (OQ-003), Word blueprint v1.0 Section 2 (RQ2)"
+    },
+    "rq3_nominal_conformal_coverage_pct": {
+      "value": 90,
+      "group": "model_skill_rq",
+      "blocking": false,
+      "reason": "Target nominal coverage for conformal prediction intervals on held-out sites.",
+      "source": "DEC-020 (OQ-003), Word blueprint v1.0 Section 2 (RQ3)"
+    },
+    "rq3_empirical_coverage_low_pct": {
+      "value": 85,
+      "group": "model_skill_rq",
+      "blocking": false,
+      "reason": "Lower bound of reported empirical coverage band for nominal 90% conformal intervals under spatial holdout.",
+      "source": "DEC-020 (OQ-003), Word blueprint v1.0 Section 2 (RQ3)"
+    },
+    "rq3_empirical_coverage_high_pct": {
+      "value": 95,
+      "group": "model_skill_rq",
+      "blocking": false,
+      "reason": "Upper bound of reported empirical coverage band for nominal 90% conformal intervals under spatial holdout.",
+      "source": "DEC-020 (OQ-003), Word blueprint v1.0 Section 2 (RQ3)"
+    },
+    "rq4_scenario_direction_match_pct_min": {
+      "value": 90,
+      "group": "model_skill_rq",
+      "blocking": false,
+      "reason": "Expected share of site-scenario pairs where score rises with discharge; directional sanity check only, not causal proof.",
+      "source": "DEC-020 (OQ-003), Word blueprint v1.0 Section 2 (RQ4)"
+    },
+    "baseline_check_must_beat_climatology": {
+      "value": true,
+      "group": "model_skill_rq",
+      "blocking": false,
+      "reason": "XGBoost must beat the site-mean (climatology) baseline on spatial validation, or the result is flagged.",
+      "source": "DEC-020 (OQ-003), Word blueprint v1.0 Section 9.1"
+    }
+  }
+}

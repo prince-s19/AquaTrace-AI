@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AquaTrace AI Site Reference Table (B2 Schema)",
+  "description": "Schema only — zero site rows until Prince S supplies the 24 approved Bay of Bengal and Sundarbans sites (DEC-019 / OQ-001). Not real data.",
+  "required_columns": [
+    "site_id",
+    "name",
+    "stratum",
+    "latitude",
+    "longitude",
+    "buffer_km",
+    "nearest_gauge_or_glofas_cell",
+    "distance_to_cell_km",
+    "selection_reason",
+    "source",
+    "selection_date",
+    "verified_against_imagery"
+  ],
+  "strata_targets": {
+    "large_river_mouth": 6,
+    "estuary_or_creek": 6,
+    "mangrove_coast": 4,
+    "urban_open_coast": 4,
+    "rural_open_coast": 4
+  },
+  "coordinate_bounds_wgs84": {
+    "latitude_min": 5.0,
+    "latitude_max": 24.5,
+    "longitude_min": 79.0,
+    "longitude_max": 93.0,
+    "note": "Screening bounds for the Indian east coast and Sundarbans (excludes Arabian Sea). Confirm exact bounds when approving OQ-001 rows."
+  },
+  "field_rules": {
+    "site_id": "Unique non-empty stable identifier",
+    "name": "Non-empty site display name",
+    "stratum": "One of the five keys in strata_targets (Word blueprint v1.0 Section 5.1)",
+    "latitude": "Finite WGS84 decimal degrees within [5.0, 24.5]",
+    "longitude": "Finite WGS84 decimal degrees within [79.0, 93.0]",
+    "buffer_km": "Finite positive number (> 0)",
+    "nearest_gauge_or_glofas_cell": "Non-empty identifier of nearest gauge or GloFAS grid cell",
+    "distance_to_cell_km": "Finite number >= 0",
+    "selection_reason": "Non-empty justification for choosing this site",
+    "source": "Non-empty documented source reference",
+    "selection_date": "ISO date YYYY-MM-DD",
+    "verified_against_imagery": "Boolean literal: true or false"
+  }
+}

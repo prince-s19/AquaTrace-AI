@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "file_classification": "evidence-grade rules (downgrade thresholds PENDING)",
+  "updated_date": "2026-12-30",
+  "decision_ref": "DEC-021",
+  "constants": {
+    "grade_a_definition": {
+      "value": "Calibrated against in-situ field measurements",
+      "reason": "Highest evidence tier when local field measurements calibrate the score.",
+      "source": "DEC-021 (OQ-008), Word blueprint v1.0 Section 3 (C1)"
+    },
+    "grade_b_definition": {
+      "value": "Satellite and river discharge inputs only (no in-situ calibration)",
+      "reason": "Intermediate tier for proxy scores backed by validated satellite and discharge records without local field calibration.",
+      "source": "DEC-021 (OQ-008), Word blueprint v1.0 Section 3 (C1)"
+    },
+    "grade_c_definition": {
+      "value": "Extrapolation outside training range or downgraded due to input quality limits",
+      "reason": "Lowest tier alerting users to treat the score as indicative only with a plain-English reason shown beside the letter.",
+      "source": "DEC-021 (OQ-008), Blueprint v2.0 Section 13"
+    },
+    "extrapolation_downgrade_rule": {
+      "value": "B_to_C",
+      "reason": "Downgrade one step when a site extrapolates outside the training feature range.",
+      "source": "DEC-021 (OQ-008)"
+    },
+    "require_plain_english_reason": {
+      "value": true,
+      "reason": "Every evidence grade letter shown to users must carry a short plain-English reason.",
+      "source": "DEC-021 (OQ-008), AGENT.md Section 10"
+    },
+    "high_cloud_loss_downgrade_threshold_pct": {
+      "value": null,
+      "status": "PENDING (DEC-021)",
+      "reason": "Maximum acceptable cloud-loss percentage before downgrading a site one step (B to C). Left empty pending team confirmation.",
+      "source": "DEC-021 (OQ-008)"
+    },
+    "small_river_discharge_check_downgrade_rule": {
+      "value": null,
+      "status": "PENDING (DEC-021)",
+      "reason": "Criterion defining an unchecked small-river discharge that downgrades a site one step (B to C). Left empty pending team confirmation.",
+      "source": "DEC-021 (OQ-008)"
+    }
+  }
+}
