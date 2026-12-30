@@ -14,12 +14,12 @@ Format: **ID · Date · Status · Topic · Decision & Reason · Source / Owner**
 
 ### `DEC-002` · 2026-12-30 · Approved
 - **Topic**: Source of missing appendices and stratum rules
-- **Decision**: Use Word blueprint v1.0 (`AquaTrace_AI_Project_Blueprint.docx`, being copied by the team into `docs/reference/`) as the source for:
+- **Decision**: Use Word blueprint v1.0 (`docs/reference/AquaTrace_AI_Project_Blueprint.docx`) as the source for:
   - Section 5.1 stratum table (site selection rules),
   - Appendix B (result record fields),
   - Appendix C (reference verification status).
   Leave the 24-site list open until the team approves the sites against Section 5.1; do not invent stratum rules.
-- **Reason**: Blueprint v2.0 PDF omits Appendices B and C and the stratum table. Note: `docs/AquaTrace_AI_Project_Blueprint.docx` is currently present in `docs/` and will remain untouched until the team copies it into `docs/reference/`.
+- **Reason**: Blueprint v2.0 PDF omits Appendices B and C and the stratum table. Archived read-only at `docs/reference/AquaTrace_AI_Project_Blueprint.docx` (`DEC-022`).
 - **Owner**: Team decision.
 
 ### `DEC-003` · 2026-12-30 · Approved

@@ -28,13 +28,13 @@ Recorded: `2026-12-30` (linked decision-log entries: `DEC-001`, `DEC-002`, `DEC-
 
 | File | Section | Text | Note |
 |---|---|---|---|
-| `AGENT.md` | Section 3, Rule 10 | `"Use the status list in Appendix C of the blueprint."` | Appendix C is **not** in Blueprint v2.0 PDF (which ends at Appendix A). It lives in Word blueprint v1.0 (`Appendix C. Reference verification status`, p. 26). Migrate or update link once v1.0 is copied to `docs/reference/`. |
+| `AGENT.md` | Section 3, Rule 10 | `"Use the status list in Appendix C of the blueprint."` | Appendix C is **not** in Blueprint v2.0 PDF (which ends at Appendix A). It lives in Word blueprint v1.0 (`docs/reference/AquaTrace_AI_Project_Blueprint.docx`, `Appendix C. Reference verification status`, p. 26). |
 
 ---
 
 ## 3. Notes on Word blueprint v1.0 (`AquaTrace_AI_Project_Blueprint.docx`)
 
-The Word blueprint v1.0 is currently at `docs/AquaTrace_AI_Project_Blueprint.docx` (the team plans to copy/keep it in `docs/reference/`). It supplies:
+The Word blueprint v1.0 is archived at `docs/reference/AquaTrace_AI_Project_Blueprint.docx` (read-only source document, `OQ-011` / `DEC-022`). It supplies:
 - **Section 5.1 (p. 7)**: Stratum table (Large river mouths: 6, Estuaries and creeks: 6, Mangrove coast: 4, Urban open coast: 4, Rural open coast: 4; total: 24 sites).
 - **Section 15.1 (p. 17)**: Suggested team allocation table (kept intact in the source document; currently superseded temporarily by `DEC-008`, which assigns all three roles to Prince S).
 - **Appendix B (p. 25)**: Result record fields (`site_id`, `date`, `score`, `score_scale`, `interval_low`, `interval_high`, `coverage`, `category`, `category_margin`, `evidence_grade`, `target_level`, `scene_count`, `cloud_fraction`, `discharge_source`, `discharge_age_days`, `model_version`, `pipeline_version`, `attribution`, `data_card_url`).
