@@ -4,6 +4,17 @@ This file tracks unresolved scientific, operational, and design decisions. Propo
 
 Updated: `2026-12-30`
 
+## Pending decisions awaiting Prince S's approval (before B2 code)
+
+Do not decide any item below silently. Each full entry appears below with options, trade-offs, and a recommendation.
+
+| ID | Decision | Recommendation (for approval) | Blocks |
+|---|---|---|---|
+| `OQ-001` | Site list for the 24 coastal sites | **Option A** — select strictly from Word blueprint v1.0 Section 5.1 strata (`6/6/4/4/4`), verified against satellite imagery and GloFAS cells | B2 site table |
+| `OQ-003` | Research-question & integrity-gate thresholds (**DRAFT**) | **Option A** (hard blocking gates) for integrity/safety + **Option B** (reporting bands + pre-registered floors) for model-skill RQs | B2 `config/` lock |
+| `OQ-008` | Evidence-grade `A` / `B` / `C` criteria | **Option B** — combine v1.0 calibration tier with downgrade rules (extrapolation, cloud loss, unchecked small-river discharge) + reason text | B2 / B10 |
+| `OQ-011` | Location of Word blueprint v1.0 (`docs/` vs `docs/reference/`) | **Option A** — keep/copy canonical read-only copy in `docs/reference/` (matches `DEC-002` and `blueprint-errata.md`) | Repo hygiene |
+
 ---
 
 ## `OQ-001` · Site list for the 24 coastal sites
@@ -152,3 +163,16 @@ Updated: `2026-12-30`
 ## `OQ-010` · Additional team members
 - **Status**: Open (`DEC-008`).
 - **Detail**: Add further team members (names, registration numbers, roles). Awaiting instruction from Prince S.
+
+---
+
+## `OQ-011` · Location of Word blueprint v1.0 (`docs/` or `docs/reference/`)
+- **Needed by**: Before B2 starts
+- **Status**: Open — awaiting Prince S's decision.
+- **Context**: `DEC-002` noted that the team planned to copy Word blueprint v1.0 (`AquaTrace_AI_Project_Blueprint.docx`) into `docs/reference/`. Currently it is committed at `docs/AquaTrace_AI_Project_Blueprint.docx` (from commit `23c1ac5`).
+- **Options**:
+  - **Option A — Move/copy canonical source into `docs/reference/`**: Place `AquaTrace_AI_Project_Blueprint.docx` under `docs/reference/` and keep `docs/` for active working docs (`decision-log.md`, `open-questions.md`, `blueprint-errata.md`, `prototype-audit.md`, `specs/`). Update `docs/blueprint-errata.md` path links in the same commit.
+    - *Trade-off*: Cleaner separation between frozen source documents and active documentation; requires one small tracked move commit.
+  - **Option B — Keep it in `docs/`**: Leave `docs/AquaTrace_AI_Project_Blueprint.docx` where it already is and amend `DEC-002` / `blueprint-errata.md` to reference `docs/`.
+    - *Trade-off*: Zero file moves needed; mixes frozen v1.0 source docs alongside active v2.0 project docs.
+- **Recommendation**: **Option A** (`docs/reference/`), keeping it untouched as a read-only source document.
