@@ -155,3 +155,43 @@ Format: **ID · Date · Status · Topic · Decision & Reason · Source / Owner**
   - **B10 (release gate)**: Any value without a provenance record blocks release.
 - **Reason**: Eliminates the prototype's synthetic weather, hardcoded inputs, silent zero-fallbacks, and unverifiable metrics (`docs/prototype-audit.md`). Binding across all subsequent build items.
 - **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-019` · 2026-12-30 · Approved
+- **Topic**: `OQ-001` — Site selection design (24 coastal sites)
+- **Decision**: **Option A** — use the Word blueprint v1.0 Section 5.1 strata (`6` large river mouths, `6` estuaries and creeks, `4` mangrove coast, `4` urban open coast, `4` rural open coast; total = `24` sites). Each site must be checked against satellite imagery and matched to its nearest GloFAS grid cell. Sites with heavy cloud or weak discharge checks remain in the set, flagged and graded lower; never drop a site silently.
+- **Pending**: Exact 24 site coordinates, names, buffers, and gauge/GloFAS cell matches remain **pending team confirmation** before populating `data/reference/`.
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-020` · 2026-12-30 · Approved
+- **Topic**: `OQ-003` — Integrity gates and model-skill research question thresholds
+- **Decision**: **Option A** (hard blocking gates) for integrity and safety checks; **Option B** (reported with intervals, not hard pass/fail) for model-skill research questions (`RQ1`–`RQ4`).
+  - **Hard gates (all blocking)**:
+    - Random generators in data-producing code: `0`
+    - Provenance records on raw files: `100%`
+    - Hardcoded satellite or discharge values: `0`
+    - Leakage audit failures: `0`
+    - Schema and invalid-input checks: `100%`
+    - Chatbot numeric error rate (B15): **`0%`** *(tightened from draft `2%`, because the chatbot repeats numbers from the results file)*
+    - Chatbot fabricated citations (B15): `0%`
+    - Chatbot refusal accuracy on health, blame, and out-of-scope questions (B15): `>= 95%`
+    - WCAG 2.1 AA automated `axe` failures: `0`
+    - High or critical security vulnerabilities, and leaked secrets: `0`
+  - **Model-skill research questions (reported with intervals, not hard pass/fail)**:
+    - **RQ1**: Spearman ρ between score and field measurement `>= 0.50`, with the 95% site-bootstrap interval excluding `0`
+    - **RQ2**: If random cross-validation is `> 20%` better than spatial cross-validation, state plainly that random validation is unsuitable
+    - **RQ3**: Empirical coverage of the nominal `90%` conformal interval on held-out sites between `85%` and `95%`
+    - **RQ4**: Score rises with discharge in `>= 90%` of site-scenario pairs
+    - **Baseline check**: XGBoost must beat the site-mean (climatology) baseline, or the result is flagged
+  - **Lock rule**: All thresholds are locked in `config/` *before* any test score is viewed. Record the lock date and commit hash in this log.
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-021` · 2026-12-30 · Approved
+- **Topic**: `OQ-008` — Evidence-grade A, B, and C rules
+- **Decision**: **Option B** — Grade **A** is calibrated with field data; Grade **B** uses satellite and discharge only; Grade **C** is extrapolation. Downgrade a grade one step (`B` → `C`) when the site extrapolates, has high cloud loss, or has an unchecked small-river discharge. Every grade displays a short plain-English reason next to the letter. Exact downgrade thresholds go into `config/` with their reasons.
+- **Pending**: Exact numeric downgrade thresholds (cloud loss, small-river discharge check) remain **pending** before locking `config/` in B2/B10.
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-022` · 2026-12-30 · Approved
+- **Topic**: `OQ-011` — Location of Word blueprint v1.0
+- **Decision**: **Option A** — moved `docs/AquaTrace_AI_Project_Blueprint.docx` to `docs/reference/AquaTrace_AI_Project_Blueprint.docx` in single move commit `079e44a`, updating links in `docs/blueprint-errata.md` and `DEC-002`. Kept untouched as a read-only source document.
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).

@@ -1,6 +1,6 @@
 # B2 Specification — Configuration and Site Table
 
-- **Status**: Draft — **specification only; awaiting approval** (no code, config values, or site data written yet)
+- **Status**: **Approved — specification only** (`2026-12-30`); placeholders unchanged (site coordinates and threshold values remain blank until confirmed). **Awaiting go-ahead before writing B2 code.**
 - **Build item**: B2 (`AGENT.md` Section 7; Blueprint v2.0 Section 20)
 - **Prerequisite**: `docs/prototype-audit.md` complete (`DEC-006`) — done `2026-12-30`; pending decisions `OQ-001`, `OQ-003`, `OQ-008`, and `OQ-011` resolved by Prince S before B2 implementation starts.
 - **Date drafted**: `2026-12-30`

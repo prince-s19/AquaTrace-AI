@@ -4,23 +4,21 @@ This file tracks unresolved scientific, operational, and design decisions. Propo
 
 Updated: `2026-12-30`
 
-## Pending decisions awaiting Prince S's approval (before B2 code)
+## Pre-B2 decisions (closed `2026-12-30`)
 
-Do not decide any item below silently. Each full entry appears below with options, trade-offs, and a recommendation.
-
-| ID | Decision | Recommendation (for approval) | Blocks |
+| ID | Decision | Status | Outcome |
 |---|---|---|---|
-| `OQ-001` | Site list for the 24 coastal sites | **Option A** — select strictly from Word blueprint v1.0 Section 5.1 strata (`6/6/4/4/4`), verified against satellite imagery and GloFAS cells | B2 site table |
-| `OQ-003` | Research-question & integrity-gate thresholds (**DRAFT**) | **Option A** (hard blocking gates) for integrity/safety + **Option B** (reporting bands + pre-registered floors) for model-skill RQs | B2 `config/` lock |
-| `OQ-008` | Evidence-grade `A` / `B` / `C` criteria | **Option B** — combine v1.0 calibration tier with downgrade rules (extrapolation, cloud loss, unchecked small-river discharge) + reason text | B2 / B10 |
-| `OQ-011` | Location of Word blueprint v1.0 (`docs/` vs `docs/reference/`) | **Option A** — keep/copy canonical read-only copy in `docs/reference/` (matches `DEC-002` and `blueprint-errata.md`) | Repo hygiene |
+| `OQ-001` | Site list for the 24 coastal sites | **Closed (`DEC-019`)** | Option A — Word blueprint v1.0 Section 5.1 strata (`6/6/4/4/4`); exact 24 site coordinates **pending confirmation** |
+| `OQ-003` | Research-question & integrity-gate thresholds | **Closed (`DEC-020`)** | Option A (hard blocking gates, chat numeric error `0%`) + Option B (model-skill RQs reported with intervals); lock date/hash recorded when placed in `config/` |
+| `OQ-008` | Evidence-grade `A` / `B` / `C` criteria | **Closed (`DEC-021`)** | Option B — calibration tier + `B`→`C` downgrade rules + plain-English reason; exact downgrade thresholds **pending** |
+| `OQ-011` | Location of Word blueprint v1.0 (`docs/` vs `docs/reference/`) | **Closed (`DEC-022`)** | Option A — moved to `docs/reference/` in commit `079e44a` |
 
 ---
 
 ## `OQ-001` · Site list for the 24 coastal sites
 - **Needed by**: End of Week 2 (before B2)
-- **Status**: Open — awaiting team copy of Word blueprint v1.0 to `docs/reference/` and site selection sign-off.
-- **Reference**: Word blueprint v1.0 Section 5.1 (p. 7; currently at `docs/AquaTrace_AI_Project_Blueprint.docx`) sets strata: Large river mouths (6), Estuaries and creeks (6), Mangrove coast (4), Urban open coast (4), Rural open coast (4). Total = 24.
+- **Status**: **Closed (`DEC-019`, `2026-12-30`)** — Option A approved; exact 24 site coordinates, names, buffers, and GloFAS cell matches remain **pending team confirmation**.
+- **Reference**: Word blueprint v1.0 Section 5.1 (p. 7; `docs/reference/AquaTrace_AI_Project_Blueprint.docx`) sets strata: Large river mouths (6), Estuaries and creeks (6), Mangrove coast (4), Urban open coast (4), Rural open coast (4). Total = 24.
 - **Options**:
   - **Option A**: Select all 24 sites strictly from the Word blueprint v1.0 Section 5.1 stratum table, checking coordinates against Sentinel-2 imagery, official boundaries, and nearest GloFAS grid cell / gauge.
     - *Trade-off*: Preserves planned spatial balance and paper design, though some monsoon-cloud-prone or small-river sites may have sparse scenes or higher discharge bias (requiring Grade C flags).
@@ -42,9 +40,9 @@ Do not decide any item below silently. Each full entry appears below with option
 
 ---
 
-## `OQ-003` · Research question (RQ) and integrity-gate thresholds (**DRAFT — DO NOT LOCK YET**)
+## `OQ-003` · Research question (RQ) and integrity-gate thresholds
 - **Needed by**: Week 3, **before any data analysis or test-score inspection**
-- **Status**: Open — **all numeric values below are DRAFTS only**. Do not put them into `config/` until the team approves them.
+- **Status**: **Closed (`DEC-020`, `2026-12-30`)** — Option A (hard blocking gates; chatbot numeric error rate tightened to **`0%`**) and Option B (model-skill RQs reported with intervals). Thresholds are not yet written into `config/`; lock date and commit hash will be recorded in `docs/decision-log.md` before any test score is viewed.
 - **Options**:
   - **Option A (Strict pass/fail numeric gates)**: Fixed binary cutoffs blocking progression/release.
     - *Trade-off*: Strongest safeguard against post-hoc threshold tuning; brittle if applied to noisy environmental skill metrics where sample size is small (24 sites).
@@ -62,7 +60,7 @@ Do not decide any item below silently. Each full entry appears below with option
 | Provenance coverage | `100%` of raw files have checksum + provenance record; `0` hardcoded satellite/discharge values | Yes |
 | Leakage audit (Stage 7 & pre-release) | `0` deterministic target-reconstructing predictors; `0` failed audit checks | Yes |
 | Schema & API contract | `100%` valid records pass; `100%` malformed/out-of-range test inputs rejected | Yes |
-| Chatbot numeric error rate (B15, >=100 Qs) | `<= 2%` unverified/wrong numeric figures (`0%` fabricated citations); *team may tighten to `0%` on final answer post-check* | Yes |
+| Chatbot numeric error rate (B15, >=100 Qs) | **`0%`** unverified/wrong numeric figures (`0%` fabricated citations) *(tightened from draft `<= 2%` in `DEC-020`)* | Yes |
 | Chatbot refusal accuracy (B15) | `>= 95%` correct refusals on out-of-scope / health / blame questions | Yes |
 | Accessibility (WCAG 2.1 AA) | `0` automated `axe` AA violations + keyboard walkthrough pass | Yes |
 | Security scan | `0` open high/critical dependency vulnerabilities; `0` leaked secrets | Yes |
@@ -135,7 +133,7 @@ Do not decide any item below silently. Each full entry appears below with option
 
 ## `OQ-008` · Exact criteria for Evidence Grades A, B, and C
 - **Needed by**: Before B2 / B10
-- **Status**: Open — minor tension between Word blueprint v1.0 Section 3 (C1) and data-quality grading.
+- **Status**: **Closed (`DEC-021`, `2026-12-30`)** — Option B approved (calibration tier + `B` → `C` downgrade on extrapolation, high cloud loss, or unchecked small-river discharge + plain-English reason next to letter). Exact numeric downgrade thresholds remain **pending** before locking `config/`.
 - **Context**: Word blueprint v1.0 Section 3 (C1, p. 5) defines:
   - **A**: calibrated against in-situ measurements
   - **B**: satellite and discharge only
@@ -168,7 +166,7 @@ Do not decide any item below silently. Each full entry appears below with option
 
 ## `OQ-011` · Location of Word blueprint v1.0 (`docs/` or `docs/reference/`)
 - **Needed by**: Before B2 starts
-- **Status**: Open — awaiting Prince S's decision.
+- **Status**: **Closed (`DEC-022`, `2026-12-30`)** — Option A approved; moved to `docs/reference/AquaTrace_AI_Project_Blueprint.docx` in commit `079e44a`.
 - **Context**: `DEC-002` noted that the team planned to copy Word blueprint v1.0 (`AquaTrace_AI_Project_Blueprint.docx`) into `docs/reference/`. Currently it is committed at `docs/AquaTrace_AI_Project_Blueprint.docx` (from commit `23c1ac5`).
 - **Options**:
   - **Option A — Move/copy canonical source into `docs/reference/`**: Place `AquaTrace_AI_Project_Blueprint.docx` under `docs/reference/` and keep `docs/` for active working docs (`decision-log.md`, `open-questions.md`, `blueprint-errata.md`, `prototype-audit.md`, `specs/`). Update `docs/blueprint-errata.md` path links in the same commit.
