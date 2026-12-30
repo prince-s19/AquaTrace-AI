@@ -1,0 +1,136 @@
+# Decision Log — AquaTrace AI: Ocean Edition
+
+Every design choice, parameter choice, policy resolution, and deviation from the blueprint is recorded here with its date and reason.
+
+Format: **ID · Date · Status · Topic · Decision & Reason · Source / Owner**
+
+---
+
+### `DEC-001` · 2026-12-30 · Approved
+- **Topic**: Wording — replace `"live map"` with `"Coastal risk map"`
+- **Decision**: Adopt `AGENT.md` Section 2 over Blueprint v2.0 Section 13 / Figure 8 and Word blueprint v1.0. Replace `"live map"` with `"Coastal risk map"` everywhere in user-facing text, specs, and docs. Display `"Updated daily"` or `"Updated weekly"` matching the actual scheduled workflow. Do not edit the PDF blueprint yet; track all affected lines in `docs/blueprint-errata.md`.
+- **Reason**: Scheduled snapshots are not live streams; calling them `"live"` overstates freshness.
+- **Owner**: Team decision (Product Designer review).
+
+### `DEC-002` · 2026-12-30 · Approved
+- **Topic**: Source of missing appendices and stratum rules
+- **Decision**: Use Word blueprint v1.0 (`AquaTrace_AI_Project_Blueprint.docx`, being copied by the team into `docs/reference/`) as the source for:
+  - Section 5.1 stratum table (site selection rules),
+  - Appendix B (result record fields),
+  - Appendix C (reference verification status).
+  Leave the 24-site list open until the team approves the sites against Section 5.1; do not invent stratum rules.
+- **Reason**: Blueprint v2.0 PDF omits Appendices B and C and the stratum table. Note: `docs/AquaTrace_AI_Project_Blueprint.docx` is currently present in `docs/` and will remain untouched until the team copies it into `docs/reference/`.
+- **Owner**: Team decision.
+
+### `DEC-003` · 2026-12-30 · Approved
+- **Topic**: Folder policy exception for `.github/workflows/`
+- **Decision**: Permit `.github/` as the single top-level exception to `AGENT.md` Section 5. Keep GitHub Actions workflow YAML files in `.github/workflows/` as thin wrappers that call scripts inside `ci/`. `AGENT.md` Section 5 amended accordingly.
+- **Reason**: GitHub Actions only executes workflow files located in `.github/workflows/`.
+- **Owner**: Team decision (Full-Stack Developer).
+
+### `DEC-004` · 2026-12-30 · Approved
+- **Topic**: Python version pin
+- **Decision**: Pin Python **`3.12`** in B1's repository configuration and lock file (within `AGENT.md` Section 6's `"Python 3.11 or later"` rule).
+- **Reason**: Resolves the prototype's version mismatch (`3.10` in paper vs `3.13` in run) and aligns with broad geospatial/ML wheel compatibility.
+- **Note**: Local workstation currently has Python `3.10.10`; Python `3.12` must be installed to execute B1's acceptance test locally.
+- **Owner**: Team decision.
+
+### `DEC-005` · 2026-12-30 · Approved
+- **Topic**: Node.js version pin (Active LTS)
+- **Decision**: Pin Node.js **`v26.15.1`** (Active LTS, codename `Lithium`, released `2026-12-17`) in B1's Node version file, `web/package.json`, and lock file. Verified directly against `https://nodejs.org/dist/index.json` on `2026-12-30`. (Previous Maintenance LTS line is `v24.24.0`, codename `Krypton`, released `2026-12-07`.)
+- **Reason**: Team directed use of the current Active LTS release confirmed on `nodejs.org`.
+- **Note**: Local workstation currently has Node.js `v24.14.1`; `v26.15.1` must be installed (or run in CI/nvm) for exact parity during B1 verification.
+- **Owner**: Team decision (verified by Full-Stack Developer).
+
+### `DEC-006` · 2026-12-30 · Approved
+- **Topic**: Prototype data isolation and audit timing
+- **Decision**: Do not import any prototype code or data into the repository. Run the three prototype audit checks read-only from a folder outside the repository and record findings in `docs/prototype-audit.md`. The audit must be completed **before B2 starts**.
+- **Reason**: Prevents contaminating the clean rebuild with hardcoded values, synthetic noise, or target-leaking features (`AGENT.md` Sections 4 and 11).
+- **Owner**: Team decision (AI/ML Engineer).
+
+### `DEC-007` · 2026-12-30 · Approved (process rule)
+- **Topic**: Deferral of chat model selection
+- **Decision**: Do not hardcode any Gemini model identifier in B1. Confirm the active Gemini model name and free-tier quota/data terms on release day (Week 10 / B14) and record them here before enabling chat.
+- **Reason**: Free-tier limits and model deprecations change over time.
+- **Owner**: Team decision (Full-Stack Developer).
+
+### `DEC-008` · 2026-12-30 · Approved
+- **Topic**: Team membership and temporary role assignment
+- **Decision**: Team membership is limited to Prince S until the team confirms additional members. All role owners are set to Prince S. Revisit only on instruction from the team. All three roles (data and modelling, frontend and map, platform and chat) are temporarily assigned to Prince S, pending the team's confirmation.
+- **Reason**: Reflects current active team composition without modifying source documents (Word blueprint v1.0 / PDF blueprint v2.0).
+- **Owner**: Prince S.
+
+### `DEC-009` · 2026-12-30 · Approved
+- **Topic**: B1 dependency scope and exact manifest pins
+- **Decision**: Lock base test tooling only in B1: `pytest==9.2.0` (verified on PyPI, `requires_python >=3.10`) in `pyproject.toml`, and `vitest: 5.1.2` (verified on npm registry, engines `^22.12.0 || ^24.0.0 || >=26.0.0`) in `web/package.json` with `"engines": { "node": "26.15.1" }`. Larger pipeline/ML/web dependencies are added per build item.
+- **Reason**: Approved by Prince S for B1 to keep the skeleton minimal and auditable.
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-010` · 2026-12-30 · Approved
+- **Topic**: Cross-platform CI runner (`ci/run_checks.py`) and strict runtime check
+- **Decision**: Implement the `ci/` script in Python (`ci/run_checks.py`) instead of a bash-only `.sh` file so both Windows PowerShell and Linux GitHub Actions run the same script. The script checks Python `3.12.x` and Node.js `v26.15.1` before running `pytest` and `npm --prefix web test`, exiting with code `2` if either runtime mismatches.
+- **Reason**: Prevents silent acceptance-test passes on wrong runtimes and avoids shell differences between Windows and Ubuntu CI.
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-011` · 2026-12-30 · Active (blocking B1)
+- **Topic**: Lock files withheld until target runtimes are installed
+- **Decision**: Do not generate `requirements.lock` or `web/package-lock.json` on Python `3.10.10` or Node.js `v24.14.1`. Both lock files must be generated directly on Python `3.12` (with hashes, e.g., `pip-compile --generate-hashes`) and Node.js `v26.15.1` (`npm install --package-lock-only`) before running the fresh-clone acceptance test.
+- **Reason**: `pytest` has version-conditional dependencies (`exceptiongroup`, `tomli` when Python `< 3.11`), and Prince S directed not to lower pins or work around missing runtimes. B1 remains **not done** until both runtimes run the acceptance test.
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-012` · 2026-12-30 · Approved
+- **Topic**: Local Git initialisation and `.gitignore` coverage
+- **Decision**: Initialise the repository locally with `git init -b main` and ignore secrets (`.env`, `.env.*`, `!.env.example`, `*.pem`, `*.key`, `*credentials*.json`, `*service-account*.json`, `.cdsapirc`), raw binaries (`data/raw/*` except `README.md`), model weights (`*.pkl`, `*.pickle`, `*.joblib`, `*.onnx`, `*.ubj`, `*.pt`, `*.pth`, `*.h5`, `*.safetensors`), and Python/Node build caches.
+- **Reason**: Enables `git check-ignore` verification in B1 and prevents accidental secret or raw-file commits.
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-013` · 2026-12-30 · Approved
+- **Topic**: Training location rule — Google Colab only (enforced at B8, not B1)
+- **Decision**: Model training runs **only in Google Colab**. It never runs on the local machine, in the CI runner, or in the scoring service.
+  1. **Local machine**: Allowed for code editing, linting, unit tests, and checks that load a saved model without training it. Not allowed: fitting, tuning, cross-validation, or any run that writes a trained model artefact.
+  2. **Google Colab (sole training environment)**: Every training run must (a) pull the repository at a named commit and record that commit hash in the run record, (b) import its logic from the repository rather than notebook cells, (c) write the trained model, leakage audit output, and run record to the Hugging Face Hub or `release/` with the commit hash, and (d) leave no training logic that exists only inside the notebook.
+  3. **CI and scoring service**: Load a versioned model artefact and never train. Any CI job that attempts to fit a model must fail.
+  4. **Scheduled refresh (B13)**: Runs scoring and release stages only. Retraining is a manual Colab run approved by Prince S and recorded as a new model version.
+- **Enforcement method (to implement at B8, NOT in B1)**:
+  - Add a static check in `ci/` that fails if any file in `pipeline/` or `models/` calls a fitting function (e.g., `.fit(`, `.fit_predict(`, `.fit_transform(` on model estimators / tuning or CV helpers — exact allowlist/AST rule defined in B8 spec) outside a file explicitly marked as a Colab entry point.
+  - Add a metadata check verifying every released model artefact has an accompanying run record naming the **Colab session**, **commit hash**, and **data window**.
+- **Scope note**: B1 remains a scaffold with no model code or B8 checks. Both checks are recorded as required acceptance checks in `docs/specs/B8-models-and-validation.md`.
+- **Reason**: Ensures reproducible, commit-tracked training without local hardware drift, accidental CI/service training, or unlogged notebook logic.
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-014` · 2026-12-30 · Active (partial — Node.js needs UAC)
+- **Topic**: Local runtime installation for pinned versions (`DEC-004`, `DEC-005`)
+- **Decision / Record**:
+  - **Python `3.12.10`** — **Installed** via `winget` (`Python.Python.3.12`, `--exact --source winget --scope user`, exit code `0`). Verified `py -3.12 --version` → `Python 3.12.10` (`exit 0`). Python `3.10` preserved (`py -0p` lists both `3.12 *` and `3.10`). Fresh registry User `PATH` places `Python312\Scripts\` and `Python312\` before `Python310\`; Antigravity restart required to reload `PATH`.
+  - **Node.js `v26.15.1`** — **Pending elevated install**. `winget install --id OpenJS.NodeJS --version 26.15.1 --exact` returned `No version found matching: 26.15.1` (exit `-1978335209`). Downloaded `node-v26.15.1-x64.msi` from `https://nodejs.org/dist/v26.15.1/` and verified SHA256 against `SHASUMS256.txt`: `23756b66f3818ec4a8eeb205eb7088c9559b126444cb1f63351bbe9dce78ff82` (`MATCH=True`). Silent non-elevated `msiexec /qn` failed with exit code `1603` (`Error 1730`: Administrator privileges required to replace existing per-machine Node.js `v24.14.1` in `C:\Program Files\nodejs\`). No uninstall or `PATH` edit was performed.
+- **Pins unchanged**: Python `3.12`, Node.js `v26.15.1`.
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).
+- **Update**: Superseded in part by `DEC-015`.
+
+### `DEC-015` · 2026-12-30 · Approved
+- **Topic**: Verified pinned runtimes on local Windows workstation
+- **Decision / Record**: Prince S verified the pinned runtimes in a fresh terminal after completing the elevated Node.js `v26.15.1` MSI install and restarting Antigravity:
+  - `py -3.12 --version` → `Python 3.12.10`
+  - `node --version` → `v26.15.1`
+  - `npm --version` → `11.21.3`
+  - `where node` → `C:\Program Files\nodejs\node.exe`
+  Confirmed again from the project folder before B1 lock generation (`where.exe python` resolves `Python312\python.exe` first, with `Python310\python.exe` preserved second).
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-016` · 2026-12-30 · Approved
+- **Topic**: B1 lock-file generation commands and resolved versions
+- **Decision / Record**:
+  - **Python lock file (`requirements.lock`)** — generated on `Python 3.12.10` using `pip-tools` installed in an isolated scratch venv outside the repo (so `.venv` contains only locked test tooling):
+    - Command: `pip-compile --generate-hashes --strip-extras --no-emit-index-url --extra=dev pyproject.toml -o requirements.lock`
+    - Strict install check into project `.venv`: `.venv\Scripts\python.exe -m pip install --require-hashes --no-deps -r requirements.lock` (`exit 0`)
+    - Resolved versions (all with SHA256 hashes): `colorama==0.4.6`, `iniconfig==2.3.1`, `packaging==26.4`, `pluggy==1.7.0`, `pygments==2.21.1`, `pytest==9.2.0`.
+    - Note: `pip-compile` on Windows records `colorama==0.4.6` without the `sys_platform == "win32"` marker; it is a pure-Python `py2.py3-none-any` wheel with both wheel and sdist hashes included, so Linux CI installs cleanly too.
+  - **Web lock file (`web/package-lock.json`)** — generated on `Node.js v26.15.1` / `npm 11.21.3`:
+    - Command: `npm --prefix web install` (`exit 0`)
+    - Result: `vitest@5.1.2` + transitive dev dependencies (`added 36 packages, audited 37 packages, found 0 vulnerabilities`).
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-017` · 2026-12-30 · Approved
+- **Topic**: GitHub remote repository and initial `main` commit scope
+- **Decision / Record**: Configured `origin` remote as `https://github.com/prince-s19/AquaTrace-AI.git` on branch `main` (verified empty before first push). Initial commit includes the 33 B1 skeleton, lock, CI, and documentation files (`AGENT.md`, `docs/AquaTrace_AI_Full_Project_Blueprint.pdf`, `docs/AquaTrace_AI_Project_Blueprint.docx`, `docs/blueprint-errata.md`, `docs/decision-log.md`, `docs/open-questions.md`, `docs/specs/B1-repository-skeleton.md`, `docs/specs/B8-models-and-validation.md`). Excludes `.venv/`, `web/node_modules/`, secrets, and `data/raw/*` contents.
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).

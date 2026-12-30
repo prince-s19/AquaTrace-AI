@@ -1,0 +1,16 @@
+{
+  "name": "aquatrace-ai-web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AquaTrace AI: Ocean Edition — web workspace shell (B1 skeleton, test tooling only).",
+  "engines": {
+    "node": "26.15.1"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "5.1.2"
+  }
+}

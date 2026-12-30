@@ -1,0 +1,17 @@
+[project]
+name = "aquatrace-ai"
+version = "0.0.0"
+description = "AquaTrace AI: Ocean Edition — reproducible coastal microplastic risk screening repository (B1 skeleton)."
+# Pinned per DEC-004 (AGENT.md permits Python 3.11 or later).
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[project.optional-dependencies]
+# B1 pins base test tooling only; larger dependencies are added per build item.
+dev = [
+  "pytest==9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
