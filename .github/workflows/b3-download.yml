@@ -32,7 +32,7 @@ jobs:
 
       - name: Execute B3 downloader via ci/ script
         env:
-          CDSAPI_URL: ${{ secrets.CDSAPI_URL }}
+          CDSAPI_URL: https://cds.climate.copernicus.eu/api
           CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
           EWDSAPI_URL: https://ewds.climate.copernicus.eu/api
           CDSE_CLIENT_ID: ${{ secrets.CDSE_CLIENT_ID }}

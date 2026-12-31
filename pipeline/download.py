@@ -301,7 +301,8 @@ def default_provider_fetch(req: DownloadRequest, temp_path: Path) -> None:
     Reads credentials strictly from environment variables (never printed or logged).
     """
     if req.provider in ("cds_era5", "ewds_glofas"):
-        if not os.environ.get("CDSAPI_KEY"):
+        api_key = os.environ.get("CDSAPI_KEY", "").strip()
+        if not api_key:
             raise RuntimeError("Missing CDSAPI_KEY environment variable (H3).")
         try:
             import cdsapi  # type: ignore[import-not-found]
@@ -310,10 +311,10 @@ def default_provider_fetch(req: DownloadRequest, temp_path: Path) -> None:
                 "cdsapi is not installed; install from requirements.lock."
             ) from exc
         if req.provider == "ewds_glofas":
-            url = os.environ.get("EWDSAPI_URL", "https://ewds.climate.copernicus.eu/api")
+            url = "https://ewds.climate.copernicus.eu/api"
         else:
-            url = os.environ.get("CDSAPI_URL", "https://cds.climate.copernicus.eu/api")
-        client = cdsapi.Client(url=url, key=os.environ["CDSAPI_KEY"])
+            url = "https://cds.climate.copernicus.eu/api"
+        client = cdsapi.Client(url=url, key=api_key)
         client.retrieve(req.product_name, req.parameters, str(temp_path))
         return
 
