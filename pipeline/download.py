@@ -25,7 +25,7 @@ from pipeline.provenance import (
 )
 
 CDS_ERA5_URL = "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means"
-CDS_GLOFAS_URL = "https://cds.climate.copernicus.eu/datasets/cems-glofas-historical"
+EWDS_GLOFAS_URL = "https://ewds.climate.copernicus.eu/datasets/cems-glofas-historical"
 CDSE_STAC_URL = "https://catalogue.dataspace.copernicus.eu/stac"
 GAUGE_PORTAL_URL = "https://indiawris.gov.in/"
 
@@ -87,11 +87,11 @@ def build_download_plan(
         plan.append(
             DownloadRequest(
                 request_id=f"{site_id}_glofas_{start_date}_{end_date}",
-                provider="cds_glofas",
-                source_url=CDS_GLOFAS_URL,
+                provider="ewds_glofas",
+                source_url=EWDS_GLOFAS_URL,
                 product_name="cems-glofas-historical",
                 product_version="GloFAS v4",
-                licence_and_attribution="Copernicus Emergency Management Service (CEMS licence)",
+                licence_and_attribution="Copernicus Emergency Management Service (CEMS-FLOODS licence)",
                 target_rel_path=f"glofas/{site_id}_{start_date}_{end_date}.nc",
                 parameters={
                     "site_id": site_id,
@@ -169,7 +169,7 @@ def default_provider_fetch(req: DownloadRequest, temp_path: Path) -> None:
     Requires H3 credentials in environment variables and optional provider
     libraries (cdsapi / pystac-client) hash-locked before real downloads run.
     """
-    if req.provider in ("cds_era5", "cds_glofas"):
+    if req.provider in ("cds_era5", "ewds_glofas"):
         if not os.environ.get("CDSAPI_KEY"):
             raise RuntimeError("Missing CDSAPI_KEY environment variable (H3).")
         try:
@@ -178,7 +178,11 @@ def default_provider_fetch(req: DownloadRequest, temp_path: Path) -> None:
             raise RuntimeError(
                 "cdsapi is not installed; add and lock it in requirements.lock before real downloads."
             ) from exc
-        client = cdsapi.Client()
+        if req.provider == "ewds_glofas":
+            url = os.environ.get("EWDSAPI_URL", "https://ewds.climate.copernicus.eu/api")
+        else:
+            url = os.environ.get("CDSAPI_URL", "https://cds.climate.copernicus.eu/api")
+        client = cdsapi.Client(url=url, key=os.environ["CDSAPI_KEY"])
         client.retrieve(req.product_name, req.parameters, str(temp_path))
         return
 
