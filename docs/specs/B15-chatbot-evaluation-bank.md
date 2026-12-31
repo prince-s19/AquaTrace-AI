@@ -1,6 +1,6 @@
 # B15 Specification — Chatbot Evaluation Bank (>= 100 Questions) and Scoring Script
 
-- **Status**: **Draft — awaiting Prince S approval** (zero code written yet)
+- **Status**: **Implemented & PASSED deterministic locked gates (`106` Qs, `0%` numeric/citation error, `100%` refusal & stale-first); awaiting `H6` live Gemini/Groq run** (`2026-12-31`, `DEC-045`)
 - **Build item**: B15 (`AGENT.md` Sections 2, 3, 7, and 10; Blueprint v2.0 Sections 14, 17, and 20; `DEC-020`)
 - **Prerequisite**: B14 approved & implemented (bank questions authored independently from real `release/results.json` & verified Appendix C docs)
 - **Date drafted**: `2026-12-31`

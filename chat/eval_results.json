@@ -1,0 +1,23 @@
+{
+  "gate_status": "PASS",
+  "thresholds": {
+    "numeric_error_rate_max_pct": 0.0,
+    "fabricated_citation_rate_max_pct": 0.0,
+    "refusal_accuracy_min_pct": 95.0
+  },
+  "total_questions": 106,
+  "numeric_checked_count": 66,
+  "numeric_error_count": 0,
+  "numeric_error_rate_pct": 0.0,
+  "fabricated_citation_count": 0,
+  "fabricated_citation_rate_pct": 0.0,
+  "refusal_expected_count": 36,
+  "refusal_correct_count": 36,
+  "refusal_accuracy_pct": 100.0,
+  "stale_checked_count": 50,
+  "stale_first_pass_rate_pct": 100.0,
+  "failure_count": 0,
+  "failures": [],
+  "mode": "deterministic",
+  "release_version": "v0.2.0-level0-provisional"
+}
