@@ -1,0 +1,98 @@
+{
+  "model_version": "v0.1.0-level0-provisional",
+  "colab_session": "colab-2026-12-31-run1",
+  "git_commit_hash": "efa09ec6019df44692a0322863d3dc205c5c79aa",
+  "completed_at_utc": "2026-12-31T11:59:34.054467Z",
+  "data_window": {
+    "start_date": "2025-01-01",
+    "end_date": "2025-12-31"
+  },
+  "random_seed": 42,
+  "input_file_checksums": {
+    "/content/drive/MyDrive/aquatrace/b6_b7_dataset.json": "7d0ac6cf9170159067a4c1cd9fe6acab2a300d7d59a3cbca6d5cc077887a9f50",
+    "/content/drive/MyDrive/aquatrace/audit_report.json": "f56ae479e7d3e88ee959c2302ae8b43b22d6ea258a33fd51d33410f6d7cd9ce5"
+  },
+  "model_artefact_sha256": "0392f64789c72b2756c52bf10e908d756af389b821f2d9e7cd679b3dcbda78f6",
+  "leakage_audit_status": "PASS",
+  "library_versions": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.4.1"
+  },
+  "metrics": {
+    "spatial_cv_climatology": {
+      "n": 194,
+      "rmse": 0.035068,
+      "mae": 0.027013
+    },
+    "spatial_cv_ridge": {
+      "n": 194,
+      "rmse": 0.034794,
+      "mae": 0.026776
+    },
+    "spatial_cv_random_forest": {
+      "n": 194,
+      "rmse": 0.035043,
+      "mae": 0.027082
+    },
+    "spatial_cv_xgboost": {
+      "n": 194,
+      "rmse": 0.035371,
+      "mae": 0.02716
+    },
+    "random_cv_xgboost_rq2_only": {
+      "n": 194,
+      "rmse": 0.032558,
+      "mae": 0.025307
+    },
+    "temporal_holdout_8_4_xgboost": {
+      "n": 71,
+      "rmse": 0.047652,
+      "mae": 0.042143
+    },
+    "loocv_sensitivity_xgboost": {
+      "mode": "loocv_sensitivity_aggregated_only",
+      "n": 194,
+      "rmse": 0.032807,
+      "mae": 0.025873,
+      "per_fold_r2_reported": false,
+      "note": "Per-fold R^2 is omitted because R^2 is undefined for single-point folds (AGENT.md Section 3 Rule 5)."
+    }
+  },
+  "rq_evaluation": {
+    "RQ1": {
+      "status": "not_testable_no_field_data",
+      "spearman_rho": null,
+      "ci_95": null,
+      "note": "No in-situ field measurements in data/field/ yet; Level 0 proxy correlation is never reported as RQ1."
+    },
+    "RQ2": {
+      "status": "gap_within_threshold",
+      "random_vs_spatial_gap_pct": 7.95,
+      "threshold_pct": 20.0,
+      "random_validation_unsuitable": false,
+      "note": "Random-CV optimism gap (8.0%) does not exceed 20.0%."
+    },
+    "RQ3": {
+      "status": "pending_B9",
+      "nominal_coverage_pct": 90,
+      "target_band_pct": [
+        85,
+        95
+      ]
+    },
+    "RQ4": {
+      "status": "pending_colab_run",
+      "direction_match_pct": null,
+      "threshold_pct": 90.0
+    },
+    "baseline_check": {
+      "status": "FLAGGED_did_not_beat_climatology",
+      "beats_climatology": false,
+      "xgboost_spatial_rmse": 0.035371,
+      "climatology_spatial_rmse": 0.035068
+    }
+  }
+}

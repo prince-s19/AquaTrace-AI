@@ -1,6 +1,6 @@
 # B8 Specification — Models, Nested Tuning, Spatial Validation, Ablations (Colab-Only Training)
 
-- **Status**: **Code & `DEC-013` CI guards passing — awaiting H7 Google Colab training run** (`2026-12-31`, `DEC-035`; do not close B8 until Colab `run_record.json` passes CI check)
+- **Status**: **Done** (`2026-12-31`, `DEC-037`) — `H7` Google Colab run `colab-2026-12-31-run1` (`v0.1.0-level0-provisional`) passed Stage 7 leakage audit (`PASS`, 0 violations) and `ci/check_model_run_record.py` on commit `efa09ec6019df44692a0322863d3dc205c5c79aa`. Honest baseline flag logged (`XGBoost` spatial RMSE `0.035371` did not beat climatology `0.035068`; `Ridge` was lowest at `0.034794`).
 - **Build item**: B8 (`AGENT.md` Section 7; Blueprint v2.0 Sections 8, 9, 10, and 20 — Stage 9)
 - **Prerequisite**: B6 (leakage audit gate) and B7 (target ladder) approved and passing on real data
 - **Date drafted**: `2026-12-31`
