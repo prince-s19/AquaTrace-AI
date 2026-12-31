@@ -134,11 +134,17 @@ def validate_site_rows(
         if buf is None or buf <= 0:
             errors.append(f"{prefix}: buffer_km '{row.get('buffer_km')}' must be > 0")
 
-        dist = _parse_finite_float(row.get("distance_to_cell_km", ""))
-        if dist is None or dist < 0:
-            errors.append(
-                f"{prefix}: distance_to_cell_km '{row.get('distance_to_cell_km')}' must be >= 0"
-            )
+        raw_dist = (row.get("distance_to_cell_km") or "").strip()
+        cell_ref = (row.get("nearest_gauge_or_glofas_cell") or "").strip()
+        if raw_dist == "" and cell_ref == "pending_glofas_grid_match":
+            # DEC-028: honest empty distance until GloFAS NetCDF grid is downloaded in B3.
+            pass
+        else:
+            dist = _parse_finite_float(raw_dist)
+            if dist is None or dist < 0:
+                errors.append(
+                    f"{prefix}: distance_to_cell_km '{row.get('distance_to_cell_km')}' must be >= 0"
+                )
 
         sel_date = (row.get("selection_date") or "").strip()
         if not _is_iso_date(sel_date):

@@ -1,6 +1,6 @@
 # B2 Specification — Configuration and Site Table
 
-- **Status**: **In progress, pending site table and downgrade values** (`2026-12-30`) — schema validators, `config/thresholds.json` (`DEC-020`), pending `config/evidence_grades.json` (`DEC-021`), header-only `data/reference/sites.csv`, and `FIXTURE, NOT DATA` negative tests implemented and passing; **not done** until Prince S supplies the 24 approved site rows and `DEC-021` numeric downgrade thresholds.
+- **Status**: **Done** (`2026-12-31`, `DEC-028`) — `config/thresholds.json` (`DEC-020`), `config/evidence_grades.json` (`DEC-026`), `LON_MIN=78.0` (`DEC-025`), and all 24 visually verified coastal site rows (`data/reference/sites.csv`, `6/6/4/4/4`) validated and passing `ci/run_checks.py`. Exact GloFAS cell matching updates `pending_glofas_grid_match` deterministically in B3.
 - **Build item**: B2 (`AGENT.md` Section 7; Blueprint v2.0 Section 20)
 - **Prerequisite**: `docs/prototype-audit.md` complete (`DEC-006`) — done `2026-12-30`; pending decisions `OQ-001`, `OQ-003`, `OQ-008`, and `OQ-011` resolved by Prince S before B2 implementation starts.
 - **Date drafted**: `2026-12-30`

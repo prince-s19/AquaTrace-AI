@@ -68,18 +68,13 @@ def test_evidence_grades_config_valid_and_locked_to_dec_026() -> None:
     )
 
 
-def test_site_table_has_required_header_and_zero_rows() -> None:
+def test_site_table_has_24_approved_sites_matching_strata() -> None:
     rows = site_schema.validate_sites_csv(
         REPO_ROOT / "data" / "reference" / "sites.csv",
-        allow_empty=True,
+        allow_empty=False,
+        check_strata_counts=True,
     )
-    assert rows == []
-
-    with pytest.raises(site_schema.SiteTableValidationError, match="0 rows"):
-        site_schema.validate_sites_csv(
-            REPO_ROOT / "data" / "reference" / "sites.csv",
-            allow_empty=False,
-        )
+    assert len(rows) == 24
 
 
 # --- Negative checks on FIXTURE, NOT DATA files ---

@@ -246,3 +246,13 @@ Format: **ID · Date · Status · Topic · Decision & Reason · Source / Owner**
 - **Decision**: Approve `docs/specs/B3-provenance-and-downloads.md`. Track committed provenance, failure, and missing-data JSON records in `release/provenance/` (avoids modifying B1's `.gitignore` and adds zero new top-level folders). Implement core B3 provenance, dry-run, failure-handling, checksum verification, and RNG/hardcode guard in Python `3.12` stdlib; `cdsapi` and `pystac-client` live in lazy provider adapters added and hash-locked when `H3` credentials arrive and Prince S says `"run the download"`.
 - **Note**: `data/reference/sites.csv` remains header-only until visual imagery checks for the 24 candidates are completed (no fake `verified_against_imagery = true`).
 - **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-028` · 2026-12-31 · Approved by Prince S
+- **Topic**: B2 closed — 24 visually checked sites promoted, CDS/EWDS licences accepted, GloFAS moved to EWDS
+- **Decision / Record**:
+  - Promoted all **24** visually verified coastal sites from `docs/site-coordinates-working.md` (commit `c81eac5`, OSM `z13–z15` + Google Maps Satellite spot-checks on `#2`, `#3`, `#7`, `#12`) into `data/reference/sites.csv` with `buffer_km = 5` and `verified_against_imagery = true` (`6/6/4/4/4 = 24`, `0` out of bounds under `DEC-025`, `0` overlapping 5 km buffers, closest pair Hooghly ↔ Rasulpur `14.1 km`).
+  - **#13 Bidyadhari (`21.9188, 88.7176`)**: kept as an interior Sundarbans tidal mangrove bank near Sajnekhali/Gosaba (OSM labels channel *Matla*); documented clearly so analyses distinguish interior tidal-channel mangroves from wave-exposed coast.
+  - **Honest pending GloFAS match (`DEC-018`)**: `data/reference/schema.py` allows blank `distance_to_cell_km` **only** when `nearest_gauge_or_glofas_cell == "pending_glofas_grid_match"` (no fake `0` placeholder written). Updated deterministically once real GloFAS NetCDF is downloaded in B3.
+  - **CDS & EWDS licences confirmed accepted** by Prince S: `CC-BY licence` (ERA5 on `cds.climate.copernicus.eu`) and `CEMS-FLOODS datasets licence` (GloFAS on `ewds.climate.copernicus.eu`).
+  - **GloFAS endpoint fix**: updated `pipeline/download.py` to use `ewds_glofas` (`https://ewds.climate.copernicus.eu/datasets/cems-glofas-historical`, API `https://ewds.climate.copernicus.eu/api`) instead of `cds.climate.copernicus.eu`.
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).
