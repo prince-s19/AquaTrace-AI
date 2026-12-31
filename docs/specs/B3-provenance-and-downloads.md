@@ -1,6 +1,6 @@
 # B3 Specification — Provenance Layer and Real-Data Downloads
 
-- **Status**: **Draft — awaiting Phase 0 gate closure (`H1`, `H2`) and Prince S's approval** (no downloader code written; no data downloaded)
+- **Status**: **Approved — implementation in progress (no real downloads until `"run the download"` and `H3` credentials)** (`2026-12-31`, `DEC-027`)
 - **Build item**: B3 (`AGENT.md` Section 7; Blueprint v2.0 Section 20)
 - **Date drafted**: `2026-12-31`
 - **Owner**: Prince S (temporary — all roles, `DEC-008`)
