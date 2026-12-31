@@ -1,6 +1,6 @@
 # B9 Specification — Conformal Prediction Intervals, Attributions, and RQ4 Scenario Check
 
-- **Status**: **Draft — awaiting Prince S approval** (no B9 code written yet)
+- **Status**: **Code & guards passing — awaiting real Colab B9 run** (`2026-12-31`, `DEC-038`; Ridge selected as primary served model, XGBoost compared side-by-side)
 - **Build item**: B9 (`AGENT.md` Section 7; Blueprint v2.0 Sections 8, 10, and 20 — Stage 10)
 - **Prerequisite**: Phase 3 complete (`DEC-037`, commit `a479317`: real `H7` Colab run `v0.1.0-level0-provisional`, Stage 7 leakage audit `PASS`)
 - **Date drafted**: `2026-12-31`
