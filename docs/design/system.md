@@ -1,64 +1,69 @@
-# Phase 1 — AquaTrace AI Design System (`Coastal Hydrographic Atlas`)
+# Phase 1 — AquaTrace AI Design System (Material Design 3 + Coastal Hydrographic Atlas)
 
 - **Date**: `2026-12-31`
-- **Status**: **Proposed — awaiting Phase 1 approval before writing Phase 2 (`docs/design/pages.md`)**
-- **Decision**: `DEC-048` (plain CSS custom properties, self-hosted `OFL-1.1` fonts, GSAP `3.15.1` motion tokens)
+- **Status**: **Updated to Material Design 3 (`m3.material.io`) — awaiting approval before Phase 2 (`docs/design/pages.md`)**
+- **Decision**: `DEC-049` (adopts **Material Design 3** + **`@material/web` `2.5.0`**, `Apache-2.0`, seeded from Ocean Teal `#0B6270`; **zero M3 default purple**; Angular Material `material.angular.dev` is reference-only because this app uses React 19 + Next.js 16)
 - **Owner**: Prince S (temporary — all roles, `DEC-008`)
 
 ---
 
-## 1. Visual Identity & Anti-Slop Principles
+## 1. Direction: Material Design 3 Token System × Coastal Hydrographic Atlas
 
-The **Coastal Hydrographic Atlas** treats AquaTrace AI like a public scientific chart room — calm, flat, high-contrast, and legible on an older coastal phone.
-- Zero decorative gradients, zero glassmorphism, zero purple accents, zero stock imagery, zero emoji icons, zero marketing filler.
-- Structure encodes information: crisp `1px` rules replace drop shadows; colour is **never** the only cue.
+Uses official **Material Design 3 (`--md-sys-*`)** colour roles, tonal surface containers, type scale, shape scale, elevation, and state layers — powered by **`@material/web` `2.5.0`** (`Apache-2.0`, verified on npm, last updated `2026-12-18`, `github.com/material-components/material-web`).
+- **Strictly zero M3 default purple (`#6750A4`)**: all M3 roles are seeded from our **Ocean Teal `#0B6270`** coastal hydrographic palette.
+- **Anti-slop rules preserved**: flat tonal elevation (no heavy drop shadows, no gradients, no glassmorphism, no emoji icons, no filler copy).
+- **Framework honesty**: `material.angular.dev` is used strictly as a component-anatomy and accessibility reference (AquaTrace AI is React 19 + Next.js `16.5.3` static export, not Angular).
 
 ---
 
-## 2. Colour Tokens & Verified WCAG 2.1 AA Contrast
+## 2. Official M3 Colour Roles & Verified WCAG 2.1 AA Contrast
 
-### A. Light Theme (Default)
-| Token | Hex | Role |
-|---|---|---|
-| `--color-canvas` | `#EEF3F5` | Cool sea-mist page ground |
-| `--color-surface` | `#FFFFFF` | Panels, header, tables, map frame |
-| `--color-subtle` | `#F5F8FA` | Freshness bar, table headers, legend bar |
-| `--color-ink-primary` | `#0C2230` | Headings, body, primary values |
-| `--color-ink-secondary` | `#354C5C` | Metadata, nav links, labels |
-| `--color-ink-inverse` | `#FFFFFF` | Text on dark buttons/badges |
-| `--color-accent` | `#0B6270` | Ocean teal: links, active nav, focus ring, primary buttons |
-| `--color-accent-hover` | `#084A55` | Hover/press accent |
-| `--color-accent-soft` | `#E2F0F2` | Selected table row highlight |
-| `--color-border` | `#C5D4DC` | Hairline structure rules |
-| `--color-border-strong` | `#7A94A3` | Form control borders |
-| `--color-warn-bg` / `--color-warn-border` / `--color-warn-ink` | `#FFF6E6` / `#9A6700` / `#614000` | Limitations, stale-data, unscored notices |
+### A. Light Theme (`:root` / `[data-theme="light"]`) — **17/17 PASS**
+| M3 Token | Value | On Token / Hex | Ratio | Status |
+|---|---|---|---:|---|
+| `--md-sys-color-primary` | `#0B6270` | `on-primary` `#FFFFFF` | **`7.01:1`** | AAA/AA PASS |
+| `--md-sys-color-primary-container` | `#CDE8ED` | `on-primary-container` `#05363E` | **`10.20:1`** | AAA PASS |
+| `--md-sys-color-secondary` | `#3B5864` | `on-secondary` `#FFFFFF` | **`7.59:1`** | AAA PASS |
+| `--md-sys-color-secondary-container` | `#D8E8EF` | `on-secondary-container` `#122933` | **`12.01:1`** | AAA PASS |
+| `--md-sys-color-tertiary` | `#734C00` | `on-tertiary` `#FFFFFF` | **`7.60:1`** | AAA PASS |
+| `--md-sys-color-tertiary-container` | `#FBE7BC` | `on-tertiary-container` `#3D2700` | **`11.59:1`** | AAA PASS |
+| `--md-sys-color-error` | `#8F1D2C` | `on-error` `#FFFFFF` | **`8.82:1`** | AAA PASS |
+| `--md-sys-color-error-container` | `#F9DCE0` | `on-error-container` `#560D17` | **`11.15:1`** | AAA PASS |
+| `--md-sys-color-surface` | `#F6FAFB` | `on-surface` `#0C2230` | **`15.53:1`** | AAA PASS |
+| `--md-sys-color-surface-container-lowest` | `#FFFFFF` | `on-surface` `#0C2230` | **`16.32:1`** | AAA PASS |
+| `--md-sys-color-surface-container-low` | `#EFF4F6` | `on-surface` `#0C2230` | **`14.72:1`** | AAA PASS |
+| `--md-sys-color-surface-container` | `#E7EFF2` | `on-surface` `#0C2230` | **`14.01:1`** | AAA PASS |
+| `--md-sys-color-surface-container-high` | `#DFE9ED` | `on-surface` `#0C2230` | **`13.22:1`** | AAA PASS |
+| `--md-sys-color-surface-container-highest` | `#D6E2E7` | `on-surface` `#0C2230` | **`12.35:1`** | AAA PASS |
+| `--md-sys-color-on-surface-variant` | `#354C5C` | on `#FFFFFF` / `#E7EFF2` | **`8.98 / 7.70:1`** | AAA PASS |
+| `--md-sys-color-outline` | `#556D7C` | on `#FFFFFF` | **`5.43:1`** | UI/AA PASS |
+| `--md-sys-color-outline-variant` | `#C5D4DC` | decorative dividers only | — | Hairline |
 
-**Verified Light Contrast Ratios (all `>= 4.5:1` AA):**
-- `#0C2230` on `#EEF3F5` = **`14.59:1`** · on `#FFFFFF` = **`16.32:1`**
-- `#354C5C` on `#FFFFFF` = **`8.98:1`** · on `#F5F8FA` = **`8.42:1`** · on `#EEF3F5` = **`8.02:1`**
-- `#0B6270` on `#FFFFFF` = **`7.01:1`** · `#084A55` on `#FFFFFF` = **`9.90:1`**
-- `#FFFFFF` on `#0B6270` = **`7.01:1`** · `#FFFFFF` on `#0C2230` = **`16.32:1`**
-- `#614000` on `#FFF6E6` = **`8.73:1`**
-- Band badges: `CRITICAL` `#8F1D2C` on `#F9ECEE` = **`7.67:1`** · `VERY HIGH` `#9E3608` on `#FDF0EA` = **`6.31:1`** · `HIGH` `#734C00` on `#FBF5E6` = **`6.99:1`** · `MODERATE` `#145870` on `#EAF4F8` = **`7.07:1`** · `UNSCORED` `#435561` on `#EFF3F5` = **`6.94:1`**
-- Grade badges: Grade `A` `#FFFFFF` on `#0B6270` = **`7.01:1`** · Grade `B` `#FFFFFF` on `#0C2230` = **`16.32:1`** · Grade `C` `#FFFFFF` on `#6F3B00` = **`9.12:1`**
-
-### B. Dark Theme (`[data-theme="dark"]` / `prefers-color-scheme: dark`)
-| Token | Hex | Verified Contrast |
-|---|---|---|
-| `--color-canvas` | `#0B1821` | `#E6EFF4` ink = **`15.44:1`** |
-| `--color-surface` | `#112330` | `#E6EFF4` ink = **`13.79:1`** · `#AFC3CF` secondary = **`8.82:1`** |
-| `--color-subtle` | `#162B3A` | `#AFC3CF` secondary = **`8.00:1`** |
-| `--color-accent` | `#5AC1D1` | on `#112330` = **`7.64:1`** · `#0B1821` on `#5AC1D1` = **`8.56:1`** |
-| `--color-accent-hover` | `#7FD4E0` | on `#112330` = **`9.48:1`** |
-| `--color-warn-bg` / `--color-warn-ink` | `#2B210C` / `#FFD782` | **`11.54:1`** |
-| Band badges (dark) | `CRITICAL` `#FF9AA6`/`#33161B` (**`8.20:1`**), `VERY HIGH` `#FFAD85`/`#321C11` (**`8.83:1`**), `HIGH` `#F2C96B`/`#2D240E` (**`9.74:1`**), `MODERATE` `#7ACBE8`/`#112936` (**`8.27:1`**), `UNSCORED` `#BACAD4`/`#1D2B35` (**`8.62:1`**) | ALL `>= 8.2:1` AAA |
-| Grade `C` dark badge | `#0B1821` on `#E5A952` | **`8.68:1`** |
+### B. Dark Theme (`[data-theme="dark"]` / `prefers-color-scheme: dark`) — **16/16 PASS**
+| M3 Token | Value | On Token / Hex | Ratio | Status |
+|---|---|---|---:|---|
+| `--md-sys-color-primary` | `#62CBD9` | `on-primary` `#042C33` | **`7.83:1`** | AAA PASS |
+| `--md-sys-color-primary-container` | `#0F4C57` | `on-primary-container` `#C8EBF0` | **`7.57:1`** | AAA PASS |
+| `--md-sys-color-secondary` | `#A9C7D4` | `on-secondary` `#0E2630` | **`8.82:1`** | AAA PASS |
+| `--md-sys-color-secondary-container` | `#2A4551` | `on-secondary-container` `#D8EBF3` | **`8.27:1`** | AAA PASS |
+| `--md-sys-color-tertiary` | `#F0C264` | `on-tertiary` `#362200` | **`9.10:1`** | AAA PASS |
+| `--md-sys-color-tertiary-container` | `#5B3D00` | `on-tertiary-container` `#FBE7BC` | **`8.17:1`** | AAA PASS |
+| `--md-sys-color-error` | `#FF9AA6` | `on-error` `#4B0B14` | **`7.68:1`** | AAA PASS |
+| `--md-sys-color-error-container` | `#6D1622` | `on-error-container` `#FFD9DE` | **`9.08:1`** | AAA PASS |
+| `--md-sys-color-surface` | `#0B1821` | `on-surface` `#E4EFF4` | **`15.38:1`** | AAA PASS |
+| `--md-sys-color-surface-container-lowest` | `#08131A` | `on-surface` `#E4EFF4` | **`16.05:1`** | AAA PASS |
+| `--md-sys-color-surface-container-low` | `#10202B` | `on-surface` `#E4EFF4` | **`14.21:1`** | AAA PASS |
+| `--md-sys-color-surface-container` | `#152835` | `on-surface` `#E4EFF4` | **`12.94:1`** | AAA PASS |
+| `--md-sys-color-surface-container-high` | `#1B3241` | `on-surface` `#E4EFF4` | **`11.37:1`** | AAA PASS |
+| `--md-sys-color-surface-container-highest` | `#223B4C` | `on-surface` `#E4EFF4` | **`9.98:1`** | AAA PASS |
+| `--md-sys-color-on-surface-variant` | `#B3C7D3` | on `#152835` | **`8.67:1`** | AAA PASS |
+| `--md-sys-color-outline` | `#7C96A6` | on `#10202B` | **`5.36:1`** | UI/AA PASS |
 
 ---
 
 ## 3. Marker Colour-Vision-Deficiency (CVD) Verification
 
-Simulated using **Viénot (1999) linear-sRGB matrices** (contrast measured against `#FFFFFF` marker border/text):
+Simulated using **Viénot (1999) linear-sRGB matrices** (contrast measured against `#FFFFFF`):
 
 | Band | Shape + Symbol | Base Hex | Protanopia | Deuteranopia | Tritanopia |
 |---|---|---|---|---|---|
@@ -68,59 +73,63 @@ Simulated using **Viénot (1999) linear-sRGB matrices** (contrast measured again
 | `MODERATE` | Circle `●` | `#1B6E8C` | `#5E6C8D` (`5.2:1`) | `#4F618C` (`6.1:1`) | `#007778` (`5.4:1`) |
 | `UNSCORED` | Hollow dashed `○` | `#526470` | `#5F6371` (`6.0:1`) | `#5B6070` (`6.3:1`) | `#496768` (`6.1:1`) |
 
-**Key finding**: Protanopia merges `VERY HIGH` (`#635600`) and `HIGH` (`#6C5E00`) into similar olive tones, and deuteranopia narrows `MODERATE`/`UNSCORED` hue distance. Therefore **shape + text + grade letter inside the marker + dashed outline for `UNSCORED`** are strictly **mandatory** on every map marker, legend item, and table badge — colour is never the sole cue.
+**Mandatory rule**: Shape + text + grade letter inside the marker + dashed outline for `UNSCORED` remain mandatory everywhere because protanopia narrows `VERY HIGH`/`HIGH` and deuteranopia narrows `MODERATE`/`UNSCORED`.
 
 ---
 
-## 4. Typography (Self-Hosted, Zero External CDN Calls)
+## 4. M3 Typography (`--md-sys-typescale-*`, Self-Hosted `OFL-1.1`)
 
-All three families are verified **SIL Open Font License (`OFL-1.1`)** and will be self-hosted via `@fontsource/*` (zero runtime requests to `fonts.googleapis.com`!):
-- **UI & tabular data**: `Inter` (`@fontsource/inter` `6.0.2`, weights `400, 600, 700`), `font-variant-numeric: tabular-nums` on every score, interval, date, count, and table cell.
-- **Tamil interface**: `Noto Sans Tamil` (`@fontsource/noto-sans-tamil` `6.0.1`, weights `400, 600, 700`), applied via `:lang(ta)` with slightly taller line-height (`1.65`) for Tamil vowel marks.
-- **Checksums & version IDs**: `JetBrains Mono` (`@fontsource/jetbrains-mono` `6.0.2`, weights `400, 600`).
+- `--md-ref-typeface-brand`: `"Inter"`, `"Noto Sans Tamil"` (for `:lang(ta)`), system fallback — self-hosted via `@fontsource/inter` (`6.0.2`, `OFL-1.1`).
+- `--md-ref-typeface-plain`: same + `Noto Sans Tamil` (`6.0.1`, `OFL-1.1`, `line-height: 1.65` on `:lang(ta)`).
+- `--font-mono`: `"JetBrains Mono"` (`6.0.2`, `OFL-1.1`) for SHA256 checksums, release tags, model versions.
+- Every numeric score, interval, count, and date uses `font-variant-numeric: tabular-nums`.
 
-### Type Scale
-| Token | Size | Line-height | Weight | Use |
-|---|---:|---:|---:|---|
-| `--text-xs` | `0.8125rem` (13px) | `1.4` | 400/600 | Footnotes, legend meta, checksums |
-| `--text-sm` | `0.875rem` (14px) | `1.45` | 400/600 | Freshness bar, table headers, labels |
-| `--text-base` | `1rem` (16px) | `1.5` (`1.65` TA) | 400 | Body copy (`max-width: 72ch`) |
-| `--text-lg` | `1.125rem` (18px) | `1.4` | 600 | Sub-sections, side-panel title |
-| `--text-xl` | `1.375rem` (22px) | `1.3` | 700 | Page `h2`, primary stat numerals |
-| `--text-2xl` | `clamp(1.65rem, 2.8vw, 2.25rem)` | `1.18` | 700 | Page `h1` (`Coastal risk map`) |
-
----
-
-## 5. Layout, Spacing, Radii, Elevation, Motion & Z-Index Tokens
-
-- **Spacing scale**: `--space-1: 0.25rem` · `--space-2: 0.5rem` · `--space-3: 0.75rem` · `--space-4: 1rem` · `--space-5: 1.5rem` · `--space-6: 2rem` · `--space-8: 3rem`.
-- **Radii**: `--radius-sm: 3px` (badges, inputs, buttons) · `--radius-md: 4px` (panels, tables) · `--radius-full: 9999px` (uncertainty rings, status dots).
-- **Elevation**: Flat by default (`--shadow-none: none`, `1px solid var(--color-border)`). Single subtle elevation `--shadow-panel: 0 2px 6px rgba(12, 34, 48, 0.08)` reserved solely for floating mobile nav drawer / map tooltips.
-- **Z-index**: `--z-base: 0` · `--z-map-overlay: 400` · `--z-header: 600` · `--z-drawer: 800` · `--z-skip: 1000`.
-- **Breakpoints**: `--bp-mobile: 640px` · `--bp-tablet: 960px` · `--bp-desktop: 1320px`.
-- **Motion tokens (GSAP `CustomEase`, Phase 3)**:
-  - `--dur-instant: 0ms` (reduced motion) · `--dur-fast: 150ms` (press, hover, focus) · `--dur-base: 280ms` (drawers, swaps, filter `Flip`) · `--dur-enter: 450ms` (section reveals, `<= 600ms` cap!).
-  - `--ease-atlas: cubic-bezier(0.22, 1, 0.36, 1)` (calm, damped hydrographic ease — zero bounce on data!).
+| M3 Scale Role | Size / Line-Height | Weight | Use |
+|---|---|---:|---|
+| `display-small` | `clamp(1.75rem, 2.8vw, 2.25rem) / 1.2` | 700 | Landing / page `h1` |
+| `headline-small` | `1.375rem / 1.3` | 700 | Section `h2`, primary stat numerals |
+| `title-medium` | `1.125rem / 1.4` | 600 | Card / side-panel titles |
+| `body-large` | `1rem / 1.5` (`1.65` TA) | 400 | Prose (`max-width: 72ch`) |
+| `label-large` | `0.875rem / 1.4` | 600 | M3 buttons, tabs, filter labels, chips |
+| `label-small` | `0.8125rem / 1.4` | 400/600 | Captions, footnotes, mono checksums |
 
 ---
 
-## 6. Component Specifications (18 Components)
+## 5. M3 Shape, Elevation, Motion, Spacing & Breakpoints
 
-1. **Header**: Single compact row (`56px` desktop) containing wordmark, nav links, theme toggle (`Light`/`Dark`), and **accessible language toggle** (`"தமிழ்"` / `"EN"` with matching visible text in `aria-label` fixing Lighthouse `label-content-name-mismatch`!). Collapses into a keyboard-accessible **Menu drawer** on mobile (`<= 960px`) so header + freshness bar never eat 50% of the screen!
-2. **Navigation**: `<nav aria-label="Main navigation">` with `2px` bottom active underline (`aria-current="page"`), `44px` minimum touch targets on mobile.
-3. **Freshness bar**: Full-width subtle strip below header showing exact schedule (`Updated monthly (scheduled)`), latest composite month from real release (or honest `"No verified release loaded"` empty state), release tag, and translated stale/archive pill when age > `45` days.
-4. **Filter strip**: Responsive CSS grid with **teal custom-styled range slider** (touch thumb `22px`), stratum/band/grade selects, layer checkboxes, and Flip-animated active-filter chips with a `"Reset filters"` button.
-5. **Map container**: `fitBounds` framing all 24 coastal zones from Thoothukudi to Sundarbans (`padding: [28, 28]`), zoom `5–11`, OSM attribution always visible, keyboard marker focus (`Tab`/`Enter`/`Space`), zero animation before map ready.
-6. **Marker legend**: Shape + symbol + label + `"Ring width = 90% conformal interval"` + Tamil translations.
-7. **Site card (side summary rail)**: Site name, stratum, selected month, band badge, grade badge + reason, tabular score/interval/scenes/cloud/discharge, link to `/sites/[site_id]/`, plus button to add site to the **Compare two sites** panel.
-8. **Stat strip**: 3–4 flat bordered boxes (`tabular-nums` value, muted label, optional badge).
-9. **Interval display**: Visual horizontal bar (`[interval_low, interval_high]` with score tick mark) paired with exact tabular text (`0.008 to 0.115`) — accessible SVG `role="img"` + text readout!
-10. **Grade badge with reason**: Always renders letter (`A`/`B`/`C`) **adjacent** to its short plain-English / Tamil reason — never a standalone letter!
-11. **Data table with SR alternative**: Keyboard-focusable scroll container (`tabIndex={0} role="region" aria-label="..."`), sticky `<th>` header, `<caption>`, tabular numeric alignment, honest empty state row when filters match `0` sites.
-12. **Chart with text alternative**: Recharts SVG (`<title>` + `aria-label`, loaded **only** on `/sites/[site_id]/` via dynamic import!) paired directly with complete 12-month HTML table.
-13. **Empty state**: Plain-language headline + short reason + **one clear next action** (e.g. `"Clear filters"` or `"View Downloads"`). Used whenever no release exists or filters return `0` sites.
-14. **Error state (`error.tsx`)**: Plain-language failure summary (never apologetic or vague, zero stack traces) + `"Try again"` button + single gentle wiggle allowed only under reduced-motion-off.
-15. **Loading skeleton**: Flat neutral shimmer bars (`prefers-reduced-motion` renders static tint) matching exact final height/width to keep **`CLS == 0.00`**.
-16. **Status message (`aria-live="polite"`)**: Live region announcing filter count updates, month changes, checksum copy confirmation, and language switches.
-17. **Checksum copy control**: Mono SHA256 value + `"Copy checksum"` button writing to clipboard and announcing `"Checksum copied"` to screen readers (resets label after 2s).
-18. **Print stylesheet (`@media print`)**: Hides header/drawer/buttons/map canvas, keeps crisp `#000` on `#FFF` score, interval, grade, reason, 12-month table, non-causal note, SHA256s, and Appendix C citations.
+- **Shape (`--md-sys-shape-corner-*`)**: `extra-small: 4px` (inputs, badges, table cells) · `small: 8px` (buttons, banners, chips) · `medium: 12px` (M3 cards, side panel, map container, mobile drawer) · `full: 9999px` (pills, sliders, circular icon buttons, uncertainty rings).
+- **Elevation**: Tonal surface hierarchy (`surface-container-lowest` through `highest`) replaces drop shadows. Level 1 shadow only on floating mobile menu drawer / map tooltip.
+- **Spacing**: `4px` base grid (`--space-1: 4px`, `--space-2: 8px`, `--space-3: 12px`, `--space-4: 16px`, `--space-6: 24px`, `--space-8: 32px`, `--space-12: 48px`).
+- **Motion (M3 easing mapped onto GSAP `CustomEase`)**:
+  - `--md-sys-motion-easing-emphasized-decelerate`: `cubic-bezier(0.05, 0.7, 0.1, 1)` (entrances/drawers)
+  - `--md-sys-motion-easing-standard`: `cubic-bezier(0.2, 0, 0, 1)` (state changes, Flip filters)
+  - Durations: `short: 150ms` · `medium: 280ms` · `long: 450ms` (**hard cap `<= 600ms`**; `0ms` under `prefers-reduced-motion`).
+- **Z-index**: `--z-base: 0` · `--z-map-overlay: 400` · `--z-appbar: 600` · `--z-drawer: 800` · `--z-dialog: 900` · `--z-skip: 1000`.
+- **Breakpoints (M3 Window Size Classes)**: **Compact** `< 600px` · **Medium** `600–839px` · **Expanded** `>= 840px` (max container `1320px`).
+
+---
+
+## 6. Component Mapping to Official `@material/web` (`2.5.0`)
+
+Per-component `"use client"` wrappers under `web/components/m3/` dynamically register Lit custom elements in the browser so Next.js `output: "export"` static prerendering remains **100% SSR-safe**:
+
+| UI Component | M3 Component (`@material/web/*`) | Notes |
+|---|---|---|
+| Top app bar & nav | M3 Small Top App Bar + `<md-icon-button>` + `<md-text-button>` | Collapses into `<md-dialog>` / side sheet on Compact `< 600px` (fixes 4-row mobile Tamil header!) |
+| Language & theme toggle | `<md-outlined-button>` / `<md-icon-button>` | Accessible name contains visible text (`"தமிழ்"` / `"EN"`) fixing Lighthouse warning |
+| Freshness bar | M3 tonal `surface-container-low` strip + `<md-assist-chip>` (archive age) | Shows exact schedule + release or honest empty state |
+| Filter strip & chips | `<md-slider>`, `<md-outlined-select>`, `<md-filter-chip>`, `<md-checkbox>` | Ocean Teal primary track; Flip animations on filter chip reorder |
+| Map container | Tonal `surface-container-lowest` M3 Outlined Card (`12px` radius) + Leaflet | `fitBounds` framing all 24 sites; OSM attribution always visible |
+| Marker legend | M3 Outlined Card strip (`surface-container-low`) | Shape + symbol + label + ring explanation (EN & TA) |
+| Site card (side panel) | M3 Outlined Card + `<md-filled-button>` (open record) + `<md-outlined-button>` (compare) | Live region `aria-live="polite"` |
+| Stat strip | M3 Tonal Cards (`surface-container-low`) | `tabular-nums` values |
+| Interval display | Accessible inline SVG interval bar + tabular readout | Animated via GSAP `DrawSVGPlugin` on site page (`reduced-motion` instant) |
+| Grade badge with reason | M3 Assist/Status Badge (`A`/`B`/`C`) + adjacent plain-language reason | Never standalone letter |
+| Data table + SR alt | M3 Data Table (`surface-container-lowest`, sticky header, `tabIndex={0} role="region"`) | Honest empty state row when `0` matches |
+| Chart + text alt | Recharts SVG (lazy chunk on `/sites/[site_id]/` only!) + 12-month HTML table | Never bundled on `/` |
+| Empty state | M3 Outlined Card + clear headline + **one** `<md-filled-button>` next action | Used for missing release or `0` filtered sites |
+| Error state (`error.tsx`) | M3 `error-container` banner + `<md-filled-button>` `"Try again"` | Single gentle wiggle allowed (reduced-motion off) |
+| Loading skeleton | Tonal `surface-container-high` bars matching final layout height | Keeps **`CLS == 0.00`** |
+| Status message | `aria-live="polite"` snackbar-style M3 `inverse-surface` bar | Announces filter counts, copies, language switch |
+| Checksum copy control | Mono text + `<md-outlined-button>` `"Copy checksum"` | SR-announced confirmation |
+| Print stylesheet | `@media print` overriding M3 surfaces to `#FFFFFF` / `#000000` | Hides app bar, drawer, buttons, map tiles |
