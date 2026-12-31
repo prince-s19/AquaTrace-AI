@@ -265,52 +265,59 @@ def extract_era5_monthly(
 
     datasets = [xr.open_dataset(p) for p in nc_files]
     try:
-        merged = (
-            xr.merge(datasets, join="outer", compat="no_conflicts")
-            if len(datasets) > 1
-            else datasets[0]
-        )
-        lat_name = _pick_coord_name(merged, ("latitude", "lat"), "latitude")
-        lon_name = _pick_coord_name(merged, ("longitude", "lon"), "longitude")
-        time_name = _pick_coord_name(merged, ("valid_time", "time"), "time")
-
-        tp_var = _pick_data_var(merged, ("tp", "total_precipitation"), "precipitation")
-        t2m_var = _pick_data_var(merged, ("t2m", "2m_temperature"), "temperature")
-        u10_var = _pick_data_var(merged, ("u10", "10m_u_component_of_wind"), "u10")
-        v10_var = _pick_data_var(merged, ("v10", "10m_v_component_of_wind"), "v10")
-
-        lats = np.asarray(merged[lat_name].values, dtype=float)
-        lons = np.asarray(merged[lon_name].values, dtype=float)
-        times = merged[time_name].values
-
         out: dict[tuple[str, str], dict[str, Any]] = {}
-        for site in sites:
-            site_id = site["site_id"]
-            r_idx = int(np.argmin(np.abs(lats - float(site["latitude"]))))
-            c_idx = int(np.argmin(np.abs(lons - float(site["longitude"]))))
-            sel = merged.isel({lat_name: r_idx, lon_name: c_idx})
-            for ti, ts in enumerate(times):
-                ym = _month_str(ts)
-                rec: dict[str, Any] = {"source_checksum": era5_sha256}
-                if tp_var is not None:
-                    v = float(sel[tp_var].isel({time_name: ti}).values)
-                    rec["precipitation"] = None if not math.isfinite(v) else v
-                else:
-                    rec["precipitation"] = None
-                if t2m_var is not None:
-                    v = float(sel[t2m_var].isel({time_name: ti}).values)
-                    rec["temperature_2m"] = None if not math.isfinite(v) else v
-                else:
-                    rec["temperature_2m"] = None
-                if u10_var is not None and v10_var is not None:
-                    u = float(sel[u10_var].isel({time_name: ti}).values)
-                    v = float(sel[v10_var].isel({time_name: ti}).values)
-                    rec["wind_speed_10m"] = (
-                        None if not (math.isfinite(u) and math.isfinite(v)) else math.hypot(u, v)
+        for ds in datasets:
+            lat_name = _pick_coord_name(ds, ("latitude", "lat"), "latitude")
+            lon_name = _pick_coord_name(ds, ("longitude", "lon"), "longitude")
+            time_name = _pick_coord_name(ds, ("valid_time", "time"), "time")
+
+            tp_var = _pick_data_var(ds, ("tp", "total_precipitation"), "precipitation")
+            t2m_var = _pick_data_var(ds, ("t2m", "2m_temperature"), "temperature")
+            u10_var = _pick_data_var(ds, ("u10", "10m_u_component_of_wind"), "u10")
+            v10_var = _pick_data_var(ds, ("v10", "10m_v_component_of_wind"), "v10")
+
+            lats = np.asarray(ds[lat_name].values, dtype=float)
+            lons = np.asarray(ds[lon_name].values, dtype=float)
+            times = ds[time_name].values
+
+            for site in sites:
+                site_id = site["site_id"]
+                r_idx = int(np.argmin(np.abs(lats - float(site["latitude"]))))
+                c_idx = int(np.argmin(np.abs(lons - float(site["longitude"]))))
+                sel = ds.isel({lat_name: r_idx, lon_name: c_idx})
+                for ti, ts in enumerate(times):
+                    ym = _month_str(ts)
+                    rec = out.setdefault(
+                        (site_id, ym),
+                        {
+                            "source_checksum": era5_sha256,
+                            "precipitation": None,
+                            "temperature_2m": None,
+                            "wind_speed_10m": None,
+                        },
                     )
-                else:
-                    rec["wind_speed_10m"] = None
-                out[(site_id, ym)] = rec
+                    if tp_var is not None:
+                        v = float(sel[tp_var].isel({time_name: ti}).values)
+                        if math.isfinite(v):
+                            rec["precipitation"] = v
+                    if t2m_var is not None:
+                        v = float(sel[t2m_var].isel({time_name: ti}).values)
+                        if math.isfinite(v):
+                            rec["temperature_2m"] = v
+                    if u10_var is not None and v10_var is not None:
+                        u = float(sel[u10_var].isel({time_name: ti}).values)
+                        v = float(sel[v10_var].isel({time_name: ti}).values)
+                        if math.isfinite(u) and math.isfinite(v):
+                            rec["wind_speed_10m"] = math.hypot(u, v)
+
+        print(
+            "ERA5 extracted non-null counts:",
+            {
+                "tp": sum(r["precipitation"] is not None for r in out.values()),
+                "t2m": sum(r["temperature_2m"] is not None for r in out.values()),
+                "wind10m": sum(r["wind_speed_10m"] is not None for r in out.values()),
+            },
+        )
         return out
     finally:
         for ds in datasets:
@@ -492,6 +499,7 @@ def prepare_dataset(
     *,
     raw_dir: Path,
     output_dir: Path,
+    reuse_optical_from: Path | None = None,
 ) -> dict[str, Any]:
     """Run full verified real-data B6 + B7 + Stage 7 audit extraction."""
     sites = load_sites_csv(REPO_ROOT / "data" / "reference" / "sites.csv")
@@ -541,13 +549,39 @@ def prepare_dataset(
             temp_root=temp_root,
         )
 
-    optical_monthly, optical_receipts = fetch_sentinel2_monthly_stats(
-        sites=sites,
-        start_date=start_date,
-        end_date=end_date,
-        max_cloud_fraction=float(sat_cfg["max_cloud_fraction"]["value"]),
-        excluded_scl_classes=list(sat_cfg["excluded_scl_classes"]["value"]),
-    )
+    if reuse_optical_from is not None and reuse_optical_from.is_file():
+        prev_rows = json.loads(reuse_optical_from.read_text(encoding="utf-8"))
+        prev_receipts_path = reuse_optical_from.parent / "optical_stats_provenance.json"
+        optical_receipts = (
+            json.loads(prev_receipts_path.read_text(encoding="utf-8"))
+            if prev_receipts_path.is_file()
+            else []
+        )
+        optical_monthly = {}
+        for pr in prev_rows:
+            optical_monthly[(str(pr["site_id"]), str(pr["month"]))] = {
+                "scene_count": int(pr.get("scene_count", 0)),
+                "valid_pixel_fraction": pr.get("valid_pixel_fraction"),
+                "b04": pr.get("b04"),
+                "b04_b03_ratio": pr.get("b04_b03_ratio"),
+                "ndvi": pr.get("ndvi"),
+                "ndwi": pr.get("ndwi"),
+                "turbidity_index": pr.get("turbidity_index"),
+                "chlorophyll_index": pr.get("chlorophyll_index"),
+                "source_checksum": (pr.get("source_checksums") or {}).get("sentinel2_stac"),
+                "missing_reason": (pr.get("missing_reason") or {}).get(
+                    "turbidity_index", "no_valid_sentinel2_composite"
+                ),
+            }
+        print(f"Reused verified CDSE optical composites from {reuse_optical_from}")
+    else:
+        optical_monthly, optical_receipts = fetch_sentinel2_monthly_stats(
+            sites=sites,
+            start_date=start_date,
+            end_date=end_date,
+            max_cloud_fraction=float(sat_cfg["max_cloud_fraction"]["value"]),
+            excluded_scl_classes=list(sat_cfg["excluded_scl_classes"]["value"]),
+        )
     known_checksums.update(r["sha256"] for r in optical_receipts)
 
     match_by_site = {m["site_id"]: m for m in glofas_matches}
@@ -617,8 +651,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Prepare real audited B6/B7 dataset in Colab")
     parser.add_argument("--raw-dir", required=True, type=Path)
     parser.add_argument("--output-dir", required=True, type=Path)
+    parser.add_argument("--reuse-optical-from", default=None, type=Path)
     args = parser.parse_args()
-    summary = prepare_dataset(raw_dir=args.raw_dir, output_dir=args.output_dir)
+    summary = prepare_dataset(
+        raw_dir=args.raw_dir,
+        output_dir=args.output_dir,
+        reuse_optical_from=args.reuse_optical_from,
+    )
     print(json.dumps(summary, indent=2))
     return 0 if summary["audit_status"] == "PASS" else 1
 
