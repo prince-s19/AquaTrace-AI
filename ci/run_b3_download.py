@@ -34,6 +34,12 @@ def main(argv: list[str] | None = None) -> int:
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--dry-run", action="store_true", help="List planned requests only (default)")
     group.add_argument("--download", action="store_true", help="Execute real downloads (requires H3 secrets)")
+    parser.add_argument(
+        "--scope",
+        choices=("all", "reanalysis", "stac"),
+        default="all",
+        help="Optional filter: all providers, reanalysis only (ERA5+GloFAS), or stac only (Sentinel-2+gauges)",
+    )
     args = parser.parse_args(argv)
     dry_run = not args.download
 
@@ -58,6 +64,10 @@ def main(argv: list[str] | None = None) -> int:
         regional_bbox_nwse=c["regional_bbox_nwse"]["value"],
         gauge_access_sites=set(),
     )
+    if args.scope == "reanalysis":
+        plan = [r for r in plan if r.provider in ("cds_era5", "ewds_glofas")]
+    elif args.scope == "stac":
+        plan = [r for r in plan if r.provider in ("cdse_stac", "river_gauge")]
 
     commit_hash = get_git_commit_hash(REPO_ROOT)
     summary = run_downloads(

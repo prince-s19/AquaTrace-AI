@@ -11,6 +11,15 @@ on:
         options:
           - dry-run
           - download
+      scope:
+        description: "Which sources to run (stac finishes fast; reanalysis runs ERA5+GloFAS)"
+        required: true
+        type: choice
+        default: all
+        options:
+          - all
+          - stac
+          - reanalysis
 
 jobs:
   b3-fetch:
@@ -39,23 +48,23 @@ jobs:
           CDSE_CLIENT_SECRET: ${{ secrets.CDSE_CLIENT_SECRET }}
         run: |
           if [ "${{ inputs.mode }}" = "download" ]; then
-            python ci/run_b3_download.py --download
+            python ci/run_b3_download.py --download --scope "${{ inputs.scope }}"
           else
-            python ci/run_b3_download.py --dry-run
+            python ci/run_b3_download.py --dry-run --scope "${{ inputs.scope }}"
           fi
 
       - name: Upload provenance, failure, and missing-data records
         if: always() && inputs.mode == 'download'
         uses: actions/upload-artifact@v4
         with:
-          name: b3-provenance-records
+          name: b3-provenance-records-${{ inputs.scope }}
           path: release/provenance/
           retention-days: 14
 
       - name: Upload raw data artifact (ephemeral, never committed)
-        if: success() && inputs.mode == 'download'
+        if: always() && inputs.mode == 'download'
         uses: actions/upload-artifact@v4
         with:
-          name: b3-raw-data
+          name: b3-raw-data-${{ inputs.scope }}
           path: data/raw/
           retention-days: 14

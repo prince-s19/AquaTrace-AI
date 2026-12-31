@@ -297,6 +297,64 @@ def build_regional_download_plan(
     return plan
 
 
+_CDSE_TOKEN_CACHE: str | None = None
+
+
+def _get_cdse_bearer_token() -> str | None:
+    """Exchange CDSE_CLIENT_ID / CDSE_CLIENT_SECRET for an OAuth token once per run."""
+    global _CDSE_TOKEN_CACHE
+    if _CDSE_TOKEN_CACHE:
+        return _CDSE_TOKEN_CACHE
+    cid = os.environ.get("CDSE_CLIENT_ID", "").strip()
+    secret = os.environ.get("CDSE_CLIENT_SECRET", "").strip()
+    if not cid or not secret:
+        return None
+    import requests
+
+    resp = requests.post(
+        "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token",
+        data={
+            "client_id": cid,
+            "client_secret": secret,
+            "grant_type": "client_credentials",
+        },
+        timeout=30,
+    )
+    resp.raise_for_status()
+    token = resp.json().get("access_token")
+    if not token:
+        raise RuntimeError("CDSE OAuth token endpoint returned no access_token.")
+    _CDSE_TOKEN_CACHE = str(token)
+    return _CDSE_TOKEN_CACHE
+
+
+def _fetch_stac_pages_with_backoff(catalog: Any, params: dict[str, Any]) -> list[dict[str, Any]]:
+    """Fetch STAC items using large pages (limit=100) and gentle 429 retry backoff."""
+    import time
+    from pystac_client.exceptions import APIError  # type: ignore[import-not-found]
+
+    max_attempts = 4
+    for attempt in range(1, max_attempts + 1):
+        try:
+            search = catalog.search(
+                collections=params["collections"],
+                bbox=params["bbox"],
+                datetime=params["datetime"],
+                limit=100,
+            )
+            items = [item.to_dict() for item in search.items()]
+            time.sleep(1.5)
+            return items
+        except APIError as exc:
+            is_rate_limited = "429" in str(exc) or "Rate limit" in str(exc)
+            if not is_rate_limited or attempt == max_attempts:
+                raise
+            wait_s = 10 * attempt
+            print(f"CDSE STAC 429 rate limit on attempt {attempt}/{max_attempts}; sleeping {wait_s}s...")
+            time.sleep(wait_s)
+    return []
+
+
 def default_provider_fetch(req: DownloadRequest, temp_path: Path) -> None:
     """Lazy real-provider adapter. Never called in dry-run mode or unit tests.
 
@@ -329,19 +387,17 @@ def default_provider_fetch(req: DownloadRequest, temp_path: Path) -> None:
             raise RuntimeError(
                 "pystac-client is not installed; install from requirements.lock."
             ) from exc
-        catalog = Client.open(req.source_url)
-        search = catalog.search(
-            collections=req.parameters["collections"],
-            bbox=req.parameters["bbox"],
-            datetime=req.parameters["datetime"],
-        )
-        items = [item.to_dict() for item in search.items()]
+        token = _get_cdse_bearer_token()
+        headers = {"Authorization": f"Bearer {token}"} if token else None
+        catalog = Client.open(req.source_url, headers=headers)
+        items = _fetch_stac_pages_with_backoff(catalog, req.parameters)
         payload = {
             "site_id": req.parameters["site_id"],
             "query": {
                 "collections": req.parameters["collections"],
                 "bbox": req.parameters["bbox"],
                 "datetime": req.parameters["datetime"],
+                "limit": 100,
             },
             "item_count": len(items),
             "items": items,
