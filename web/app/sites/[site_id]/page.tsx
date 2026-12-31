@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PrintReportButton } from "@/components/PrintReportButton";
 import { CategoryBadge, GradeBadge } from "@/components/RiskBadge";
 import { SiteHistoryChart } from "@/components/SiteHistoryChart";
 import {
@@ -45,9 +46,10 @@ export default async function SiteDetailPage({
 
   return (
     <>
-      <p style={{ marginBottom: "0.5rem" }}>
-        <Link href="/">← Back to Coastal risk map</Link>
-      </p>
+      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "0.75rem", marginBottom: "0.5rem" }}>
+        <Link href="/" className="no-print">← Back to Coastal risk map</Link>
+        <PrintReportButton />
+      </div>
 
       <h1>{feature.properties.name}</h1>
       <p className="lead">

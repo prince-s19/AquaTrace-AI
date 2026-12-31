@@ -1,4 +1,5 @@
 import { CoastalMapClient } from "@/components/CoastalMapClient";
+import { HomeIntroText } from "@/components/HomeIntroText";
 import { getSortedMonths, loadResultsDocument, loadSitesGeoJson, loadWebConfig } from "@/lib/release";
 
 export default function HomePage() {
@@ -9,12 +10,7 @@ export default function HomePage() {
 
   return (
     <>
-      <h1>Coastal risk map</h1>
-      <p className="lead">
-        Relative proxy screening scores for 24 Bay of Bengal coastal zones. Sentinel-2 does not
-        detect microplastic particles; every score carries its composite month, 90% uncertainty
-        interval, and evidence grade.
-      </p>
+      <HomeIntroText />
 
       <div className="notice-box" role="note">
         <strong>How to read this map:</strong> Bands ({results.category_cutpoints.p25.toFixed(3)},{" "}

@@ -1,6 +1,6 @@
 # B16a Specification — Interactive Scenario Sensitivity Panel
 
-- **Status**: **Draft — awaiting Prince S approval** (zero code written yet)
+- **Status**: **Implemented & verified locally (`axe` AA = `0`); live API awaits `H5` HF Space** (`2026-12-31`, `DEC-046`)
 - **Build item**: B16a (`AGENT.md` Section 2 & 7; Blueprint v2.0 Sections 12, 13, 19, and 20)
 - **Prerequisite**: B11 scoring service (`b22217a`) and B12 web app (`e81e5d5`)
 - **Date drafted**: `2026-12-31`

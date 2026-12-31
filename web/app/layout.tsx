@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "leaflet/dist/leaflet.css";
 import "./globals.css";
+import { LanguageProvider } from "@/components/LanguageProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { isDatasetStale } from "@/lib/format";
@@ -35,17 +36,19 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <SiteHeader
-          freshnessLabel={results.data_freshness_label}
-          releaseVersion={pointer.active_release_version}
-          latestMonth={latestMonth}
-          stale={stale}
-          ageDays={ageDays}
-        />
-        <main id="main-content" className="container">
-          {children}
-        </main>
-        <SiteFooter />
+        <LanguageProvider>
+          <SiteHeader
+            freshnessLabel={results.data_freshness_label}
+            releaseVersion={pointer.active_release_version}
+            latestMonth={latestMonth}
+            stale={stale}
+            ageDays={ageDays}
+          />
+          <main id="main-content" className="container">
+            {children}
+          </main>
+          <SiteFooter />
+        </LanguageProvider>
       </body>
     </html>
   );

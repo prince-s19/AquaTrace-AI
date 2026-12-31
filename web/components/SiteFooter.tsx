@@ -1,11 +1,13 @@
+"use client";
+
+import { useLanguage } from "@/components/LanguageProvider";
+
 export function SiteFooter() {
+  const { t } = useLanguage();
   return (
     <footer className="site-footer">
       <div className="container footer-inner">
-        <p style={{ margin: 0 }}>
-          Relative proxy screening scores only. Sentinel-2 does not detect microplastic particles,
-          and scores are not concentrations or health, safety, or regulatory advice.
-        </p>
+        <p style={{ margin: 0 }}>{t.footerDisclaimer}</p>
         <p style={{ margin: 0 }}>
           Map data: ©{" "}
           <a

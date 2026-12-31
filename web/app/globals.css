@@ -590,3 +590,33 @@ tbody tr:hover {
     animation: none !important;
   }
 }
+
+/* B16c printable PDF site report stylesheet */
+@media print {
+  .no-print,
+  .site-header,
+  .skip-link,
+  .leaflet-container {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  .panel,
+  .stat-box,
+  .table-wrap {
+    border-color: #666666 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+}

@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { MESSAGES } from "../lib/i18n";
 import {
   CATEGORY_STYLES,
   buildCsvRows,
@@ -109,5 +110,16 @@ describe("B12 web helpers & release integrity", () => {
       .digest("hex");
     expect(resultsSha).toBe(current.results_sha256);
     expect(geoSha).toBe(current.geojson_sha256);
+  });
+
+  it("keeps 100% key parity and zero forbidden claims across English and Tamil dictionaries", () => {
+    const enKeys = Object.keys(MESSAGES.en).sort();
+    const taKeys = Object.keys(MESSAGES.ta).sort();
+    expect(taKeys).toEqual(enKeys);
+
+    const taText = Object.values(MESSAGES.ta).join(" ");
+    expect(taText).not.toContain("நேரடி வரைபடம்");
+    expect(taText).not.toContain("பாதுகாப்பான கடற்கரை");
+    expect(findForbiddenPhrases(Object.values(MESSAGES.en).join(" "))).toEqual([]);
   });
 });

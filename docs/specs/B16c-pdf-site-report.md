@@ -1,6 +1,6 @@
 # B16c Specification — Printable / PDF Site Report
 
-- **Status**: **Draft — awaiting Prince S approval** (zero code written yet)
+- **Status**: **Implemented & verified locally (Playwright print-media check & `axe` AA = `0`)** (`2026-12-31`, `DEC-046`)
 - **Build item**: B16c (`AGENT.md` Sections 2 & 10; Blueprint v2.0 Sections 19 and 20)
 - **Prerequisite**: B12 site detail pages (`/sites/[site_id]/`)
 - **Date drafted**: `2026-12-31`

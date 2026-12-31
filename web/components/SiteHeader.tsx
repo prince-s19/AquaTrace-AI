@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLanguage } from "@/components/LanguageProvider";
 
 interface SiteHeaderProps {
   freshnessLabel: string;
@@ -11,14 +12,6 @@ interface SiteHeaderProps {
   ageDays: number;
 }
 
-const NAV_ITEMS = [
-  { href: "/", label: "Coastal risk map" },
-  { href: "/methods/", label: "Methods & limits" },
-  { href: "/downloads/", label: "Downloads" },
-  { href: "/status/", label: "Status" },
-  { href: "/about/", label: "About" },
-];
-
 export function SiteHeader({
   freshnessLabel,
   releaseVersion,
@@ -27,6 +20,16 @@ export function SiteHeader({
   ageDays,
 }: SiteHeaderProps) {
   const pathname = usePathname() || "/";
+  const { locale, t, toggleLocale } = useLanguage();
+
+  const navItems = [
+    { href: "/", label: t.navMap },
+    { href: "/scenario/", label: t.navScenario },
+    { href: "/methods/", label: t.navMethods },
+    { href: "/downloads/", label: t.navDownloads },
+    { href: "/status/", label: t.navStatus },
+    { href: "/about/", label: t.navAbout },
+  ];
 
   const isCurrent = (href: string): boolean => {
     if (href === "/") return pathname === "/";
@@ -35,17 +38,17 @@ export function SiteHeader({
 
   return (
     <>
-      <a href="#main-content" className="skip-link">
-        Skip to main content
+      <a href="#main-content" className="skip-link no-print">
+        {t.skipLink}
       </a>
-      <header className="site-header">
+      <header className="site-header no-print">
         <div className="container header-inner">
           <Link href="/" className="brand-link">
             <span>AquaTrace AI</span>
             <span className="brand-sub">Ocean Edition</span>
           </Link>
           <nav className="main-nav" aria-label="Main navigation">
-            {NAV_ITEMS.map((item) => (
+            {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -55,13 +58,26 @@ export function SiteHeader({
                 {item.label}
               </Link>
             ))}
+            <button
+              type="button"
+              onClick={toggleLocale}
+              className="btn-secondary"
+              aria-label={t.switchAria}
+              style={{ padding: "0.25rem 0.6rem", fontSize: "0.86rem" }}
+            >
+              {t.switchLabel}
+            </button>
           </nav>
         </div>
         <div className="freshness-bar" role="region" aria-label="Dataset freshness">
           <div className="container freshness-inner">
-            <span className="freshness-pill">{freshnessLabel}</span>
-            <span className="tabular">Latest composite: {latestMonth}</span>
-            <span className="tabular">Release: {releaseVersion}</span>
+            <span className="freshness-pill">{locale === "ta" ? t.freshnessLabel : freshnessLabel}</span>
+            <span className="tabular">
+              {t.latestComposite}: {latestMonth}
+            </span>
+            <span className="tabular">
+              {t.releaseLabel}: {releaseVersion}
+            </span>
             {stale && (
               <span className="stale-notice tabular">
                 Archive snapshot ({ageDays} days since end of {latestMonth})

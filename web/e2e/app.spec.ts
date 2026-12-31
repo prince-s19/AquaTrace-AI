@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 
 const ROUTES = [
   "/",
+  "/scenario/",
   "/sites/hooghly_mouth/",
   "/methods/",
   "/downloads/",
@@ -75,6 +76,43 @@ test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
     expect(resCsv.ok()).toBeTruthy();
     const csvLines = (await resCsv.text()).trim().split("\n");
     expect(csvLines).toHaveLength(289);
+  });
+
+  test("B16a scenario page shows honest offline notice when service URL is unconfigured", async ({
+    page,
+  }) => {
+    await page.goto("/scenario/");
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Scenario sensitivity check" }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Run scenario check" }).click();
+    await expect(page.getByText(/no scenario score was generated locally/i)).toBeVisible();
+  });
+
+  test("B16c print report button hides chrome in emulated print media", async ({ page }) => {
+    await page.goto("/sites/hooghly_mouth/");
+    await expect(page.getByRole("button", { name: "Print or save PDF report" })).toBeVisible();
+    await page.emulateMedia({ media: "print" });
+    await expect(page.getByRole("button", { name: "Print or save PDF report" })).toBeHidden();
+    await expect(page.getByRole("heading", { level: 1, name: "Hooghly" })).toBeVisible();
+  });
+
+  test("B16d Tamil toggle switches heading, html lang=ta, and keeps 0 axe AA violations", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Switch interface language to Tamil" }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "ta");
+    await expect(page.getByRole("heading", { level: 1, name: "கடலோர இடர் வரைபடம்" })).toBeVisible();
+
+    const taAxe = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .exclude(".leaflet-tile-pane")
+      .analyze();
+    expect(taAxe.violations).toEqual([]);
+
+    await page.getByRole("button", { name: "Switch interface language to English" }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
   });
 
   for (const route of ROUTES) {

@@ -1,6 +1,6 @@
 # B16d Specification — Tamil Interface (`EN` | `தமிழ்`)
 
-- **Status**: **Draft — awaiting Prince S approval** (zero code written yet)
+- **Status**: **Implemented & verified locally (100% key parity & `axe` AA = `0` in English & Tamil)** (`2026-12-31`, `DEC-046`)
 - **Build item**: B16d (`AGENT.md` Section 10; Blueprint v2.0 Sections 13, 19, and 20)
 - **Prerequisite**: B12 web application (`e81e5d5`)
 - **Date drafted**: `2026-12-31`

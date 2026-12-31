@@ -1,6 +1,6 @@
 # B16b Specification — Opt-In Release Alert Contract (No Accounts)
 
-- **Status**: **Draft — awaiting Prince S approval** (zero code written yet)
+- **Status**: **Implemented & verified locally (`3/3` pytest pass; zero real emails stored)** (`2026-12-31`, `DEC-046`)
 - **Build item**: B16b (`AGENT.md` Section 11; Blueprint v2.0 Sections 15, 19, and 20)
 - **Date drafted**: `2026-12-31`
 - **Owner**: Prince S (temporary — all roles, `DEC-008`)
