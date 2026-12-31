@@ -1,0 +1,95 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const ROUTES = [
+  "/",
+  "/sites/hooghly_mouth/",
+  "/methods/",
+  "/downloads/",
+  "/status/",
+  "/about/",
+];
+
+test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
+  test("home page shows 24 sites, OSM attribution, freshness badge, slider, filters & default-off surface", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1, name: "Coastal risk map" })).toBeVisible();
+    await expect(page.getByText("Updated monthly (scheduled)")).toBeVisible();
+    await expect(page.getByText(/OpenStreetMap contributors/i).first()).toBeVisible();
+    await expect(page.getByText("24 of 24 sites")).toBeVisible();
+
+    // Interpolated surface MUST be off by default.
+    const surfaceToggle = page.getByLabel("Interpolated preview");
+    await expect(surfaceToggle).not.toBeChecked();
+
+    // Move monthly slider to 2025-01 (index 0) -> unscored boundary lag notice appears.
+    const slider = page.getByLabel(/Composite month/);
+    await slider.fill("0");
+    await expect(page.getByText(/2025-01 is unscored/i)).toBeVisible();
+
+    // Filter by Coastal stratum = large_river_mouth -> 6 sites.
+    await page.getByLabel("Coastal stratum").selectOption("large_river_mouth");
+    await expect(page.getByText("6 of 24 sites")).toBeVisible();
+
+    // Toggle interpolated preview on -> disclaimer appears.
+    await surfaceToggle.check();
+    await expect(page.getByText(/Interpolated preview from 24 points/i)).toBeVisible();
+  });
+
+  test("methods page lists limitations BEFORE validation results", async ({ page }) => {
+    await page.goto("/methods/");
+    const headings = await page.locator("h2").allTextContents();
+    const limitsIdx = headings.findIndex((h) => /limitations/i.test(h));
+    const validationIdx = headings.findIndex((h) => /validation/i.test(h));
+    expect(limitsIdx).toBeGreaterThanOrEqual(0);
+    expect(validationIdx).toBeGreaterThan(limitsIdx);
+    // Ensure banned unverified references never appear.
+    const body = await page.locator("body").innerText();
+    expect(body).not.toMatch(/Kumar.*2022|Xu.*2021|Ravi.*2018/i);
+  });
+
+  test("site detail page renders chart, 12-month table alternative, and non-causal note", async ({
+    page,
+  }) => {
+    await page.goto("/sites/hooghly_mouth/");
+    await expect(page.getByRole("heading", { level: 1, name: "Hooghly" })).toBeVisible();
+    await expect(page.getByText(/not causal proof of pollution/i)).toBeVisible();
+    const rows = page.locator("table").first().locator("tbody tr");
+    await expect(rows).toHaveCount(12);
+  });
+
+  test("downloads page links valid verified files", async ({ request }) => {
+    const resJson = await request.get("/release/results.json");
+    expect(resJson.ok()).toBeTruthy();
+    const doc = await resJson.json();
+    expect(doc.records).toHaveLength(288);
+
+    const resGeo = await request.get("/release/sites.geojson");
+    expect(resGeo.ok()).toBeTruthy();
+    const geo = await resGeo.json();
+    expect(geo.features).toHaveLength(24);
+
+    const resCsv = await request.get("/release/aquatrace-results.csv");
+    expect(resCsv.ok()).toBeTruthy();
+    const csvLines = (await resCsv.text()).trim().split("\n");
+    expect(csvLines).toHaveLength(289);
+  });
+
+  for (const route of ROUTES) {
+    test(`axe WCAG 2.1 AA reports 0 violations on ${route}`, async ({ page }) => {
+      await page.goto(route);
+      // Wait briefly for Leaflet client map hydration on home route.
+      if (route === "/") {
+        await page.waitForTimeout(800);
+      }
+      const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        // Exclude external OSM tile images from contrast checks if offline in CI.
+        .exclude(".leaflet-tile-pane")
+        .analyze();
+      expect(results.violations).toEqual([]);
+    });
+  }
+});

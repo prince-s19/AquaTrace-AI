@@ -1,6 +1,6 @@
 # B12 Specification — Web Application (Coastal Risk Map & Supporting Pages)
 
-- **Status**: **Draft — awaiting Prince S approval** (zero code written yet)
+- **Status**: **Implemented & verified locally (awaiting `H5` Vercel live deploy)** (`2026-12-31`, `DEC-042`) — `31/31` static pages built, `npm audit: 0 vulnerabilities`, `Vitest: 7 passed`, `Playwright E2E + axe WCAG 2.1 AA: 20 passed (0 violations)`
 - **Build item**: B12 (`AGENT.md` Sections 2, 3, 6, 7, and 10; Blueprint v2.0 Sections 13, 15, 16, 17, 20, and 21; `DEC-001`, `DEC-007`, `DEC-020`)
 - **Prerequisite**: B10 passed on real data (`release/results.json`, `release/sites.geojson`, `release/current.json`, commit `e5fe60c`)
 - **Date drafted**: `2026-12-31`
