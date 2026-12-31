@@ -1,0 +1,25 @@
+{
+  "title": "AquaTrace AI: Ocean Edition — Reproducible Bay of Bengal Coastal Proxy Screening System (v0.2.0-level0-provisional)",
+  "upload_type": "software",
+  "description": "Reproducible coastal microplastic accumulation proxy screening system covering 24 verified Bay of Bengal and Gulf of Mannar zones (2025-01 to 2025-12) built from real Copernicus Sentinel-2 L2A, ERA5, and GloFAS v4.0 records with SHA256 provenance receipts, spatial block validation, conformal prediction intervals, hard-blocking release gates, a static WCAG 2.1 AA Coastal risk map (English and Tamil), and a grounded chat verifier. Note: Level 0 uncalibrated optical proxy scores only; Sentinel-2 does not detect microplastic particles, and no in-situ field calibration is included yet.",
+  "creators": [
+    {
+      "name": "Prince S",
+      "affiliation": "AquaTrace AI Project (temporary sole owner per DEC-008; supervised by Ms. Anu Priya A)"
+    }
+  ],
+  "keywords": [
+    "Bay of Bengal",
+    "coastal screening",
+    "Sentinel-2",
+    "GloFAS",
+    "ERA5",
+    "conformal prediction",
+    "reproducible science",
+    "proxy risk index"
+  ],
+  "license": "MIT",
+  "version": "v0.2.0-level0-provisional",
+  "access_right": "open",
+  "notes": "DOI is minted only after manual Zenodo upload by Prince S. No fabricated DOI is recorded in this repository."
+}

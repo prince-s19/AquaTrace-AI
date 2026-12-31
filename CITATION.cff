@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "AquaTrace AI: Ocean Edition"
+message: "If you use this software or release bundle, please cite it using the metadata below. Note: DOI will be added only after Zenodo mints a real archive DOI."
+type: software
+authors:
+  - name: "Prince S"
+version: "v0.2.0-level0-provisional"
+date-released: "2026-12-31"
+repository-code: "https://github.com/prince-s19/AquaTrace-AI"
+license: MIT
+abstract: >
+  Reproducible coastal proxy risk screening system across 24 verified Bay of Bengal
+  and Gulf of Mannar zones using real Copernicus Sentinel-2 L2A, ERA5, and GloFAS v4.0
+  data with SHA256 provenance, spatial cross-validation, conformal intervals, hard-blocking
+  release gates, a WCAG 2.1 AA web map (English and Tamil), and a grounded chat verifier.
+  Level 0 proxy screening only; Sentinel-2 does not detect microplastic particles.
+keywords:
+  - bay-of-bengal
+  - sentinel-2
+  - glofas
+  - era5
+  - conformal-prediction
+  - coastal-screening
