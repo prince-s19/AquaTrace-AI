@@ -1,6 +1,6 @@
 # B7 Specification — Target Ladder (Levels 0, 1, and 2)
 
-- **Status**: **Draft — awaiting Prince S approval** (no B7 code written yet)
+- **Status**: **Done (code & checks passing; Level 0 Option A approved; real `data/field/` currently 0 rows)** (`2026-12-31`, `DEC-034`)
 - **Build item**: B7 (`AGENT.md` Section 7; Blueprint v2.0 Sections 8, 9, and 20 — Stage 8)
 - **Prerequisite**: B6 approved and passing (`pipeline/leakage_audit.py` operational)
 - **Date drafted**: `2026-12-31`

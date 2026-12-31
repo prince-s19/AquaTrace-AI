@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "file_classification": "team-approved B7 target ladder configuration",
+  "updated_date": "2026-12-31",
+  "decision_ref": "DEC-034",
+  "constants": {
+    "level_0_target_column": {
+      "value": "turbidity_index",
+      "reason": "Option A approved by Prince S: predict real uncalibrated Sentinel-2 red-band turbidity index purely from hydro-meteorological drivers with zero invented weights and zero circularity.",
+      "source": "DEC-034, docs/specs/B7-target-ladder.md"
+    },
+    "level_0_target_unit": {
+      "value": "uncalibrated_reflectance_index",
+      "reason": "Explicitly distinguishes raw optical turbidity proxy from NTU or microplastic concentration (AGENT.md Section 2).",
+      "source": "DEC-034, AGENT.md Section 2"
+    },
+    "level_0_disjoint_excluded_features": {
+      "value": [
+        "b04",
+        "b04_b03_ratio",
+        "ndvi",
+        "ndwi",
+        "turbidity_index",
+        "chlorophyll_index",
+        "water_turbidity_score",
+        "transport_potential",
+        "monsoon_intensity",
+        "risk_score",
+        "microplastic_risk_score"
+      ],
+      "reason": "Strictly ban all concurrent optical bands/indices and prototype target-lineage columns from X when predicting Level 0 turbidity_index.",
+      "source": "DEC-034, AGENT.md Section 3 Rule 4"
+    },
+    "saturation_tie_warning_pct": {
+      "value": 10.0,
+      "reason": "Warn if more than 10% of non-null target values tie at the exact minimum or maximum bound (detects prototype 62.5% ceiling clipping at 120.0).",
+      "source": "DEC-034, docs/prototype-audit.md Section 2.2"
+    },
+    "level_tags": {
+      "value": {
+        "0": "level_0_proxy",
+        "1": "level_1_field_turbidity",
+        "2": "level_2_lab_microplastic"
+      },
+      "reason": "Canonical three-level target ladder tags required on every target row and downstream output.",
+      "source": "DEC-034, Blueprint v2.0 Section 8 (Stage 8)"
+    },
+    "level_0_scale_note": {
+      "value": "Relative optical proxy screening target only; NOT a microplastic particle count or concentration.",
+      "reason": "Plain-English claim boundary carried downstream to model reports, web map, and chatbot.",
+      "source": "AGENT.md Section 2, DEC-034"
+    }
+  }
+}
