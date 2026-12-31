@@ -1,6 +1,6 @@
 # B3 Specification — Provenance Layer and Real-Data Downloads
 
-- **Status**: **Approved — implementation in progress (no real downloads until `"run the download"` and `H3` credentials)** (`2026-12-31`, `DEC-027`)
+- **Status**: **Done** (`2026-12-31`, `DEC-030`) — 50 verified real-data provenance/missing JSON receipts committed to `release/provenance/` (`26` verified, `24` `no_gauge_access`, `0` failures) from downloader commit `489a7f93bae8c09890a8687f9fc4a8abe8239dec` (GitHub Actions Runs `#5` & `#6`). Raw binaries remain outside Git.
 - **Build item**: B3 (`AGENT.md` Section 7; Blueprint v2.0 Section 20)
 - **Date drafted**: `2026-12-31`
 - **Owner**: Prince S (temporary — all roles, `DEC-008`)

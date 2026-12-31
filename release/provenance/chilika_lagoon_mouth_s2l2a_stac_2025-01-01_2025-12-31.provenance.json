@@ -1,0 +1,27 @@
+{
+  "status": "verified",
+  "request_id": "chilika_lagoon_mouth_s2l2a_stac_2025-01-01_2025-12-31",
+  "source_url": "https://catalogue.dataspace.copernicus.eu/stac",
+  "retrieved_at_utc": "2026-12-31T10:41:10Z",
+  "product_name": "sentinel-2-l2a",
+  "product_version": "L2A_STAC_METADATA_WITH_SCL",
+  "request_parameters": {
+    "collections": [
+      "sentinel-2-l2a"
+    ],
+    "bbox": [
+      85.51666,
+      19.64895,
+      85.61234,
+      19.73905
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z",
+    "site_id": "chilika_lagoon_mouth",
+    "include_scl": true
+  },
+  "licence_and_attribution": "Contains modified Copernicus Sentinel data (ESA)",
+  "sha256": "d96d147f057111fca7b04c5e9b7d8ef5082d71a2802b6226aedd0df5c97447c5",
+  "file_size_bytes": 9246549,
+  "downloader_commit_hash": "489a7f93bae8c09890a8687f9fc4a8abe8239dec",
+  "file_path": "sentinel2/chilika_lagoon_mouth_2025-01-01_2025-12-31.stac.json"
+}

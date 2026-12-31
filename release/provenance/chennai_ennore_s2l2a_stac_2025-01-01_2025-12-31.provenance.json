@@ -1,0 +1,27 @@
+{
+  "status": "verified",
+  "request_id": "chennai_ennore_s2l2a_stac_2025-01-01_2025-12-31",
+  "source_url": "https://catalogue.dataspace.copernicus.eu/stac",
+  "retrieved_at_utc": "2026-12-31T10:41:57Z",
+  "product_name": "sentinel-2-l2a",
+  "product_version": "L2A_STAC_METADATA_WITH_SCL",
+  "request_parameters": {
+    "collections": [
+      "sentinel-2-l2a"
+    ],
+    "bbox": [
+      80.30532,
+      13.20655,
+      80.39788,
+      13.29665
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z",
+    "site_id": "chennai_ennore",
+    "include_scl": true
+  },
+  "licence_and_attribution": "Contains modified Copernicus Sentinel data (ESA)",
+  "sha256": "41313cac8fe8aa414edbd656942d6882b5b61d03fe80039c4e1b49ea8dd9c32d",
+  "file_size_bytes": 8804798,
+  "downloader_commit_hash": "489a7f93bae8c09890a8687f9fc4a8abe8239dec",
+  "file_path": "sentinel2/chennai_ennore_2025-01-01_2025-12-31.stac.json"
+}

@@ -1,0 +1,88 @@
+{
+  "status": "verified",
+  "request_id": "bay_of_bengal_glofas_2025-01-01_2025-12-31",
+  "source_url": "https://ewds.climate.copernicus.eu/datasets/cems-glofas-historical",
+  "retrieved_at_utc": "2026-12-31T10:45:56Z",
+  "product_name": "cems-glofas-historical",
+  "product_version": "GloFAS v4.0",
+  "request_parameters": {
+    "system_version": [
+      "version_4_0"
+    ],
+    "hydrological_model": [
+      "lisflood"
+    ],
+    "product_type": [
+      "consolidated"
+    ],
+    "timespan": [
+      "time_mean"
+    ],
+    "variable": [
+      "average_river_discharge_in_the_last_24_hours"
+    ],
+    "year": [
+      "2025"
+    ],
+    "month": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12"
+    ],
+    "day": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31"
+    ],
+    "area": [
+      23.0,
+      77.5,
+      8.0,
+      89.5
+    ],
+    "data_format": "netcdf",
+    "download_format": "unarchived"
+  },
+  "licence_and_attribution": "Copernicus Emergency Management Service (CEMS-FLOODS licence)",
+  "sha256": "98bb78a921a49019d466bffcf26f823a1247158bc5673f8bf5cdbe367bee2f5f",
+  "file_size_bytes": 15712699,
+  "downloader_commit_hash": "489a7f93bae8c09890a8687f9fc4a8abe8239dec",
+  "file_path": "glofas/bay_of_bengal_2025-01-01_2025-12-31.nc"
+}

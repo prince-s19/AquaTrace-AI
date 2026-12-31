@@ -266,3 +266,15 @@ Format: **ID · Date · Status · Topic · Decision & Reason · Source / Owner**
   - **Dependencies locked**: added `cdsapi==0.7.7` and `pystac-client==0.9.1` under `[project.optional-dependencies].download` in `pyproject.toml` and regenerated `requirements.lock` with SHA256 hashes on Python `3.12.10`.
   - **Manual cloud download workflow**: added `.github/workflows/b3-download.yml` (`workflow_dispatch` only, `dry-run` / `download`), calling `ci/run_b3_download.py`, reading credentials solely from GitHub Secrets (`CDSAPI_URL`, `CDSAPI_KEY`, `CDSE_CLIENT_ID`, `CDSE_CLIENT_SECRET`), and uploading raw files + provenance JSONs as ephemeral Actions artifacts (`retention-days: 14`, zero raw files committed to Git).
 - **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-030` · 2026-12-31 · Approved by Prince S
+- **Topic**: B3 closed — 50 real-data provenance receipts verified and committed
+- **Decision / Record**:
+  - Real downloads executed cleanly in GitHub Actions at commit `489a7f93bae8c09890a8687f9fc4a8abe8239dec` (Run `#5` `scope=stac`: green in `3m 48s`; Run `#6` `scope=reanalysis`: green in `21s` via Copernicus cache).
+  - Committed all **50 JSON receipts** into `release/provenance/` (**`26` verified**, **`24` `missing` [`no_gauge_access`]**, **`0` failures**, **`0` validation errors**, **`0` secrets leaked**).
+  - Key reanalysis checksums (`2025-01-01` to `2025-12-31`):
+    - **ERA5**: `346,505` bytes · SHA256 `7cb3f369ea0cd3e86a0bce9832ef27ab3e8d774ae385986000326f9659661a07` (`2026-12-31T10:45:51Z`)
+    - **GloFAS v4.0 (EWDS)**: `15,712,699` bytes · SHA256 `98bb78a921a49019d466bffcf26f823a1247158bc5673f8bf5cdbe367bee2f5f` (`2026-12-31T10:45:56Z`)
+    - **Sentinel-2 L2A STAC JSONs (24 sites)**: complete 2025 metadata + SCL/band links. Total recorded raw size across 26 verified files: **`400.31 MB`** (`419,752,352` bytes).
+  - **Retention note**: Raw binaries live in ephemeral GitHub Actions artifacts (`b3-raw-data-stac`, `b3-raw-data-reanalysis`, `retention-days: 14`). Back up to Google Drive / Hugging Face Hub before expiry so Phase 2–3 runs always have verified copies.
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).

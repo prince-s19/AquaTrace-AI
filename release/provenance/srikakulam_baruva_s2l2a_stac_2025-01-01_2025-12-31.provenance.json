@@ -1,0 +1,27 @@
+{
+  "status": "verified",
+  "request_id": "srikakulam_baruva_s2l2a_stac_2025-01-01_2025-12-31",
+  "source_url": "https://catalogue.dataspace.copernicus.eu/stac",
+  "retrieved_at_utc": "2026-12-31T10:42:33Z",
+  "product_name": "sentinel-2-l2a",
+  "product_version": "L2A_STAC_METADATA_WITH_SCL",
+  "request_parameters": {
+    "collections": [
+      "sentinel-2-l2a"
+    ],
+    "bbox": [
+      84.54869,
+      18.83645,
+      84.64391,
+      18.92655
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z",
+    "site_id": "srikakulam_baruva",
+    "include_scl": true
+  },
+  "licence_and_attribution": "Contains modified Copernicus Sentinel data (ESA)",
+  "sha256": "99cdd0e504eb42d36b649a9937a82a742903a8ff2a52a884bf9f96eb8259df47",
+  "file_size_bytes": 36440742,
+  "downloader_commit_hash": "489a7f93bae8c09890a8687f9fc4a8abe8239dec",
+  "file_path": "sentinel2/srikakulam_baruva_2025-01-01_2025-12-31.stac.json"
+}

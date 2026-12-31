@@ -1,0 +1,27 @@
+{
+  "status": "verified",
+  "request_id": "vamsadhara_estuary_s2l2a_stac_2025-01-01_2025-12-31",
+  "source_url": "https://catalogue.dataspace.copernicus.eu/stac",
+  "retrieved_at_utc": "2026-12-31T10:40:42Z",
+  "product_name": "sentinel-2-l2a",
+  "product_version": "L2A_STAC_METADATA_WITH_SCL",
+  "request_parameters": {
+    "collections": [
+      "sentinel-2-l2a"
+    ],
+    "bbox": [
+      84.08354,
+      18.29685,
+      84.17846,
+      18.38695
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z",
+    "site_id": "vamsadhara_estuary",
+    "include_scl": true
+  },
+  "licence_and_attribution": "Contains modified Copernicus Sentinel data (ESA)",
+  "sha256": "b5b9d3efc0243e4c771fb9d56608316a7fac07db7bc17793e8261f19f9a34fd5",
+  "file_size_bytes": 17810709,
+  "downloader_commit_hash": "489a7f93bae8c09890a8687f9fc4a8abe8239dec",
+  "file_path": "sentinel2/vamsadhara_estuary_2025-01-01_2025-12-31.stac.json"
+}

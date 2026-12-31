@@ -1,0 +1,27 @@
+{
+  "status": "verified",
+  "request_id": "pichavaram_mangrove_s2l2a_stac_2025-01-01_2025-12-31",
+  "source_url": "https://catalogue.dataspace.copernicus.eu/stac",
+  "retrieved_at_utc": "2026-12-31T10:41:44Z",
+  "product_name": "sentinel-2-l2a",
+  "product_version": "L2A_STAC_METADATA_WITH_SCL",
+  "request_parameters": {
+    "collections": [
+      "sentinel-2-l2a"
+    ],
+    "bbox": [
+      79.73484,
+      11.38665,
+      79.82676,
+      11.47675
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z",
+    "site_id": "pichavaram_mangrove",
+    "include_scl": true
+  },
+  "licence_and_attribution": "Contains modified Copernicus Sentinel data (ESA)",
+  "sha256": "3b11ba6b5cf10304530710ab686dcca445d8efa9d6562877edd3ae92df998a8f",
+  "file_size_bytes": 8704078,
+  "downloader_commit_hash": "489a7f93bae8c09890a8687f9fc4a8abe8239dec",
+  "file_path": "sentinel2/pichavaram_mangrove_2025-01-01_2025-12-31.stac.json"
+}

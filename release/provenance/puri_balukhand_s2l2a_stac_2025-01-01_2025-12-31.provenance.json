@@ -1,0 +1,27 @@
+{
+  "status": "verified",
+  "request_id": "puri_balukhand_s2l2a_stac_2025-01-01_2025-12-31",
+  "source_url": "https://catalogue.dataspace.copernicus.eu/stac",
+  "retrieved_at_utc": "2026-12-31T10:43:06Z",
+  "product_name": "sentinel-2-l2a",
+  "product_version": "L2A_STAC_METADATA_WITH_SCL",
+  "request_parameters": {
+    "collections": [
+      "sentinel-2-l2a"
+    ],
+    "bbox": [
+      86.00711,
+      19.80395,
+      86.10289,
+      19.89405
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z",
+    "site_id": "puri_balukhand",
+    "include_scl": true
+  },
+  "licence_and_attribution": "Contains modified Copernicus Sentinel data (ESA)",
+  "sha256": "9cefc14a460ea4483807e81ca7e8d2a6a13a1c6487d9f688d4ade00884c710ae",
+  "file_size_bytes": 72138563,
+  "downloader_commit_hash": "489a7f93bae8c09890a8687f9fc4a8abe8239dec",
+  "file_path": "sentinel2/puri_balukhand_2025-01-01_2025-12-31.stac.json"
+}

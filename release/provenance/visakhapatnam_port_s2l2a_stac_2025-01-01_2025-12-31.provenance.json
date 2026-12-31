@@ -1,0 +1,27 @@
+{
+  "status": "verified",
+  "request_id": "visakhapatnam_port_s2l2a_stac_2025-01-01_2025-12-31",
+  "source_url": "https://catalogue.dataspace.copernicus.eu/stac",
+  "retrieved_at_utc": "2026-12-31T10:41:51Z",
+  "product_name": "sentinel-2-l2a",
+  "product_version": "L2A_STAC_METADATA_WITH_SCL",
+  "request_parameters": {
+    "collections": [
+      "sentinel-2-l2a"
+    ],
+    "bbox": [
+      83.25872,
+      17.64645,
+      83.35328,
+      17.73655
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z",
+    "site_id": "visakhapatnam_port",
+    "include_scl": true
+  },
+  "licence_and_attribution": "Contains modified Copernicus Sentinel data (ESA)",
+  "sha256": "80e743938819ac6788a7b84c1e1a5fae2a993d746af014a97d2dcf5b07df9a47",
+  "file_size_bytes": 8933674,
+  "downloader_commit_hash": "489a7f93bae8c09890a8687f9fc4a8abe8239dec",
+  "file_path": "sentinel2/visakhapatnam_port_2025-01-01_2025-12-31.stac.json"
+}

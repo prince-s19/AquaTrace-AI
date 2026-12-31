@@ -1,0 +1,27 @@
+{
+  "status": "verified",
+  "request_id": "gosthani_estuary_s2l2a_stac_2025-01-01_2025-12-31",
+  "source_url": "https://catalogue.dataspace.copernicus.eu/stac",
+  "retrieved_at_utc": "2026-12-31T10:40:48Z",
+  "product_name": "sentinel-2-l2a",
+  "product_version": "L2A_STAC_METADATA_WITH_SCL",
+  "request_parameters": {
+    "collections": [
+      "sentinel-2-l2a"
+    ],
+    "bbox": [
+      83.40696,
+      17.85035,
+      83.50164,
+      17.94045
+    ],
+    "datetime": "2025-01-01T00:00:00Z/2025-12-31T23:59:59Z",
+    "site_id": "gosthani_estuary",
+    "include_scl": true
+  },
+  "licence_and_attribution": "Contains modified Copernicus Sentinel data (ESA)",
+  "sha256": "8f914b0ff77fa4ab1a7969de370f83571bee1a09fa5a963ff0acc208c2eeb8a0",
+  "file_size_bytes": 8933672,
+  "downloader_commit_hash": "489a7f93bae8c09890a8687f9fc4a8abe8239dec",
+  "file_path": "sentinel2/gosthani_estuary_2025-01-01_2025-12-31.stac.json"
+}

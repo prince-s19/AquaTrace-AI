@@ -1,0 +1,13 @@
+{
+  "status": "missing",
+  "request_id": "gosthani_estuary_gauge_2025-01-01_2025-12-31",
+  "recorded_at_utc": "2026-12-31T10:40:48Z",
+  "product_name": "india_wris_or_grdc_gauge",
+  "request_parameters": {
+    "site_id": "gosthani_estuary",
+    "start_date": "2025-01-01",
+    "end_date": "2025-12-31"
+  },
+  "reason": "no_gauge_access",
+  "downloader_commit_hash": "489a7f93bae8c09890a8687f9fc4a8abe8239dec"
+}
