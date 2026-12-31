@@ -1,6 +1,6 @@
 # B11 Specification — FastAPI Scoring Service
 
-- **Status**: **Draft — awaiting Prince S approval** (zero code written yet)
+- **Status**: **Implemented locally (tests passing); awaiting `H5` Docker build & private HF Space deploy** (`2026-12-31`, `DEC-041`)
 - **Build item**: B11 (`AGENT.md` Section 7; Blueprint v2.0 Sections 12, 15, 16, 17, 20, and 21)
 - **Prerequisite**: B10 passed on real data (`v0.2.0-level0-provisional`, commit `e5fe60c`)
 - **Date drafted**: `2026-12-31`

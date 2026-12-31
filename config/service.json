@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "file_classification": "team-approved B11 FastAPI scoring service configuration",
+  "updated_date": "2026-12-31",
+  "decision_ref": "DEC-041",
+  "constants": {
+    "service_version": {
+      "value": "0.2.0",
+      "reason": "Semantic version tag matching the B10 release bundle and scoring API contract.",
+      "source": "DEC-041, docs/specs/B11-scoring-service.md"
+    },
+    "rate_limit_requests_per_min": {
+      "value": 30,
+      "reason": "Protect the free-tier Hugging Face Space CPU from burst abuse on /scenario requests without blocking normal interactive use.",
+      "source": "DEC-041, Blueprint v2.0 Section 15 and Section 21"
+    },
+    "max_request_bytes": {
+      "value": 16384,
+      "reason": "Bound JSON request body size to 16 KiB because a single 10-feature vector is under 1 KiB.",
+      "source": "DEC-041, Blueprint v2.0 Section 15"
+    },
+    "default_allowed_origins": {
+      "value": [
+        "http://localhost:3000",
+        "http://127.0.0.1:3000"
+      ],
+      "reason": "Restrict CORS to local dev origins by default; production Vercel origins are supplied via AQUATRACE_ALLOWED_ORIGINS.",
+      "source": "DEC-041, AGENT.md Section 3 Rule 7"
+    },
+    "cold_start_notice": {
+      "value": "This scoring service runs on a free CPU tier and may sleep after inactivity. The first request after a pause can take longer; the Coastal risk map does not depend on this service.",
+      "reason": "Inform users honestly about free-tier cold starts as required by Blueprint v2.0 Section 12.",
+      "source": "Blueprint v2.0 Section 12, DEC-041"
+    },
+    "scenario_caution_text": {
+      "value": "Scenario output is a relative model sensitivity check within observed ranges. It is not a forecast, not causal proof of pollution sources, and not health or safety advice.",
+      "reason": "Attach an explicit caution to every /scenario response per Blueprint v2.0 Section 12 and AGENT.md Section 2.",
+      "source": "AGENT.md Section 2, Blueprint v2.0 Section 12, DEC-041"
+    },
+    "non_causal_attribution_note": {
+      "value": "Attributions describe how the Ridge model weighted these predictors for this score. They do not prove causal drivers or assign blame for pollution.",
+      "reason": "Prevent users from reading model weights as pollution blame or source attribution.",
+      "source": "AGENT.md Section 2, DEC-038, DEC-041"
+    },
+    "claim_boundary_note": {
+      "value": "Relative proxy screening scores only. Sentinel-2 does not detect microplastic particles, and scores are not concentrations without in-situ calibration.",
+      "reason": "Keep every scoring response aligned with AGENT.md Section 2 wording limits.",
+      "source": "AGENT.md Section 2, DEC-039, DEC-041"
+    }
+  }
+}

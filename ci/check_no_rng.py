@@ -83,12 +83,14 @@ def check_directory(target_dir: Path) -> list[str]:
 
 def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
-    errors = check_directory(repo_root / "pipeline")
+    errors: list[str] = []
+    for dirname in ("pipeline", "service"):
+        errors.extend(check_directory(repo_root / dirname))
     if errors:
         for err in errors:
             print(f"ERROR: {err}", file=sys.stderr)
         return 1
-    print("RNG/hardcode guard passed: 0 violations in pipeline/")
+    print("RNG/hardcode guard passed: 0 violations in pipeline/ and service/")
     return 0
 
 
