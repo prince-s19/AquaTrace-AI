@@ -318,3 +318,8 @@ Format: **ID · Date · Status · Topic · Decision & Reason · Source / Owner**
 - **Topic**: B9 implemented — Ridge primary, cross-conformal 90% intervals, attributions, and RQ4
 - **Decision / Record**: Approved Option A: select **Ridge** (`spatial RMSE 0.034794`) as primary served model for `v0.2.0` while comparing XGBoost side-by-side; added `shap` and `mapie` to `models/requirements-colab.in` (cross-checked with exact finite-sample quantile in `pipeline/uncertainty.py`); `RQ4` discharge perturbation set to `+25%` capped at observed `p95`. Added `pipeline/uncertainty.py`, Colab-only `models/colab_uncertainty.py`, thin `models/AquaTrace_B9_Uncertainty.ipynb`, and `tests/test_b9_uncertainty.py`. Awaiting real Colab run output.
 - **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-039` · 2026-12-31 · Approved by Prince S
+- **Topic**: B10 implemented — Appendix B release bundle, cards, and 7-check hard blocking gate
+- **Decision / Record**: Approved Option A: empirical quartiles (`p25`, `p50`, `p75`) for relative `MODERATE` / `HIGH` / `VERY HIGH` / `CRITICAL` bands, and freshness label `"Updated monthly (scheduled)"` (never `"live"`). Added `config/release.json`, `pipeline/release_gate.py` (blocks broken audit, missing provenance, non-finite JSON, forbidden wording claims, invalid Appendix B fields, `DEC-013` run-record failure, RNG/local-fit violations), `pipeline/release_bundle.py` (atomic `release/current.json` pointer preserving last good release on block), `docs/data-card.md`, `docs/model-card.md` (limitations first, verified Appendix C citations only), and `tests/test_b10_release_gate.py`.
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).

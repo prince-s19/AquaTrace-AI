@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "file_classification": "team-approved B10 release bundle and gate settings",
+  "updated_date": "2026-12-31",
+  "decision_ref": "DEC-039",
+  "constants": {
+    "pipeline_version": {
+      "value": "0.2.0",
+      "reason": "Semantic version tag for the Phase 4 release pipeline.",
+      "source": "DEC-039, docs/specs/B10-release-bundle-and-gate.md"
+    },
+    "score_scale_name": {
+      "value": "level_0_uncalibrated_b04_reflectance_v1",
+      "reason": "Documents the Level 0 relative optical proxy scale so users never confuse scores with particle concentrations.",
+      "source": "DEC-034, DEC-039, Word blueprint v1.0 Appendix B"
+    },
+    "category_method": {
+      "value": "empirical_quartiles_p25_p50_p75",
+      "reason": "Option A approved by Prince S: relative screening bands (MODERATE < p25, HIGH p25-p50, VERY HIGH p50-p75, CRITICAL >= p75) across 2025 non-null baseline observations, avoiding arbitrary thresholds or ceiling clipping.",
+      "source": "DEC-039, docs/specs/B10-release-bundle-and-gate.md"
+    },
+    "freshness_label": {
+      "value": "Updated monthly (scheduled)",
+      "reason": "Matches the actual monthly composite schedule; never uses the word 'live' for scheduled data.",
+      "source": "DEC-001, AGENT.md Section 2, DEC-039"
+    },
+    "data_card_url": {
+      "value": "https://github.com/prince-s19/AquaTrace-AI/blob/main/docs/data-card.md",
+      "reason": "Canonical repository link to the versioned Data Card required in Appendix B.",
+      "source": "Word blueprint v1.0 Appendix B, DEC-039"
+    },
+    "forbidden_public_phrases": {
+      "value": [
+        "live map",
+        "detects microplastic particles",
+        "microplastic particle detected",
+        "safe beach",
+        "unsafe beach",
+        "safe to swim",
+        "unsafe to swim"
+      ],
+      "reason": "Hard wording guard preventing overstated claims or safety/health advice in public release records.",
+      "source": "AGENT.md Section 2, DEC-001, DEC-039"
+    },
+    "level_0_forbidden_unit_phrases": {
+      "value": [
+        "particles per cubic metre",
+        "particles/m3",
+        "particles/m^3"
+      ],
+      "reason": "Level 0 proxy records must never claim microplastic particle concentrations without in-situ calibration.",
+      "source": "AGENT.md Section 2, DEC-034, DEC-039"
+    }
+  }
+}
