@@ -207,3 +207,22 @@ Format: **ID · Date · Status · Topic · Decision & Reason · Source / Owner**
   - **Verification**: `.venv\Scripts\python.exe ci/run_checks.py` exited `0` (`Python 3.12.10`, `Node.js v26.15.1`; `pytest`: `11 passed, 0 failed, 0 skipped`; `Vitest`: `1 passed, 0 failed, 0 skipped`).
   - **Status**: B2 remains **in progress, pending site table and downgrade values**. Not done. B3 not started.
 - **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-024` · 2026-12-31 · Approved by Prince S
+- **Topic**: Confirmed 24-site list and stratum defaults (`OQ-001` / `DEC-019`)
+- **Decision**: Confirmed defaults for the 24-site Bay of Bengal and Sundarbans screening set:
+  1. **Brahmaputra–Meghna**: dropped (overlaps Hooghly and Sundarbans systems).
+  2. **Paradip**: removed from the urban group (about 4–5 km from the Mahanadi mouth).
+  3. **Chilika**: kept in the estuary group as a documented exception (lagoon, not a true estuary).
+  4. **Digha**: replaced by the **Rasulpur** river mouth.
+  5. **Urban fourth port**: **Thoothukudi**.
+  6. **Rural fourth site**: **Puri** coast.
+- **Final 24 site names and strata** (`6 / 6 / 4 / 4 / 4 = 24`):
+  - **River mouths (6)**: Hooghly, Mahanadi (False Point), Godavari (Kakinada), Krishna (Machilipatnam), Subarnarekha, Rasulpur.
+  - **Estuaries (6)**: Rushikulya, Vamsadhara, Gosthani, Pennar, Cauvery (Poompuhar), Chilika lagoon mouth *(exception, see above)*.
+  - **Mangroves (4)**: Bidyadhari, Matla, Bhitarkanika, Pichavaram.
+  - **Urban open coast (4)**: Visakhapatnam port, Chennai (Ennore), Puducherry, Thoothukudi port.
+  - **Rural open coast (4)**: Ganjam, Srikakulam, Nagapattinam, Puri.
+- **Rule**: No coordinates written into `data/reference/sites.csv` yet. Sourced coordinates are tracked in `docs/site-coordinates-working.md` until imagery checks and upstream source records are complete.
+- **Note**: `config/thresholds.json` (`DEC-020`) was committed in `7cb68ce`.
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).
