@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "file_classification": "evidence-grade rules (downgrade thresholds PENDING)",
-  "updated_date": "2026-12-30",
-  "decision_ref": "DEC-021",
+  "file_classification": "evidence-grade rules (locked per DEC-026)",
+  "updated_date": "2026-12-31",
+  "decision_ref": "DEC-021, DEC-026",
   "constants": {
     "grade_a_definition": {
       "value": "Calibrated against in-situ field measurements",
@@ -30,16 +30,14 @@
       "source": "DEC-021 (OQ-008), AGENT.md Section 10"
     },
     "high_cloud_loss_downgrade_threshold_pct": {
-      "value": null,
-      "status": "PENDING (DEC-021)",
-      "reason": "Maximum acceptable cloud-loss percentage before downgrading a site one step (B to C). Left empty pending team confirmation.",
-      "source": "DEC-021 (OQ-008)"
+      "value": 50,
+      "reason": "Downgrade B to C when more than 50% of months in the study window lack a valid cloud-free composite (more than half the year obscured), avoiding false downgrades during normal Bay of Bengal monsoon cloudiness.",
+      "source": "DEC-021 (OQ-008), DEC-026"
     },
     "small_river_discharge_check_downgrade_rule": {
-      "value": null,
-      "status": "PENDING (DEC-021)",
-      "reason": "Criterion defining an unchecked small-river discharge that downgrades a site one step (B to C). Left empty pending team confirmation.",
-      "source": "DEC-021 (OQ-008)"
+      "value": "no_gauge_and_distance_to_cell_km_gt_15",
+      "reason": "Downgrade B to C only when no river gauge check is available AND the nearest GloFAS 0.1-degree (~11 km) grid cell is more than 15 km away, flagging genuinely ungauged/distant small rivers without penalising river mouths on a GloFAS cell.",
+      "source": "DEC-021 (OQ-008), DEC-026"
     }
   }
 }

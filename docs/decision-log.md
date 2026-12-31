@@ -226,3 +226,23 @@ Format: **ID · Date · Status · Topic · Decision & Reason · Source / Owner**
 - **Rule**: No coordinates written into `data/reference/sites.csv` yet. Sourced coordinates are tracked in `docs/site-coordinates-working.md` until imagery checks and upstream source records are complete.
 - **Note**: `config/thresholds.json` (`DEC-020`) was committed in `7cb68ce`.
 - **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-025` · 2026-12-31 · Approved by Prince S
+- **Topic**: Widen site-table longitude bound `LON_MIN` from `79.0` to `78.0`
+- **Decision**: Update `LON_MIN` in `data/reference/schema.py` and `data/reference/sites.schema.json` from `79.0` to `78.0` (WGS84, EPSG:4326).
+- **Reason**: Covers **Thoothukudi port** (`8.7500° N, 78.1800° E`, Gulf of Mannar, approved urban 4th port in `DEC-024`) while still excluding Arabian Sea sites (e.g., prototype `Mumbai` ~`72.8° E`, `Kochi` ~`76.27° E`). Negative out-of-range fixture uses `70.0° E`, still rejected cleanly.
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-026` · 2026-12-31 · Approved (by Prince S delegation)
+- **Topic**: Practical `DEC-021` evidence-grade downgrade thresholds (`config/evidence_grades.json`)
+- **Decision**: Set the two previously `PENDING (DEC-021)` downgrade rules:
+  - `high_cloud_loss_downgrade_threshold_pct = 50` (downgrade `B` → `C` when `> 50%` of months in the window lack a valid cloud-free composite).
+  - `small_river_discharge_check_downgrade_rule = "no_gauge_and_distance_to_cell_km_gt_15"` (downgrade `B` → `C` only when there is no gauge check **and** the nearest GloFAS 0.1° cell is `> 15 km` away).
+- **Reason**: Avoids falsely downgrading normal monsoon-affected Bay of Bengal sites or river mouths located directly on a GloFAS grid cell, while still honestly flagging persistently obscured or distant ungauged sites. Zero `DEC-020` locked thresholds altered.
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-027` · 2026-12-31 · Approved by Prince S
+- **Topic**: B3 specification approved; tracked provenance manifest path & stdlib-first architecture
+- **Decision**: Approve `docs/specs/B3-provenance-and-downloads.md`. Track committed provenance, failure, and missing-data JSON records in `release/provenance/` (avoids modifying B1's `.gitignore` and adds zero new top-level folders). Implement core B3 provenance, dry-run, failure-handling, checksum verification, and RNG/hardcode guard in Python `3.12` stdlib; `cdsapi` and `pystac-client` live in lazy provider adapters added and hash-locked when `H3` credentials arrive and Prince S says `"run the download"`.
+- **Note**: `data/reference/sites.csv` remains header-only until visual imagery checks for the 24 candidates are completed (no fake `verified_against_imagery = true`).
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).

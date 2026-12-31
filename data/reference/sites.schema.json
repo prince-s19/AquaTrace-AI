@@ -26,16 +26,16 @@
   "coordinate_bounds_wgs84": {
     "latitude_min": 5.0,
     "latitude_max": 24.5,
-    "longitude_min": 79.0,
+    "longitude_min": 78.0,
     "longitude_max": 93.0,
-    "note": "Screening bounds for the Indian east coast and Sundarbans (excludes Arabian Sea). Confirm exact bounds when approving OQ-001 rows."
+    "note": "Screening bounds for the Indian east coast, Gulf of Mannar (Thoothukudi port), and Sundarbans (excludes Arabian Sea). Widened LON_MIN from 79.0 to 78.0 per DEC-025."
   },
   "field_rules": {
     "site_id": "Unique non-empty stable identifier",
     "name": "Non-empty site display name",
     "stratum": "One of the five keys in strata_targets (Word blueprint v1.0 Section 5.1)",
     "latitude": "Finite WGS84 decimal degrees within [5.0, 24.5]",
-    "longitude": "Finite WGS84 decimal degrees within [79.0, 93.0]",
+    "longitude": "Finite WGS84 decimal degrees within [78.0, 93.0]",
     "buffer_km": "Finite positive number (> 0)",
     "nearest_gauge_or_glofas_cell": "Non-empty identifier of nearest gauge or GloFAS grid cell",
     "distance_to_cell_km": "Finite number >= 0",

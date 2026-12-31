@@ -55,16 +55,17 @@ def test_thresholds_config_valid_and_locked_to_dec_020() -> None:
     assert c["baseline_check_must_beat_climatology"]["value"] is True
 
 
-def test_evidence_grades_config_valid_with_pending_downgrade_values() -> None:
+def test_evidence_grades_config_valid_and_locked_to_dec_026() -> None:
     doc = config_schema.validate_config_file(
         REPO_ROOT / "config" / "evidence_grades.json",
-        allow_pending=True,
+        allow_pending=False,
     )
     c = doc["constants"]
-    assert c["high_cloud_loss_downgrade_threshold_pct"]["value"] is None
-    assert "PENDING" in c["high_cloud_loss_downgrade_threshold_pct"]["status"]
-    assert c["small_river_discharge_check_downgrade_rule"]["value"] is None
-    assert "PENDING" in c["small_river_discharge_check_downgrade_rule"]["status"]
+    assert c["high_cloud_loss_downgrade_threshold_pct"]["value"] == 50
+    assert (
+        c["small_river_discharge_check_downgrade_rule"]["value"]
+        == "no_gauge_and_distance_to_cell_km_gt_15"
+    )
 
 
 def test_site_table_has_required_header_and_zero_rows() -> None:

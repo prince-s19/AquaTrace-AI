@@ -35,12 +35,13 @@ VALID_STRATA_COUNTS: dict[str, int] = {
     "rural_open_coast": 4,
 }
 
-# Screening bounding box for Indian east coast & Sundarbans (WGS84, EPSG:4326).
-# Excludes Arabian Sea sites (e.g., prototype Mumbai at ~72.8 E).
-# Confirm exact bounds with Prince S when approving the 24 site rows (OQ-001 / DEC-019).
+# Screening bounding box for Indian east coast, Gulf of Mannar (Thoothukudi port),
+# and Sundarbans (WGS84, EPSG:4326). Widened LON_MIN from 79.0 to 78.0 per DEC-025
+# so Thoothukudi port (~78.18 E) is covered while still excluding Arabian Sea sites
+# (e.g., prototype Mumbai at ~72.8 E and Kochi at ~76.27 E).
 LAT_MIN = 5.0
 LAT_MAX = 24.5
-LON_MIN = 79.0
+LON_MIN = 78.0
 LON_MAX = 93.0
 
 
