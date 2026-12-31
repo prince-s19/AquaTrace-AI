@@ -171,7 +171,7 @@ def extract_glofas_monthly(
         lat_name = _pick_coord_name(ds, ("latitude", "lat"), "latitude")
         lon_name = _pick_coord_name(ds, ("longitude", "lon"), "longitude")
         time_name = _pick_coord_name(ds, ("valid_time", "time"), "time")
-        var_name = _pick_data_var(ds, ("dis24", "discharge", "avg_river"), "GloFAS discharge")
+        var_name = _pick_data_var(ds, ("avg_dis", "dis24", "discharge", "avg_river"), "GloFAS discharge")
         if var_name is None:
             raise KeyError(f"No discharge variable found in {list(ds.data_vars)}")
 
