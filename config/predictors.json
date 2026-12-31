@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "file_classification": "team-approved B6 predictor and leakage-audit settings",
+  "updated_date": "2026-12-31",
+  "decision_ref": "DEC-033",
+  "constants": {
+    "lag_months": {
+      "value": [0, 1, 2],
+      "reason": "Capture concurrent (t) and 1- to 2-month lagged (t-1, t-2) river discharge and precipitation transport into coastal zones within the 12-month 2025 study window.",
+      "source": "DEC-033, docs/specs/B6-predictors-and-feature-audit.md"
+    },
+    "glofas_max_match_distance_deg": {
+      "value": 0.25,
+      "reason": "Search radius (~28 km) to find the nearest wet/active GloFAS 0.1-degree river-discharge grid cell without snapping to dry land cells.",
+      "source": "DEC-033, docs/specs/B6-predictors-and-feature-audit.md"
+    },
+    "glofas_distance_downgrade_km": {
+      "value": 15.0,
+      "reason": "Match DEC-026 threshold flagging ungauged sites whose nearest active GloFAS cell is farther than 15 km for B-to-C evidence downgrade.",
+      "source": "DEC-026, config/evidence_grades.json"
+    },
+    "high_cloud_loss_downgrade_pct": {
+      "value": 50.0,
+      "reason": "Match DEC-026 threshold flagging sites missing valid cloud-free Sentinel-2 composites for more than 50% of months in the study window.",
+      "source": "DEC-026, config/evidence_grades.json"
+    },
+    "era5_evaporation_api_key": {
+      "value": "total_evaporation",
+      "reason": "Reflect live Copernicus CDS rename from 'evaporation' to 'total_evaporation' observed during B3 Run #3 (2026-12-31).",
+      "source": "B3 Run #3 log (2026-12-31), DEC-030"
+    },
+    "leakage_single_feature_abs_r_max": {
+      "value": 0.98,
+      "reason": "Stage 7 audit safety gate blocking any single feature whose Pearson |r| or Spearman |rho| reaches >= 0.98 against the target.",
+      "source": "DEC-033, AGENT.md Section 3 Rule 4"
+    },
+    "leakage_single_feature_r2_max": {
+      "value": 0.95,
+      "reason": "Stage 7 audit safety gate blocking any single feature explaining >= 95% of target variance linearly.",
+      "source": "DEC-033, AGENT.md Section 3 Rule 4"
+    },
+    "leakage_full_ols_r2_max": {
+      "value": 0.99,
+      "reason": "Stage 7 audit safety gate blocking any predictor set that deterministically reconstructs the target (OLS R^2 >= 0.99), directly preventing prototype Cell 6/17 echoes.",
+      "source": "DEC-033, docs/prototype-audit.md Section 2.1"
+    },
+    "banned_prototype_leak_names": {
+      "value": [
+        "water_turbidity_score",
+        "transport_potential",
+        "monsoon_intensity",
+        "risk_score",
+        "microplastic_risk_score"
+      ],
+      "reason": "Explicitly ban the prototype target and target-defining helper columns so they can never re-enter model predictors X.",
+      "source": "docs/prototype-audit.md Section 2.1, AGENT.md Section 4"
+    },
+    "allowed_hydro_met_features": {
+      "value": [
+        "glofas_discharge_mean_lag0",
+        "glofas_discharge_mean_lag1",
+        "glofas_discharge_mean_lag2",
+        "glofas_discharge_max_lag0",
+        "glofas_discharge_p90_lag0",
+        "era5_precipitation_lag0",
+        "era5_precipitation_lag1",
+        "era5_precipitation_lag2",
+        "era5_total_evaporation_lag0",
+        "era5_wind_speed_10m_lag0",
+        "era5_temperature_2m_lag0"
+      ],
+      "reason": "Disjoint hydro-meteorological predictors approved for Level 0 B7 Option A (predicting optical turbidity index without optical band leakage).",
+      "source": "DEC-033, DEC-034, docs/specs/B7-target-ladder.md"
+    },
+    "metadata_only_columns": {
+      "value": [
+        "site_id",
+        "month",
+        "scene_count",
+        "valid_pixel_fraction",
+        "discharge_source",
+        "distance_to_cell_km",
+        "calibration_status",
+        "source_checksums",
+        "missing_reason",
+        "cloud_loss_downgrade",
+        "discharge_check_downgrade"
+      ],
+      "reason": "Keep identifiers, provenance hashes, and data-quality flags strictly separate from model predictor matrix X.",
+      "source": "DEC-033, Blueprint v2.0 Section 9"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # B6 Specification — Predictors Table and Feature Leakage Audit
 
-- **Status**: **Draft — awaiting Prince S approval** (no B6 code written yet)
+- **Status**: **Done (code & audit gate passing; real 288-row execution pending local/Colab mount of backed-up B3 raw artifacts)** (`2026-12-31`, `DEC-033`)
 - **Build item**: B6 (`AGENT.md` Section 7; Blueprint v2.0 Sections 8, 9, and 20 — Stages 6 and 7)
 - **Prerequisite**: Phase 2 / B4 & B5 done (`DEC-031` commit `22e73b7`, `DEC-032` commit `7309d8c`)
 - **Date drafted**: `2026-12-31`

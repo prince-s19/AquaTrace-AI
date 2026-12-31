@@ -288,3 +288,8 @@ Format: **ID · Date · Status · Topic · Decision & Reason · Source / Owner**
 - **Topic**: B5 implemented — provisional turbidity calibration (zero fitting without field data)
 - **Decision / Record**: Added `pipeline/turbidity_calibration.py` anchored to Nechad, Ruddick & Park (2010, DOI verified in Appendix C). Because `data/field/` currently has `0` in-situ records, B5 runs strictly in `provisional_uncalibrated` mode (`held_out_error_ntu = null`, `grade_a_eligible = false`, zero fitting per `DEC-018` and `DEC-013`). Field validator excludes `blank_qc_pass == false`, rejects negative/NaN turbidity, and enforces the `±2 day` scene match rule. Tests in `tests/test_b5_calibration.py`.
 - **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-033` · 2026-12-31 · Approved by Prince S
+- **Topic**: B6 implemented — predictors table, wet GloFAS cell matcher, and Stage 7 leakage audit gate
+- **Decision / Record**: Approved all B6 recommended settings: lags `[0, 1, 2]` months (`null` with `lag_before_study_window` at `2025-01`/`02`), GloFAS wet-cell radius `0.25°` (flagging `>15 km` per `DEC-026`), `total_evaporation` ERA5 rename, and Stage 7 leakage gates (`|r| >= 0.98`, single-feature `R² >= 0.95`, full-`X` OLS `R² >= 0.99`). Added `config/predictors.json`, `pipeline/predictors.py`, `pipeline/leakage_audit.py` (uses modified Gram-Schmidt orthonormalization so collinear predictors cannot hide deterministic target echoes), and `tests/test_b6_predictors_and_audit.py`. Heavy `.nc` readers (`numpy`, `pandas`, `xarray`, `netCDF4`) kept out of light CI `requirements.lock` and listed in Colab `models/requirements-colab.in` (`DEC-035`).
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).
