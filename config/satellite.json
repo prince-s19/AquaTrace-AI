@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "file_classification": "satellite preprocessing and index configuration",
+  "updated_date": "2026-12-31",
+  "decision_ref": "DEC-031",
+  "constants": {
+    "max_cloud_fraction": {
+      "value": 0.4,
+      "reason": "Primary scene-level cloud threshold dropping Sentinel-2 scenes with more than 40% cloud over a site buffer.",
+      "source": "Blueprint v2.0 Section 8 (Stage 2), Word blueprint v1.0 Section 8"
+    },
+    "cloud_sensitivity_thresholds": {
+      "value": [0.2, 0.3, 0.4],
+      "reason": "Sensitivity suite comparing results across stricter and primary cloud thresholds.",
+      "source": "Word blueprint v1.0 Section 9.4"
+    },
+    "excluded_scl_classes": {
+      "value": [0, 1, 3, 8, 9, 10, 11],
+      "reason": "ESA Sentinel-2 L2A Scene Classification Layer codes excluded as invalid surface observations: no_data(0), saturated_or_defective(1), cloud_shadows(3), cloud_medium(8), cloud_high(9), thin_cirrus(10), snow_ice(11).",
+      "source": "ESA Sentinel-2 L2A SCL specification, Blueprint v2.0 Section 8"
+    },
+    "reflectance_scale_factor": {
+      "value": 10000.0,
+      "reason": "Standard Sentinel-2 L2A digital number to surface reflectance divisor.",
+      "source": "ESA Sentinel-2 L2A Product Specification"
+    },
+    "baseline_0400_boa_add_offset": {
+      "value": -1000.0,
+      "reason": "ESA processing baseline >= 04.00 BOA_ADD_OFFSET applied before dividing by 10000; always read baseline from scene metadata before applying.",
+      "source": "ESA Sentinel-2 L2A Processing Baseline 04.00+"
+    },
+    "normalized_index_range": {
+      "value": [-1.0, 1.0],
+      "reason": "Mathematical physical bounds for normalized difference indices (NDVI, NDWI, NDCI); out-of-range outputs are flagged rather than clipped.",
+      "source": "B4 specification Section 3.3, DEC-031"
+    }
+  }
+}

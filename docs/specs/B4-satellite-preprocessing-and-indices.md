@@ -1,6 +1,6 @@
 # B4 Specification — Satellite Preprocessing, Compositing, and Spectral Indices
 
-- **Status**: **Draft — awaiting Prince S approval** (no B4 code written yet)
+- **Status**: **Done** (`2026-12-31`, `DEC-031`) — `config/satellite.json`, `pipeline/satellite_indices.py`, and analytical `FIXTURE, NOT DATA` unit tests passing (`ci/check_no_rng.py` + `ci/run_checks.py`).
 - **Build item**: B4 (`AGENT.md` Section 7; Blueprint v2.0 Sections 8 and 20 — Stages 2, 3, and 4)
 - **Prerequisite**: Phase 1 / B3 done (`DEC-030`, commit `7db63fb`: 26 verified provenance records, 24 `no_gauge_access`, 0 failures)
 - **Date drafted**: `2026-12-31`

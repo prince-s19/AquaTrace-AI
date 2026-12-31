@@ -278,3 +278,8 @@ Format: **ID · Date · Status · Topic · Decision & Reason · Source / Owner**
     - **Sentinel-2 L2A STAC JSONs (24 sites)**: complete 2025 metadata + SCL/band links. Total recorded raw size across 26 verified files: **`400.31 MB`** (`419,752,352` bytes).
   - **Retention note**: Raw binaries live in ephemeral GitHub Actions artifacts (`b3-raw-data-stac`, `b3-raw-data-reanalysis`, `retention-days: 14`). Back up to Google Drive / Hugging Face Hub before expiry so Phase 2–3 runs always have verified copies.
 - **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-031` · 2026-12-31 · Approved by Prince S
+- **Topic**: B4 implemented — Sentinel-2 L2A SCL masking, monthly median composites, and spectral indices
+- **Decision / Record**: Added `config/satellite.json` (constants with reasons/sources: `max_cloud_fraction = 0.4`, sensitivity `[0.2, 0.3, 0.4]`, excluded SCL classes `[0,1,3,8,9,10,11]`, scale `10000.0`, baseline `>= 04.00` offset `-1000.0`, normalized bounds `[-1.0, 1.0]`), `pipeline/satellite_indices.py` (stdlib only, `NaN`/`None` on masked pixels or zero denominators, explicit out-of-range flags without silent clipping), and `tests/test_b4_indices.py` (`FIXTURE, NOT DATA` analytical tests).
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).
