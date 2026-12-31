@@ -55,6 +55,16 @@
       "reason": "Explicitly ban the prototype target and target-defining helper columns so they can never re-enter model predictors X.",
       "source": "docs/prototype-audit.md Section 2.1, AGENT.md Section 4"
     },
+    "era5_variables_present_in_b3": {
+      "value": [
+        "2m_temperature",
+        "10m_u_component_of_wind",
+        "10m_v_component_of_wind",
+        "total_precipitation"
+      ],
+      "reason": "Exact 4 ERA5 variables verified inside B3 bay_of_bengal_era5_2025-01-01_2025-12-31.provenance.json (total_evaporation was not requested in B3).",
+      "source": "DEC-036, release/provenance/bay_of_bengal_era5_2025-01-01_2025-12-31.provenance.json"
+    },
     "allowed_hydro_met_features": {
       "value": [
         "glofas_discharge_mean_lag0",
@@ -65,12 +75,11 @@
         "era5_precipitation_lag0",
         "era5_precipitation_lag1",
         "era5_precipitation_lag2",
-        "era5_total_evaporation_lag0",
         "era5_wind_speed_10m_lag0",
         "era5_temperature_2m_lag0"
       ],
-      "reason": "Disjoint hydro-meteorological predictors approved for Level 0 B7 Option A (predicting optical turbidity index without optical band leakage).",
-      "source": "DEC-033, DEC-034, docs/specs/B7-target-ladder.md"
+      "reason": "Disjoint hydro-meteorological predictors actually downloaded in B3 for Level 0 B7 Option A (excludes era5_total_evaporation_lag0 which is absent from the B3 ERA5 file).",
+      "source": "DEC-033, DEC-034, DEC-036"
     },
     "metadata_only_columns": {
       "value": [
