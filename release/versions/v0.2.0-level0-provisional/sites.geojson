@@ -1,0 +1,557 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          87.9564,
+          21.6806
+        ]
+      },
+      "properties": {
+        "site_id": "hooghly_mouth",
+        "name": "Hooghly",
+        "stratum": "large_river_mouth",
+        "latest_date": "2025-12",
+        "score": 0.045502,
+        "interval_low": 0.0,
+        "interval_high": 0.098991,
+        "category": "MODERATE",
+        "evidence_grade": "C",
+        "evidence_reason": "Downgraded from B to C: outside training feature range.",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.7108,
+          20.2953
+        ]
+      },
+      "properties": {
+        "site_id": "mahanadi_false_point",
+        "name": "Mahanadi (False Point)",
+        "stratum": "large_river_mouth",
+        "latest_date": "2025-12",
+        "score": 0.043819,
+        "interval_low": 0.0,
+        "interval_high": 0.097309,
+        "category": "MODERATE",
+        "evidence_grade": "C",
+        "evidence_reason": "Downgraded from B to C: outside training feature range.",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          82.3518,
+          16.8313
+        ]
+      },
+      "properties": {
+        "site_id": "godavari_kakinada",
+        "name": "Godavari (Kakinada)",
+        "stratum": "large_river_mouth",
+        "latest_date": "2025-12",
+        "score": 0.064198,
+        "interval_low": 0.010708,
+        "interval_high": 0.117687,
+        "category": "MODERATE",
+        "evidence_grade": "B",
+        "evidence_reason": "Satellite and GloFAS discharge inputs only (no in-situ field calibration yet).",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.92,
+          15.735
+        ]
+      },
+      "properties": {
+        "site_id": "krishna_machilipatnam",
+        "name": "Krishna (Machilipatnam)",
+        "stratum": "large_river_mouth",
+        "latest_date": "2025-12",
+        "score": 0.069909,
+        "interval_low": 0.016419,
+        "interval_high": 0.123398,
+        "category": "HIGH",
+        "evidence_grade": "B",
+        "evidence_reason": "Satellite and GloFAS discharge inputs only (no in-situ field calibration yet).",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          87.3919,
+          21.555
+        ]
+      },
+      "properties": {
+        "site_id": "subarnarekha_mouth",
+        "name": "Subarnarekha",
+        "stratum": "large_river_mouth",
+        "latest_date": "2025-12",
+        "score": 0.050494,
+        "interval_low": 0.0,
+        "interval_high": 0.103983,
+        "category": "MODERATE",
+        "evidence_grade": "C",
+        "evidence_reason": "Downgraded from B to C: outside training feature range.",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          87.8908,
+          21.7914
+        ]
+      },
+      "properties": {
+        "site_id": "rasulpur_mouth",
+        "name": "Rasulpur",
+        "stratum": "large_river_mouth",
+        "latest_date": "2025-12",
+        "score": 0.049291,
+        "interval_low": 0.0,
+        "interval_high": 0.102781,
+        "category": "MODERATE",
+        "evidence_grade": "C",
+        "evidence_reason": "Downgraded from B to C: outside training feature range.",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.094,
+          19.398
+        ]
+      },
+      "properties": {
+        "site_id": "rushikulya_estuary",
+        "name": "Rushikulya",
+        "stratum": "estuary_or_creek",
+        "latest_date": "2025-12",
+        "score": 0.042447,
+        "interval_low": 0.0,
+        "interval_high": 0.095937,
+        "category": "MODERATE",
+        "evidence_grade": "C",
+        "evidence_reason": "Downgraded from B to C: outside training feature range.",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          84.131,
+          18.3419
+        ]
+      },
+      "properties": {
+        "site_id": "vamsadhara_estuary",
+        "name": "Vamsadhara",
+        "stratum": "estuary_or_creek",
+        "latest_date": "2025-12",
+        "score": 0.058697,
+        "interval_low": 0.005207,
+        "interval_high": 0.112186,
+        "category": "MODERATE",
+        "evidence_grade": "B",
+        "evidence_reason": "Satellite and GloFAS discharge inputs only (no in-situ field calibration yet).",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.4543,
+          17.8954
+        ]
+      },
+      "properties": {
+        "site_id": "gosthani_estuary",
+        "name": "Gosthani",
+        "stratum": "estuary_or_creek",
+        "latest_date": "2025-12",
+        "score": 0.0504,
+        "interval_low": 0.0,
+        "interval_high": 0.10389,
+        "category": "MODERATE",
+        "evidence_grade": "C",
+        "evidence_reason": "Downgraded from B to C: outside training feature range.",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.191,
+          14.579
+        ]
+      },
+      "properties": {
+        "site_id": "pennar_estuary",
+        "name": "Pennar",
+        "stratum": "estuary_or_creek",
+        "latest_date": "2025-12",
+        "score": 0.072546,
+        "interval_low": 0.019057,
+        "interval_high": 0.126036,
+        "category": "VERY HIGH",
+        "evidence_grade": "B",
+        "evidence_reason": "Satellite and GloFAS discharge inputs only (no in-situ field calibration yet).",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.855,
+          11.1439
+        ]
+      },
+      "properties": {
+        "site_id": "cauvery_poompuhar",
+        "name": "Cauvery (Poompuhar)",
+        "stratum": "estuary_or_creek",
+        "latest_date": "2025-12",
+        "score": 0.077102,
+        "interval_low": 0.023612,
+        "interval_high": 0.130592,
+        "category": "VERY HIGH",
+        "evidence_grade": "B",
+        "evidence_reason": "Satellite and GloFAS discharge inputs only (no in-situ field calibration yet).",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.5645,
+          19.694
+        ]
+      },
+      "properties": {
+        "site_id": "chilika_lagoon_mouth",
+        "name": "Chilika lagoon mouth",
+        "stratum": "estuary_or_creek",
+        "latest_date": "2025-12",
+        "score": 0.047675,
+        "interval_low": 0.0,
+        "interval_high": 0.101165,
+        "category": "MODERATE",
+        "evidence_grade": "C",
+        "evidence_reason": "Downgraded from B to C: outside training feature range.",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.7176,
+          21.9188
+        ]
+      },
+      "properties": {
+        "site_id": "bidyadhari_mangrove",
+        "name": "Bidyadhari",
+        "stratum": "mangrove_coast",
+        "latest_date": "2025-12",
+        "score": 0.046291,
+        "interval_low": 0.0,
+        "interval_high": 0.099781,
+        "category": "MODERATE",
+        "evidence_grade": "C",
+        "evidence_reason": "Downgraded from B to C: outside training feature range.",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.7205,
+          21.5812
+        ]
+      },
+      "properties": {
+        "site_id": "matla_mangrove",
+        "name": "Matla",
+        "stratum": "mangrove_coast",
+        "latest_date": "2025-12",
+        "score": 0.054789,
+        "interval_low": 0.001299,
+        "interval_high": 0.108278,
+        "category": "MODERATE",
+        "evidence_grade": "C",
+        "evidence_reason": "Downgraded from B to C: outside training feature range.",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          87.0025,
+          20.749
+        ]
+      },
+      "properties": {
+        "site_id": "bhitarkanika_mangrove",
+        "name": "Bhitarkanika",
+        "stratum": "mangrove_coast",
+        "latest_date": "2025-12",
+        "score": 0.051039,
+        "interval_low": 0.0,
+        "interval_high": 0.104529,
+        "category": "MODERATE",
+        "evidence_grade": "C",
+        "evidence_reason": "Downgraded from B to C: outside training feature range.",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.7808,
+          11.4317
+        ]
+      },
+      "properties": {
+        "site_id": "pichavaram_mangrove",
+        "name": "Pichavaram",
+        "stratum": "mangrove_coast",
+        "latest_date": "2025-12",
+        "score": 0.076,
+        "interval_low": 0.02251,
+        "interval_high": 0.129489,
+        "category": "VERY HIGH",
+        "evidence_grade": "B",
+        "evidence_reason": "Satellite and GloFAS discharge inputs only (no in-situ field calibration yet).",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.306,
+          17.6915
+        ]
+      },
+      "properties": {
+        "site_id": "visakhapatnam_port",
+        "name": "Visakhapatnam port",
+        "stratum": "urban_open_coast",
+        "latest_date": "2025-12",
+        "score": 0.052552,
+        "interval_low": 0.0,
+        "interval_high": 0.106042,
+        "category": "MODERATE",
+        "evidence_grade": "C",
+        "evidence_reason": "Downgraded from B to C: outside training feature range.",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.3516,
+          13.2516
+        ]
+      },
+      "properties": {
+        "site_id": "chennai_ennore",
+        "name": "Chennai (Ennore)",
+        "stratum": "urban_open_coast",
+        "latest_date": "2025-12",
+        "score": 0.073132,
+        "interval_low": 0.019643,
+        "interval_high": 0.126622,
+        "category": "VERY HIGH",
+        "evidence_grade": "B",
+        "evidence_reason": "Satellite and GloFAS discharge inputs only (no in-situ field calibration yet).",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.8365,
+          11.934
+        ]
+      },
+      "properties": {
+        "site_id": "puducherry_coast",
+        "name": "Puducherry",
+        "stratum": "urban_open_coast",
+        "latest_date": "2025-12",
+        "score": 0.070878,
+        "interval_low": 0.017388,
+        "interval_high": 0.124367,
+        "category": "HIGH",
+        "evidence_grade": "B",
+        "evidence_reason": "Satellite and GloFAS discharge inputs only (no in-situ field calibration yet).",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.18,
+          8.75
+        ]
+      },
+      "properties": {
+        "site_id": "thoothukudi_port",
+        "name": "Thoothukudi port",
+        "stratum": "urban_open_coast",
+        "latest_date": "2025-12",
+        "score": 0.08206,
+        "interval_low": 0.028571,
+        "interval_high": 0.13555,
+        "category": "CRITICAL",
+        "evidence_grade": "B",
+        "evidence_reason": "Satellite and GloFAS discharge inputs only (no in-situ field calibration yet).",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          84.7831,
+          19.106
+        ]
+      },
+      "properties": {
+        "site_id": "ganjam_sonapur",
+        "name": "Ganjam (Sonapur Beach)",
+        "stratum": "rural_open_coast",
+        "latest_date": "2025-12",
+        "score": 0.04835,
+        "interval_low": 0.0,
+        "interval_high": 0.101839,
+        "category": "MODERATE",
+        "evidence_grade": "C",
+        "evidence_reason": "Downgraded from B to C: outside training feature range.",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          84.5963,
+          18.8815
+        ]
+      },
+      "properties": {
+        "site_id": "srikakulam_baruva",
+        "name": "Srikakulam (Baruva Beach)",
+        "stratum": "rural_open_coast",
+        "latest_date": "2025-12",
+        "score": 0.040289,
+        "interval_low": 0.0,
+        "interval_high": 0.093779,
+        "category": "MODERATE",
+        "evidence_grade": "C",
+        "evidence_reason": "Downgraded from B to C: outside training feature range.",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.854,
+          10.6819
+        ]
+      },
+      "properties": {
+        "site_id": "nagapattinam_velankanni",
+        "name": "Nagapattinam (Velankanni)",
+        "stratum": "rural_open_coast",
+        "latest_date": "2025-12",
+        "score": 0.081125,
+        "interval_low": 0.027636,
+        "interval_high": 0.134615,
+        "category": "CRITICAL",
+        "evidence_grade": "B",
+        "evidence_reason": "Satellite and GloFAS discharge inputs only (no in-situ field calibration yet).",
+        "target_level": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.055,
+          19.849
+        ]
+      },
+      "properties": {
+        "site_id": "puri_balukhand",
+        "name": "Puri (Balukhand Beach)",
+        "stratum": "rural_open_coast",
+        "latest_date": "2025-12",
+        "score": 0.054603,
+        "interval_low": 0.001113,
+        "interval_high": 0.108093,
+        "category": "MODERATE",
+        "evidence_grade": "C",
+        "evidence_reason": "Downgraded from B to C: outside training feature range.",
+        "target_level": 0
+      }
+    }
+  ]
+}
