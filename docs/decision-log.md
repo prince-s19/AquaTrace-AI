@@ -283,3 +283,8 @@ Format: **ID · Date · Status · Topic · Decision & Reason · Source / Owner**
 - **Topic**: B4 implemented — Sentinel-2 L2A SCL masking, monthly median composites, and spectral indices
 - **Decision / Record**: Added `config/satellite.json` (constants with reasons/sources: `max_cloud_fraction = 0.4`, sensitivity `[0.2, 0.3, 0.4]`, excluded SCL classes `[0,1,3,8,9,10,11]`, scale `10000.0`, baseline `>= 04.00` offset `-1000.0`, normalized bounds `[-1.0, 1.0]`), `pipeline/satellite_indices.py` (stdlib only, `NaN`/`None` on masked pixels or zero denominators, explicit out-of-range flags without silent clipping), and `tests/test_b4_indices.py` (`FIXTURE, NOT DATA` analytical tests).
 - **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-032` · 2026-12-31 · Approved by Prince S
+- **Topic**: B5 implemented — provisional turbidity calibration (zero fitting without field data)
+- **Decision / Record**: Added `pipeline/turbidity_calibration.py` anchored to Nechad, Ruddick & Park (2010, DOI verified in Appendix C). Because `data/field/` currently has `0` in-situ records, B5 runs strictly in `provisional_uncalibrated` mode (`held_out_error_ntu = null`, `grade_a_eligible = false`, zero fitting per `DEC-018` and `DEC-013`). Field validator excludes `blank_qc_pass == false`, rejects negative/NaN turbidity, and enforces the `±2 day` scene match rule. Tests in `tests/test_b5_calibration.py`.
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).

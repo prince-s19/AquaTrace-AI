@@ -1,6 +1,6 @@
 # B5 Specification — Local Turbidity Calibration (Provisional Until Field Data Exists)
 
-- **Status**: **Draft — awaiting Prince S approval** (no B5 code written yet)
+- **Status**: **Done** (`2026-12-31`, `DEC-032`) — `pipeline/turbidity_calibration.py` runs in honest `provisional_uncalibrated` mode on real empty `data/field/` (`held_out_error_ntu = null`, `grade_a_eligible = false`), with `FIXTURE, NOT DATA` QC/matching tests passing.
 - **Build item**: B5 (`AGENT.md` Section 7; Blueprint v2.0 Sections 8 and 20 — Stage 5)
 - **Prerequisite**: B4 approved and passing
 - **Date drafted**: `2026-12-31`
