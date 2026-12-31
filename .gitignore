@@ -47,5 +47,6 @@ coverage/
 web/coverage/
 
 # OS and editor metadata
+ci/refresh_output/
 .DS_Store
 Thumbs.db

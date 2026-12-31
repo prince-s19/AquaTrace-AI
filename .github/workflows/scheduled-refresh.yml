@@ -1,0 +1,92 @@
+name: Scheduled Refresh (Scoring & Gate Only)
+
+on:
+  schedule:
+    # 5th of every month at 04:00 UTC (matches "Updated monthly (scheduled)", DEC-043).
+    - cron: "0 4 5 * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Refresh mode (never trains — DEC-013)"
+        required: true
+        type: choice
+        default: "dry-run"
+        options:
+          - dry-run
+          - refresh
+          - forced-failure-test
+
+concurrency:
+  group: aquatrace-refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  scheduled-refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+
+      - name: Install locked dependencies
+        run: python -m pip install --require-hashes -r requirements.lock
+
+      - name: Enforce RNG and DEC-013 Colab-only fit guards
+        run: |
+          python ci/check_no_rng.py
+          python ci/check_no_local_fit.py
+          python ci/check_model_run_record.py
+
+      - name: Execute scheduled refresh via ci/ script
+        id: refresh
+        run: |
+          MODE="${{ github.event.inputs.mode || 'refresh' }}"
+          python ci/run_scheduled_refresh.py --mode "$MODE" --trigger "${{ github.event_name }}"
+
+      - name: Upload refresh run record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: refresh-run-record-${{ github.run_number }}
+          path: ci/refresh_output/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Open or update failure alert issue on scheduled failure
+        if: failure() && github.event_name == 'schedule'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = "Scheduled refresh failed — last good release preserved";
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = `Scheduled refresh run failed. \`release/current.json\` was left pointing at the last verified good release.\n\nRun log: ${runUrl}`;
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              labels: "refresh-failure"
+            });
+            if (issues.length > 0) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issues[0].number,
+                body
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: ["refresh-failure"]
+              });
+            }

@@ -1,6 +1,6 @@
 # B13 Specification — Scheduled Refresh Workflow and Failure Handling
 
-- **Status**: **Draft — awaiting Prince S approval** (zero code written yet)
+- **Status**: **Implemented locally (forced-failure & rollback tests PASS); awaiting 3 consecutive real scheduled GitHub Actions runs to close B13** (`2026-12-31`, `DEC-043`)
 - **Build item**: B13 (`AGENT.md` Sections 3, 5, 7, and 9; Blueprint v2.0 Sections 11, 16, 17, 18, 19, and 20; `DEC-003`, `DEC-013`, `DEC-018`)
 - **Prerequisite**: B10 release gate passing (`e5fe60c`); B11 & B12 specifications approved
 - **Date drafted**: `2026-12-31`
