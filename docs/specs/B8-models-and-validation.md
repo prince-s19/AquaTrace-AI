@@ -1,6 +1,6 @@
 # B8 Specification — Models, Nested Tuning, Spatial Validation, Ablations (Colab-Only Training)
 
-- **Status**: **Draft — awaiting Prince S approval** (no B8 code written yet; incorporates `DEC-013` Training Location Rule)
+- **Status**: **Code & `DEC-013` CI guards passing — awaiting H7 Google Colab training run** (`2026-12-31`, `DEC-035`; do not close B8 until Colab `run_record.json` passes CI check)
 - **Build item**: B8 (`AGENT.md` Section 7; Blueprint v2.0 Sections 8, 9, 10, and 20 — Stage 9)
 - **Prerequisite**: B6 (leakage audit gate) and B7 (target ladder) approved and passing on real data
 - **Date drafted**: `2026-12-31`

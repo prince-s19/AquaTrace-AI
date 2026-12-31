@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "file_classification": "team-approved B8 modelling and spatial validation configuration",
+  "updated_date": "2026-12-31",
+  "decision_ref": "DEC-035, DEC-013",
+  "constants": {
+    "random_seed": {
+      "value": 42,
+      "reason": "Fixed deterministic seed recorded in every Colab run_record.json for reproducible model training.",
+      "source": "DEC-035, Blueprint v2.0 Section 8 (Stage 9)"
+    },
+    "training_location_rule": {
+      "value": "google_colab_only",
+      "reason": "Model training runs exclusively in Google Colab via models/colab_train.py; never locally, in CI, or in the scoring service.",
+      "source": "DEC-013, DEC-035"
+    },
+    "spatial_block_scheme": {
+      "value": "4_coastal_geographic_blocks",
+      "reason": "Option A approved by Prince S: groups nearby sites (including Hooghly and Rasulpur 14.1 km apart) in the same block to prevent proximity leakage.",
+      "source": "DEC-035, docs/specs/B8-models-and-validation.md"
+    },
+    "spatial_blocks": {
+      "value": {
+        "north_bengal_sundarbans": [
+          "hooghly_mouth",
+          "rasulpur_mouth",
+          "subarnarekha_mouth",
+          "bidyadhari_mangrove",
+          "matla_mangrove"
+        ],
+        "odisha": [
+          "mahanadi_false_point",
+          "bhitarkanika_mangrove",
+          "chilika_lagoon_mouth",
+          "puri_balukhand",
+          "rushikulya_estuary",
+          "ganjam_sonapur"
+        ],
+        "andhra_pradesh": [
+          "srikakulam_baruva",
+          "vamsadhara_estuary",
+          "gosthani_estuary",
+          "visakhapatnam_port",
+          "godavari_kakinada",
+          "krishna_machilipatnam",
+          "pennar_estuary"
+        ],
+        "tamil_nadu_puducherry": [
+          "chennai_ennore",
+          "puducherry_coast",
+          "pichavaram_mangrove",
+          "cauvery_poompuhar",
+          "nagapattinam_velankanni",
+          "thoothukudi_port"
+        ]
+      },
+      "reason": "Covers all 24 approved sites from data/reference/sites.csv (5+6+7+6=24) in contiguous coastal regions for outer spatial block CV.",
+      "source": "DEC-035, data/reference/sites.csv"
+    },
+    "temporal_train_end_month": {
+      "value": "2025-08",
+      "reason": "First 8 months of the 2025 study window used as training split in temporal holdout.",
+      "source": "DEC-029, Blueprint v2.0 Section 10"
+    },
+    "temporal_test_start_month": {
+      "value": "2025-09",
+      "reason": "Last 4 months of the 2025 study window held out for temporal generalization testing.",
+      "source": "DEC-029, Blueprint v2.0 Section 10"
+    },
+    "ridge_alphas": {
+      "value": [0.1, 1.0, 10.0, 100.0],
+      "reason": "Compact logarithmic grid for nested inner spatial CV tuning of Ridge baseline.",
+      "source": "DEC-035, Blueprint v2.0 Section 10"
+    },
+    "random_forest_grid": {
+      "value": {
+        "n_estimators": [100, 200],
+        "max_depth": [3, 6]
+      },
+      "reason": "Small regularised grid suitable for <= 288 site-month rows inside nested spatial CV.",
+      "source": "DEC-035, Blueprint v2.0 Section 10"
+    },
+    "xgboost_grid": {
+      "value": {
+        "n_estimators": [50, 100],
+        "max_depth": [2, 4],
+        "learning_rate": [0.05, 0.1]
+      },
+      "reason": "Small regularised grid preventing overfitting on 24 coastal sites inside nested spatial CV.",
+      "source": "DEC-035, Blueprint v2.0 Section 10"
+    }
+  }
+}

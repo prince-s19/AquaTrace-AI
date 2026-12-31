@@ -1,0 +1,9 @@
+# Google Colab training dependencies (DEC-013, DEC-035).
+# Install in Colab only (keeps local/CI Python 3.12 requirements.lock lightweight).
+# Exact resolved versions are recorded automatically inside run_record.json.
+numpy
+pandas
+xarray
+netCDF4
+scikit-learn
+xgboost

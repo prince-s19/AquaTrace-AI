@@ -60,13 +60,15 @@ def main() -> int:
         print("ERROR: 'npm' was not found on PATH.", file=sys.stderr)
         return 2
 
+    rc_rng = run_step("rng guard", [sys.executable, "ci/check_no_rng.py"])
+    rc_fit = run_step("colab-only fit guard", [sys.executable, "ci/check_no_local_fit.py"])
+    rc_rec = run_step("model run-record check", [sys.executable, "ci/check_model_run_record.py"])
     rc_pytest = run_step("pytest", [sys.executable, "-m", "pytest"])
     rc_vitest = run_step("npm test", [npm_bin, "--prefix", "web", "test"])
 
-    if rc_pytest != 0:
-        return rc_pytest
-    if rc_vitest != 0:
-        return rc_vitest
+    for rc in (rc_rng, rc_fit, rc_rec, rc_pytest, rc_vitest):
+        if rc != 0:
+            return rc
     return 0
 
 
