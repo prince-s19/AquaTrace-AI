@@ -26,8 +26,19 @@ def test_evalscript_excludes_all_config_scl_classes() -> None:
     script = build_scl_masked_evalscript(excluded)
     assert "REFLECTANCE" in script
     assert "dataMask" in script
+    assert '"B05"' in script
+    assert "bands: 5" in script
     for cls in excluded:
         assert f"samples.SCL !== {int(cls)}" in script
+
+
+def test_compute_spectral_indices_contract_matches_extractor() -> None:
+    # FIXTURE, NOT DATA: guards against key mismatches between B4 and Colab extractor
+    from pipeline.satellite_indices import compute_spectral_indices
+
+    out = compute_spectral_indices({"B02": 0.05, "B03": 0.08, "B04": 0.12, "B05": 0.16, "B08": 0.04})
+    for key in ("ndvi", "ndwi", "turbidity_red", "turbidity_ratio_b04_b03", "ndci", "flags"):
+        assert key in out
 
 
 def test_verify_b3_checksum_passes_and_rejects_mismatch(tmp_path: Path) -> None:

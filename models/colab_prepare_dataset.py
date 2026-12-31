@@ -72,11 +72,11 @@ def build_scl_masked_evalscript(excluded_scl_classes: list[int]) -> str:
 function setup() {{
     return {{
         input: [{{
-            bands: ["B02", "B03", "B04", "B08", "SCL", "dataMask"],
-            units: ["REFLECTANCE", "REFLECTANCE", "REFLECTANCE", "REFLECTANCE", "DN", "DN"]
+            bands: ["B02", "B03", "B04", "B05", "B08", "SCL", "dataMask"],
+            units: ["REFLECTANCE", "REFLECTANCE", "REFLECTANCE", "REFLECTANCE", "REFLECTANCE", "DN", "DN"]
         }}],
         output: [
-            {{ id: "bands", bands: 4, sampleType: "FLOAT32" }},
+            {{ id: "bands", bands: 5, sampleType: "FLOAT32" }},
             {{ id: "dataMask", bands: 1 }}
         ]
     }};
@@ -85,7 +85,7 @@ function setup() {{
 function evaluatePixel(samples) {{
     const valid = samples.dataMask === 1 && ({cond}) ? 1 : 0;
     return {{
-        bands: [samples.B02, samples.B03, samples.B04, samples.B08],
+        bands: [samples.B02, samples.B03, samples.B04, samples.B05, samples.B08],
         dataMask: [valid]
     }};
 }}
@@ -265,7 +265,11 @@ def extract_era5_monthly(
 
     datasets = [xr.open_dataset(p) for p in nc_files]
     try:
-        merged = xr.merge(datasets) if len(datasets) > 1 else datasets[0]
+        merged = (
+            xr.merge(datasets, join="outer", compat="no_conflicts")
+            if len(datasets) > 1
+            else datasets[0]
+        )
         lat_name = _pick_coord_name(merged, ("latitude", "lat"), "latitude")
         lon_name = _pick_coord_name(merged, ("longitude", "lon"), "longitude")
         time_name = _pick_coord_name(merged, ("valid_time", "time"), "time")
@@ -433,12 +437,19 @@ def fetch_sentinel2_monthly_stats(
         for bucket in body.get("data", []):
             ym = str(bucket["interval"]["from"])[:7]
             outputs = bucket.get("outputs", {}).get("bands", {}).get("bands", {})
-            b_stats = [outputs.get(f"B{i}", {}).get("stats", {}) for i in range(4)]
+            b_stats = [outputs.get(f"B{i}", {}).get("stats", {}) for i in range(5)]
             sample_count = int(b_stats[0].get("sampleCount", 0) or 0)
             nodata_count = int(b_stats[0].get("noDataCount", 0) or 0)
             valid_count = max(0, sample_count - nodata_count)
             valid_frac = (valid_count / sample_count) if sample_count > 0 else 0.0
-            medians = [s.get("percentiles", {}).get("50.0") for s in b_stats]
+            medians = [
+                (
+                    s.get("percentiles", {}).get("50.0")
+                    if "50.0" in s.get("percentiles", {})
+                    else s.get("percentiles", {}).get("50")
+                )
+                for s in b_stats
+            ]
 
             if valid_count == 0 or any(m is None or m == "NaN" for m in medians):
                 optical_monthly[(site_id, ym)] = {
@@ -449,24 +460,25 @@ def fetch_sentinel2_monthly_stats(
                 }
                 continue
 
-            b02, b03, b04, b08 = (float(m) for m in medians)
-            idx_out = compute_spectral_indices({"B02": b02, "B03": b03, "B04": b04, "B08": b08})
-            indices = idx_out["indices"]
-            turb = indices.get("turbidity_index")
-            b04_b03 = (b04 / b03) if b03 != 0.0 else None
+            b02, b03, b04, b05, b08 = (float(m) for m in medians)
+            indices = compute_spectral_indices(
+                {"B02": b02, "B03": b03, "B04": b04, "B05": b05, "B08": b08}
+            )
+            turb = indices["turbidity_red"]
+            b04_b03 = indices["turbidity_ratio_b04_b03"]
+            ndvi = indices["ndvi"]
+            ndwi = indices["ndwi"]
+            ndci = indices["ndci"]
             optical_monthly[(site_id, ym)] = {
                 "scene_count": 1,
                 "valid_pixel_fraction": round(valid_frac, 4),
                 "b04": b04,
-                "b04_b03_ratio": None if b04_b03 is None or math.isnan(b04_b03) else b04_b03,
-                "ndvi": None if indices.get("ndvi") is None or math.isnan(indices["ndvi"]) else indices["ndvi"],
-                "ndwi": None if indices.get("ndwi") is None or math.isnan(indices["ndwi"]) else indices["ndwi"],
-                "turbidity_index": None if turb is None or math.isnan(turb) else turb,
-                "chlorophyll_index": (
-                    None
-                    if indices.get("chlorophyll_index") is None or math.isnan(indices["chlorophyll_index"])
-                    else indices["chlorophyll_index"]
-                ),
+                "b04_b03_ratio": None if not math.isfinite(b04_b03) else b04_b03,
+                "ndvi": None if not math.isfinite(ndvi) else ndvi,
+                "ndwi": None if not math.isfinite(ndwi) else ndwi,
+                "turbidity_index": None if not math.isfinite(turb) else turb,
+                "chlorophyll_index": None if not math.isfinite(ndci) else ndci,
+                "spectral_flags": indices["flags"],
                 "source_checksum": resp_sha,
             }
 
