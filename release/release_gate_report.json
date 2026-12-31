@@ -1,0 +1,20 @@
+{
+  "promoted": true,
+  "release_location_note": "Full results.json and sites.geojson written to Google Drive MyDrive/aquatrace/release/ (copy into release/ for B12 web build).",
+  "pointer": {
+    "active_release_version": "v0.2.0-level0-provisional",
+    "previous_release_version": null,
+    "results_path": "versions/v0.2.0-level0-provisional/results.json",
+    "results_sha256": "aaafdb9591d979949ee168e43ed3846d8632900c8c5b88f1ca96647e381f96fd",
+    "geojson_path": "versions/v0.2.0-level0-provisional/sites.geojson",
+    "geojson_sha256": "c9ae3890da8548546a639fdd1f8b0e89343292abcb35ac2364c89753e4071a04",
+    "promoted_at_utc": "2026-12-31T12:13:42.450718Z"
+  },
+  "gate": {
+    "gate_status": "PASS",
+    "violation_count": 0,
+    "violations": [],
+    "record_count": 288,
+    "plain_english_summary": "Release gate PASSED (288 records verified; safe to promote)."
+  }
+}

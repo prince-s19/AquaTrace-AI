@@ -1,6 +1,6 @@
 # B10 Specification — Release Bundle and Hard Blocking Release Gate
 
-- **Status**: **Code, cards & blocking gate passing — awaiting real B9 predictions to emit `release/results.json`** (`2026-12-31`, `DEC-039`)
+- **Status**: **Done** (`2026-12-31`, `DEC-040`) — real `v0.2.0-level0-provisional` bundle (`288` Appendix B records, `240` scored / `48` unscored) PASSED all 7 hard-blocking release-gate checks (`0` violations).
 - **Build item**: B10 (`AGENT.md` Section 7; Blueprint v2.0 Sections 8, 9, 11, 17, and 20 — Stage 11; Word blueprint v1.0 Appendix B)
 - **Prerequisite**: B9 completed on real data (`predictions_with_intervals.json`, `uncertainty_report.json`)
 - **Date drafted**: `2026-12-31`

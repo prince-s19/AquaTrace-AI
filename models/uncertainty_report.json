@@ -1,0 +1,84 @@
+{
+  "model_version": "v0.2.0-ridge-level0-provisional",
+  "primary_served_model": "ridge",
+  "selected_ridge_alpha": 100.0,
+  "colab_session": "colab-2026-12-31-b9-run1",
+  "git_commit_hash": "21a5a05502bbfc15079c1063f0b50f90126d5713",
+  "completed_at_utc": "2026-12-31T12:13:41.776296Z",
+  "library_versions": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.4.1"
+  },
+  "input_file_checksums": {
+    "/content/drive/MyDrive/aquatrace/b6_b7_dataset.json": "7d0ac6cf9170159067a4c1cd9fe6acab2a300d7d59a3cbca6d5cc077887a9f50",
+    "/content/drive/MyDrive/aquatrace/audit_report.json": "f56ae479e7d3e88ee959c2302ae8b43b22d6ea258a33fd51d33410f6d7cd9ce5",
+    "/content/drive/MyDrive/aquatrace/glofas_cell_matches.json": "6c366cdb11b5ccb2225093b9cef4e6074e0337054d4fd9b70c803fcc7ad08480"
+  },
+  "conformal_half_width_ridge_90": 0.05349,
+  "rq3_conformal_ridge": {
+    "n": 194,
+    "covered_count": 175,
+    "nominal_coverage_pct": 90.0,
+    "empirical_coverage_pct": 90.21,
+    "mean_width": 0.106613,
+    "target_band_pct": [
+      85.0,
+      95.0
+    ],
+    "status": "meets_band"
+  },
+  "rq3_conformal_xgboost": {
+    "n": 194,
+    "covered_count": 175,
+    "nominal_coverage_pct": 90.0,
+    "empirical_coverage_pct": 90.21,
+    "mean_width": 0.104834,
+    "target_band_pct": [
+      85.0,
+      95.0
+    ],
+    "status": "meets_band"
+  },
+  "rq4_direction_ridge": {
+    "n_pairs": 179,
+    "increased_count": 179,
+    "direction_match_pct": 100.0,
+    "threshold_pct": 90.0,
+    "status": "meets_reference",
+    "note": "Directional sanity check only, not causal proof (DEC-020)."
+  },
+  "rq4_direction_xgboost": {
+    "n_pairs": 179,
+    "increased_count": 0,
+    "direction_match_pct": 0.0,
+    "threshold_pct": 90.0,
+    "status": "below_reference",
+    "note": "Directional sanity check only, not causal proof (DEC-020)."
+  },
+  "xgboost_shap_mean_abs": {
+    "glofas_discharge_mean_lag0": 0.00012,
+    "glofas_discharge_mean_lag1": 0.000696,
+    "glofas_discharge_mean_lag2": 0.001158,
+    "glofas_discharge_max_lag0": 0.00031,
+    "glofas_discharge_p90_lag0": 0.0,
+    "era5_precipitation_lag0": 0.004697,
+    "era5_precipitation_lag1": 0.002118,
+    "era5_precipitation_lag2": 0.000997,
+    "era5_wind_speed_10m_lag0": 0.006066,
+    "era5_temperature_2m_lag0": 0.004271
+  },
+  "ridge_score_quartiles": {
+    "p25": 0.066302,
+    "p50": 0.072055,
+    "p75": 0.078936
+  },
+  "scored_rows": 240,
+  "unscored_rows": 48,
+  "grade_counts": {
+    "A": 0,
+    "B": 272,
+    "C": 16
+  }
+}

@@ -39,5 +39,16 @@
 
 - **RQ1**: `not_testable_no_field_data` (requires real `data/field/` sampling).
 - **RQ2**: `gap_within_threshold` (`7.95%` < `20.0%`).
-- **RQ3**: Conformal `90%` interval coverage (`85%–95%` band) — evaluated in **B9** Colab run.
-- **RQ4**: Discharge direction monotonicity (`>= 90%`) — evaluated in **B9** Colab run.
+- **RQ3** (`90%` conformal intervals, target `85%–95%`, `DEC-040`):
+  - **Ridge**: **`90.21%`** (`175/194`, mean width `0.106613`, half-width `±0.05349`) → **`meets_band`**.
+  - **XGBoost**: **`90.21%`** (`175/194`, mean width `0.104834`) → **`meets_band`**.
+- **RQ4** (`+25%` `glofas_discharge_mean_lag0` capped at `p95`, target `>= 90%`, `DEC-040`):
+  - **Ridge**: **`100.0%`** (`179/179`) → **`meets_reference`**.
+  - **XGBoost**: **`0.0%`** (`0/179`, `mean |SHAP|` on `glofas_discharge_mean_lag0` = `0.00012` vs `era5_wind_speed_10m_lag0` = `0.006066`) → **`below_reference`**.
+
+## 4. Phase 4 Release Bundle (`v0.2.0-level0-provisional`, `DEC-040`)
+
+- **Scored / unscored**: `240` scored (`2025-03` to `2025-12`), `48` unscored (`2025-01` & `2025-02` boundary lags honestly `null`).
+- **Evidence grades (`DEC-021`/`DEC-026`)**: Grade `A = 0`, Grade `B = 272`, Grade `C = 16`.
+- **Empirical quartiles**: `p25 = 0.066302`, `p50 = 0.072055`, `p75 = 0.078936`.
+- **Release gate**: **`PASS`** (`0` violations across `288` records; `results_sha256`: `aaafdb9591d979949ee168e43ed3846d8632900c8c5b88f1ca96647e381f96fd`, `geojson_sha256`: `c9ae3890da8548546a639fdd1f8b0e89343292abcb35ac2364c89753e4071a04`).
