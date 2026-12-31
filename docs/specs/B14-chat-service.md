@@ -1,6 +1,6 @@
 # B14 Specification — Grounded Chat Service (Retrieval, Generation, Numeric Check)
 
-- **Status**: **Draft — awaiting Prince S approval** (zero code written yet)
+- **Status**: **Implemented locally with Groq fallback (`8/8` tests PASS); awaiting `H6` live Gemini/Groq keys for live smoke test** (`2026-12-31`, `DEC-044`)
 - **Build item**: B14 (`AGENT.md` Sections 2, 3, 7, and 10; Blueprint v2.0 Sections 14, 15, 17, and 20; `DEC-007`, `DEC-018`, `DEC-020`)
 - **Prerequisite**: B10 release bundle (`e5fe60c`) and B12 web shell (`e81e5d5`)
 - **Date drafted**: `2026-12-31`

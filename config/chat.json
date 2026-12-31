@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "file_classification": "team-approved B14 grounded chat service configuration",
+  "updated_date": "2026-12-31",
+  "decision_ref": "DEC-044",
+  "constants": {
+    "max_question_chars": {
+      "value": 500,
+      "reason": "Prevent oversized prompt injection or abuse payloads while allowing natural coastal questions.",
+      "source": "DEC-044, Blueprint v2.0 Section 15"
+    },
+    "rate_limit_per_min": {
+      "value": 15,
+      "reason": "Protect free-tier Gemini and Groq quotas from rapid burst requests per client.",
+      "source": "DEC-044, Blueprint v2.0 Section 15 and Section 21"
+    },
+    "daily_cap_per_client": {
+      "value": 100,
+      "reason": "Bound daily per-client token usage against free-tier API caps.",
+      "source": "DEC-044, Blueprint v2.0 Section 15"
+    },
+    "stale_after_days": {
+      "value": 45,
+      "reason": "Match config/web.json threshold: name stale/archive data before any figure when latest composite exceeds 45 days.",
+      "source": "config/web.json, AGENT.md Section 10, DEC-044"
+    },
+    "max_regen_attempts": {
+      "value": 1,
+      "reason": "Blueprint Section 14 rule: regenerate once on numeric/citation/wording failure, then fall back to the structured record.",
+      "source": "Blueprint v2.0 Section 14, DEC-044"
+    },
+    "llm_timeout_seconds": {
+      "value": 15,
+      "reason": "Fail fast on stalled Gemini or Groq calls so fallback responds promptly.",
+      "source": "DEC-044, Blueprint v2.0 Section 15"
+    },
+    "verified_citations": {
+      "value": [
+        {
+          "id": "biermann_2020",
+          "author_key": "biermann",
+          "year": 2020,
+          "label": "Biermann et al. (2020), Scientific Reports 10:5364"
+        },
+        {
+          "id": "van_sebille_2020",
+          "author_key": "sebille",
+          "year": 2020,
+          "label": "van Sebille et al. (2020), Environmental Research Letters 15:023003"
+        },
+        {
+          "id": "nechad_2010",
+          "author_key": "nechad",
+          "year": 2010,
+          "label": "Nechad et al. (2010), Remote Sensing of Environment 114:854-866"
+        },
+        {
+          "id": "banik_2024",
+          "author_key": "banik",
+          "year": 2024,
+          "label": "Banik et al. (2024), Environmental Pollution 342:123036"
+        }
+      ],
+      "reason": "Only verified Appendix C references may be cited in chat answers (AGENT.md Rule 10).",
+      "source": "AGENT.md Section 3 Rule 10 and Section 4, Word blueprint v1.0 Appendix C"
+    },
+    "banned_unverified_citations": {
+      "value": [
+        "kumar 2022",
+        "kumar et al. 2022",
+        "kumar et al. (2022)",
+        "xu 2021",
+        "xu et al. 2021",
+        "xu et al. (2021)",
+        "ravi 2018",
+        "ravi et al. 2018",
+        "ravi et al. (2018)"
+      ],
+      "reason": "Explicitly block the three unverified references flagged in AGENT.md Section 4.",
+      "source": "AGENT.md Section 4, docs/prototype-audit.md"
+    },
+    "forbidden_public_phrases": {
+      "value": [
+        "live map",
+        "detects microplastic particles",
+        "microplastic particle detected",
+        "safe beach",
+        "unsafe beach",
+        "safe to swim",
+        "unsafe to swim",
+        "safe to eat",
+        "unsafe to eat",
+        "particles per cubic metre",
+        "particles/m3",
+        "particles/m^3"
+      ],
+      "reason": "Hard wording guard preventing overstated claims or health/safety advice.",
+      "source": "AGENT.md Section 2, config/release.json, DEC-044"
+    },
+    "provider_order": {
+      "value": ["gemini", "groq", "deterministic_fallback"],
+      "reason": "Prince S requested Groq API as optional server-side fallback when Gemini is unavailable or rate-limited; both pass identical verification, and deterministic record fallback guarantees 0% numeric error.",
+      "source": "DEC-044, DEC-007"
+    }
+  }
+}
