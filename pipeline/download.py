@@ -163,11 +163,142 @@ def build_download_plan(
     return plan
 
 
+def _months_in_range(start_date: str, end_date: str) -> tuple[list[str], list[str]]:
+    start_year, start_month = int(start_date[:4]), int(start_date[5:7])
+    end_year, end_month = int(end_date[:4]), int(end_date[5:7])
+    years = [str(y) for y in range(start_year, end_year + 1)]
+    if start_year == end_year:
+        months = [f"{m:02d}" for m in range(start_month, end_month + 1)]
+    else:
+        months = [f"{m:02d}" for m in range(1, 13)]
+    return years, months
+
+
+def _site_bbox_wsen(lat: float, lon: float, buffer_km: float) -> list[float]:
+    import math
+
+    dlat = buffer_km / 111.0
+    dlon = buffer_km / max(111.0 * math.cos(math.radians(lat)), 1e-6)
+    return [
+        round(lon - dlon, 5),
+        round(lat - dlat, 5),
+        round(lon + dlon, 5),
+        round(lat + dlat, 5),
+    ]
+
+
+def build_regional_download_plan(
+    sites: list[dict[str, str]],
+    *,
+    start_date: str,
+    end_date: str,
+    regional_bbox_nwse: list[float],
+    gauge_access_sites: set[str] | None = None,
+) -> list[DownloadRequest]:
+    """Construct compact B3 plan: 1 ERA5 box + 1 GloFAS box + 24 CDSE STAC searches.
+
+    Avoids 48 separate CDS/EWDS queue jobs and keeps total storage small (MBs, not GBs):
+    Sentinel-2 stores STAC item metadata + asset URLs JSON rather than full 800 MB .SAFE archives.
+    """
+    granted = gauge_access_sites or set()
+    years, months = _months_in_range(start_date, end_date)
+    days = [f"{d:02d}" for d in range(1, 32)]
+    plan: list[DownloadRequest] = [
+        DownloadRequest(
+            request_id=f"bay_of_bengal_era5_{start_date}_{end_date}",
+            provider="cds_era5",
+            source_url=CDS_ERA5_URL,
+            product_name="reanalysis-era5-single-levels-monthly-means",
+            product_version="ERA5",
+            licence_and_attribution="Copernicus Climate Change Service (CC BY 4.0 / C3S licence)",
+            target_rel_path=f"era5/bay_of_bengal_{start_date}_{end_date}.nc",
+            parameters={
+                "product_type": ["monthly_averaged_reanalysis"],
+                "variable": [
+                    "2m_temperature",
+                    "10m_u_component_of_wind",
+                    "10m_v_component_of_wind",
+                    "total_precipitation",
+                ],
+                "year": years,
+                "month": months,
+                "time": ["00:00"],
+                "area": regional_bbox_nwse,
+                "data_format": "netcdf",
+                "download_format": "unarchived",
+            },
+        ),
+        DownloadRequest(
+            request_id=f"bay_of_bengal_glofas_{start_date}_{end_date}",
+            provider="ewds_glofas",
+            source_url=EWDS_GLOFAS_URL,
+            product_name="cems-glofas-historical",
+            product_version="GloFAS v4.0",
+            licence_and_attribution="Copernicus Emergency Management Service (CEMS-FLOODS licence)",
+            target_rel_path=f"glofas/bay_of_bengal_{start_date}_{end_date}.nc",
+            parameters={
+                "system_version": ["version_4_0"],
+                "hydrological_model": ["lisflood"],
+                "product_type": ["consolidated"],
+                "variable": ["river_discharge_in_the_last_24_hours"],
+                "hyear": years,
+                "hmonth": months,
+                "hday": days,
+                "area": regional_bbox_nwse,
+                "data_format": "netcdf",
+            },
+        ),
+    ]
+
+    for row in sites:
+        site_id = row["site_id"].strip()
+        lat = float(row["latitude"])
+        lon = float(row["longitude"])
+        buf_km = float(row["buffer_km"])
+        plan.append(
+            DownloadRequest(
+                request_id=f"{site_id}_s2l2a_stac_{start_date}_{end_date}",
+                provider="cdse_stac",
+                source_url=CDSE_STAC_URL,
+                product_name="sentinel-2-l2a",
+                product_version="L2A_STAC_METADATA_WITH_SCL",
+                licence_and_attribution="Contains modified Copernicus Sentinel data (ESA)",
+                target_rel_path=f"sentinel2/{site_id}_{start_date}_{end_date}.stac.json",
+                parameters={
+                    "collections": ["sentinel-2-l2a"],
+                    "bbox": _site_bbox_wsen(lat, lon, buf_km),
+                    "datetime": f"{start_date}T00:00:00Z/{end_date}T23:59:59Z",
+                    "site_id": site_id,
+                    "include_scl": True,
+                },
+            )
+        )
+        if site_id not in granted:
+            plan.append(
+                DownloadRequest(
+                    request_id=f"{site_id}_gauge_{start_date}_{end_date}",
+                    provider="river_gauge",
+                    source_url=GAUGE_PORTAL_URL,
+                    product_name="india_wris_or_grdc_gauge",
+                    product_version="unavailable",
+                    licence_and_attribution="N/A — no gauge access granted",
+                    target_rel_path=f"gauges/{site_id}_{start_date}_{end_date}.csv",
+                    parameters={
+                        "site_id": site_id,
+                        "start_date": start_date,
+                        "end_date": end_date,
+                    },
+                    missing_reason="no_gauge_access",
+                )
+            )
+
+    return plan
+
+
 def default_provider_fetch(req: DownloadRequest, temp_path: Path) -> None:
     """Lazy real-provider adapter. Never called in dry-run mode or unit tests.
 
-    Requires H3 credentials in environment variables and optional provider
-    libraries (cdsapi / pystac-client) hash-locked before real downloads run.
+    Reads credentials strictly from environment variables (never printed or logged).
     """
     if req.provider in ("cds_era5", "ewds_glofas"):
         if not os.environ.get("CDSAPI_KEY"):
@@ -176,7 +307,7 @@ def default_provider_fetch(req: DownloadRequest, temp_path: Path) -> None:
             import cdsapi  # type: ignore[import-not-found]
         except ImportError as exc:
             raise RuntimeError(
-                "cdsapi is not installed; add and lock it in requirements.lock before real downloads."
+                "cdsapi is not installed; install from requirements.lock."
             ) from exc
         if req.provider == "ewds_glofas":
             url = os.environ.get("EWDSAPI_URL", "https://ewds.climate.copernicus.eu/api")
@@ -187,16 +318,33 @@ def default_provider_fetch(req: DownloadRequest, temp_path: Path) -> None:
         return
 
     if req.provider == "cdse_stac":
+        import json
+
         try:
-            import pystac_client  # type: ignore[import-not-found]
+            from pystac_client import Client  # type: ignore[import-not-found]
         except ImportError as exc:
             raise RuntimeError(
-                "pystac-client is not installed; add and lock it in requirements.lock before real downloads."
+                "pystac-client is not installed; install from requirements.lock."
             ) from exc
-        _ = pystac_client
-        raise RuntimeError(
-            "CDSE authenticated asset download adapter awaits H3 credentials and explicit 'run the download' approval."
+        catalog = Client.open(req.source_url)
+        search = catalog.search(
+            collections=req.parameters["collections"],
+            bbox=req.parameters["bbox"],
+            datetime=req.parameters["datetime"],
         )
+        items = [item.to_dict() for item in search.items()]
+        payload = {
+            "site_id": req.parameters["site_id"],
+            "query": {
+                "collections": req.parameters["collections"],
+                "bbox": req.parameters["bbox"],
+                "datetime": req.parameters["datetime"],
+            },
+            "item_count": len(items),
+            "items": items,
+        }
+        temp_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        return
 
     raise RuntimeError(f"Unsupported or unconfigured provider: {req.provider}")
 

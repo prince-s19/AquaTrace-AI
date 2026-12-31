@@ -7,9 +7,13 @@ requires-python = ">=3.12,<3.13"
 dependencies = []
 
 [project.optional-dependencies]
-# B1 pins base test tooling only; larger dependencies are added per build item.
+# B1 pins base test tooling; B3 adds real-data provider clients (DEC-029).
 dev = [
   "pytest==9.2.0",
+]
+download = [
+  "cdsapi==0.7.7",
+  "pystac-client==0.9.1",
 ]
 
 [tool.pytest.ini_options]

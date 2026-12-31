@@ -1,0 +1,61 @@
+name: B3 Real Data Download (Manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run mode (dry-run makes zero network calls; download fetches real Copernicus data)"
+        required: true
+        type: choice
+        default: dry-run
+        options:
+          - dry-run
+          - download
+
+jobs:
+  b3-fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+
+      - name: Install locked dependencies
+        run: python -m pip install --require-hashes --no-deps -r requirements.lock
+
+      - name: Run RNG and hardcode guard
+        run: python ci/check_no_rng.py
+
+      - name: Execute B3 downloader via ci/ script
+        env:
+          CDSAPI_URL: ${{ secrets.CDSAPI_URL }}
+          CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+          EWDSAPI_URL: https://ewds.climate.copernicus.eu/api
+          CDSE_CLIENT_ID: ${{ secrets.CDSE_CLIENT_ID }}
+          CDSE_CLIENT_SECRET: ${{ secrets.CDSE_CLIENT_SECRET }}
+        run: |
+          if [ "${{ inputs.mode }}" = "download" ]; then
+            python ci/run_b3_download.py --download
+          else
+            python ci/run_b3_download.py --dry-run
+          fi
+
+      - name: Upload provenance, failure, and missing-data records
+        if: always() && inputs.mode == 'download'
+        uses: actions/upload-artifact@v4
+        with:
+          name: b3-provenance-records
+          path: release/provenance/
+          retention-days: 14
+
+      - name: Upload raw data artifact (ephemeral, never committed)
+        if: success() && inputs.mode == 'download'
+        uses: actions/upload-artifact@v4
+        with:
+          name: b3-raw-data
+          path: data/raw/
+          retention-days: 14

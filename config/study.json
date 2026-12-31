@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "file_classification": "team-approved study window and data-access settings",
+  "updated_date": "2026-12-31",
+  "decision_ref": "DEC-029",
+  "constants": {
+    "study_start_date": {
+      "value": "2025-01-01",
+      "reason": "Start of complete 12-month calendar year covering all four coastal seasons (pre-monsoon, SW monsoon, NE monsoon, winter) with consolidated ERA5/GloFAS availability.",
+      "source": "DEC-029, Blueprint v2.0 Section 10"
+    },
+    "study_end_date": {
+      "value": "2025-12-31",
+      "reason": "End of complete 12-month study window enabling the 8-month train / 4-month temporal holdout split.",
+      "source": "DEC-029, Blueprint v2.0 Section 10"
+    },
+    "regional_bbox_nwse": {
+      "value": [23.0, 77.5, 8.0, 89.5],
+      "reason": "Compact [North, West, South, East] box enclosing all 24 approved sites (8.75–21.79 N, 78.18–88.72 E) so ERA5 and GloFAS download in 1 request each instead of 24 queued jobs.",
+      "source": "DEC-029, DEC-025, data/reference/sites.csv"
+    },
+    "gauge_access_mode": {
+      "value": "none",
+      "reason": "No India-WRIS or GRDC gauge access granted yet (H4). All 24 sites are honestly logged as no_gauge_access (DEC-018).",
+      "source": "DEC-029, H4"
+    },
+    "sentinel2_cloud_search_max_pct": {
+      "value": 100,
+      "reason": "Store full STAC metadata for all scenes in B3 so B4 cloud masking and threshold sensitivity runs (20%, 30%, 40%) work reproducibly without re-querying CDSE.",
+      "source": "DEC-029, Word blueprint v1.0 Section 9.4"
+    }
+  }
+}

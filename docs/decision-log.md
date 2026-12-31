@@ -256,3 +256,13 @@ Format: **ID · Date · Status · Topic · Decision & Reason · Source / Owner**
   - **CDS & EWDS licences confirmed accepted** by Prince S: `CC-BY licence` (ERA5 on `cds.climate.copernicus.eu`) and `CEMS-FLOODS datasets licence` (GloFAS on `ewds.climate.copernicus.eu`).
   - **GloFAS endpoint fix**: updated `pipeline/download.py` to use `ewds_glofas` (`https://ewds.climate.copernicus.eu/datasets/cems-glofas-historical`, API `https://ewds.climate.copernicus.eu/api`) instead of `cds.climate.copernicus.eu`.
 - **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-029` · 2026-12-31 · Approved by Prince S
+- **Topic**: B3 real-download preparation — study window, regional requests, deps lock, and manual GitHub Actions workflow
+- **Decision / Record**:
+  - **Study window (`config/study.json`)**: `2025-01-01` to `2025-12-31` (complete 12-month calendar year covering all four coastal seasons and the 8/4-month temporal holdout).
+  - **Gauge access**: `none` for now (`H4`); all 24 sites logged honestly as `no_gauge_access`.
+  - **Compact regional storage design**: 1 regional Bay of Bengal bounding box (`[23.0, 77.5, 8.0, 89.5]`) for ERA5 monthly means and 1 for GloFAS v4 daily discharge (instead of 48 queued per-site jobs), plus 24 CDSE STAC metadata searches (`sentinel-2-l2a` JSON with SCL asset links instead of 800 MB `.SAFE` archives). Keeps total size small (MBs, not GBs).
+  - **Dependencies locked**: added `cdsapi==0.7.7` and `pystac-client==0.9.1` under `[project.optional-dependencies].download` in `pyproject.toml` and regenerated `requirements.lock` with SHA256 hashes on Python `3.12.10`.
+  - **Manual cloud download workflow**: added `.github/workflows/b3-download.yml` (`workflow_dispatch` only, `dry-run` / `download`), calling `ci/run_b3_download.py`, reading credentials solely from GitHub Secrets (`CDSAPI_URL`, `CDSAPI_KEY`, `CDSE_CLIENT_ID`, `CDSE_CLIENT_SECRET`), and uploading raw files + provenance JSONs as ephemeral Actions artifacts (`retention-days: 14`, zero raw files committed to Git).
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).
