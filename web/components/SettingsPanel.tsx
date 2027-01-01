@@ -98,7 +98,7 @@ export function SettingsPanel() {
         <button type="button" className="m3-btn-outlined" onClick={handleReset}>
           {t.settingsResetLabel}
         </button>
-        <Link href="/" className="m3-cta-tonal" style={{ minHeight: "44px", padding: "0 20px", fontSize: "0.9rem" }}>
+        <Link href="/map/" className="m3-cta-tonal" style={{ minHeight: "44px", padding: "0 20px", fontSize: "0.9rem" }}>
           {t.backToMap}
         </Link>
       </div>

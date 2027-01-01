@@ -49,7 +49,7 @@ export default async function SiteDetailPage({
   return (
     <>
       <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "0.75rem", marginBottom: "0.5rem" }}>
-        <Link href="/" className="no-print">← Back to Coastal risk map</Link>
+        <Link href="/map/" className="no-print">← Back to Coastal risk map</Link>
         <PrintReportButton />
       </div>
 

@@ -9,10 +9,9 @@ import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/600.css";
 import "leaflet/dist/leaflet.css";
 import "./globals.css";
+import { AppShell } from "@/components/AppShell";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { M3Registry } from "@/components/m3/M3Registry";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { isDatasetStale } from "@/lib/format";
 import {
@@ -48,20 +47,16 @@ export default function RootLayout({
         <ThemeProvider>
           <LanguageProvider>
             <M3Registry />
-            <div className="m3-shell">
-              <SiteHeader
-                hasRelease={hasRelease}
-                freshnessLabel={results.data_freshness_label}
-                releaseVersion={pointer.active_release_version}
-                latestMonth={latestMonth ?? ""}
-                stale={stale}
-                ageDays={ageDays}
-              />
-              <div className="m3-main-wrap">
-                <main id="main-content">{children}</main>
-                <SiteFooter />
-              </div>
-            </div>
+            <AppShell
+              hasRelease={hasRelease}
+              freshnessLabel={results.data_freshness_label}
+              releaseVersion={pointer.active_release_version}
+              latestMonth={latestMonth ?? ""}
+              stale={stale}
+              ageDays={ageDays}
+            >
+              {children}
+            </AppShell>
           </LanguageProvider>
         </ThemeProvider>
       </body>

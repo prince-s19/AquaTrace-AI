@@ -98,7 +98,7 @@ export function SiteHeader({
   const { theme, toggleTheme } = useTheme();
 
   const navItems: { href: string; label: string; shortLabel: string; icon: NavIconProps["kind"] }[] = [
-    { href: "/", label: t.navMap, shortLabel: locale === "ta" ? "வரைபடம்" : "Map", icon: "map" },
+    { href: "/map/", label: t.navMap, shortLabel: locale === "ta" ? "வரைபடம்" : "Map", icon: "map" },
     { href: "/scenario/", label: t.navScenario, shortLabel: locale === "ta" ? "ஆய்வு" : "Scenario", icon: "scenario" },
     { href: "/methods/", label: t.navMethods, shortLabel: locale === "ta" ? "முறைகள்" : "Methods", icon: "methods" },
     { href: "/downloads/", label: t.navDownloads, shortLabel: locale === "ta" ? "தரவு" : "Data", icon: "downloads" },
@@ -107,6 +107,7 @@ export function SiteHeader({
   ];
 
   const isCurrent = (href: string): boolean => {
+    if (href === "/map/") return pathname.startsWith("/map") || pathname.startsWith("/sites");
     if (href === "/") return pathname === "/";
     return pathname.startsWith(href.replace(/\/$/, ""));
   };

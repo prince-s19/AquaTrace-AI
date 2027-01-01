@@ -1,0 +1,639 @@
+/* AquaTrace AI — Standalone Expressive Material Design 3 Landing Page
+ * Textures: Silkscreen Halftone + Bayer 4x4 Ordered Dither + Directional Motion Blur + Paper Grain
+ * Palette: Abyssal Teal (#04252E) · Coastal Cerulean (#0D7384) · Lagoon Seafoam (#2EC4B6) · Silt Coral (#E06D44) · Sea-Glass Mist (#EAF3F5)
+ */
+
+.landing-shell {
+  min-height: 100vh;
+  background: #eaf3f5;
+  color: #072229;
+  position: relative;
+  overflow-x: clip;
+}
+
+.landing-shell main {
+  padding: 0;
+  max-width: none;
+  margin: 0;
+}
+
+/* Tactile fine cotton-paper grain across the entire landing canvas */
+.landing-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.055;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Minimal floating header over the hero plate */
+.landing-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px clamp(20px, 5vw, 64px);
+}
+
+.landing-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #f4fafb;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.landing-brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  background: #2ec4b6;
+  color: #04252e;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.landing-nav-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.landing-nav-link {
+  color: #f4fafb;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background: rgba(4, 37, 46, 0.56);
+  border: 1px solid rgba(203, 231, 236, 0.28);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.landing-nav-link:hover {
+  background: rgba(4, 37, 46, 0.85);
+}
+
+.landing-nav-link:focus-visible,
+.landing-pill-cta:focus-visible,
+.landing-secondary-link:focus-visible,
+.landing-brand:focus-visible {
+  outline: 3px solid #2ec4b6;
+  outline-offset: 3px;
+}
+
+/* ── 1. Full-bleed Hero with Halftone + Motion Blur + Bayer Dither Edge ── */
+.landing-hero {
+  position: relative;
+  min-height: min(94vh, 920px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 120px clamp(20px, 5vw, 64px) clamp(84px, 10vh, 128px);
+  background: #04252e;
+  color: #f4fafb;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.landing-hero-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% center;
+  z-index: -5;
+}
+
+/* Controlled directional scrim so white copy always hits AAA contrast */
+.landing-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  background: linear-gradient(
+    98deg,
+    rgba(4, 37, 46, 0.94) 0%,
+    rgba(4, 37, 46, 0.82) 44%,
+    rgba(4, 37, 46, 0.34) 76%,
+    rgba(4, 37, 46, 0.14) 100%
+  );
+}
+
+/* Layered Silkscreen Halftone dot matrix */
+.landing-halftone-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(46, 196, 182, 0.24) 1.35px, transparent 1.65px);
+  background-size: 9px 9px;
+  -webkit-mask-image: radial-gradient(ellipse 68% 85% at 78% 58%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse 68% 85% at 78% 58%, #000 0%, transparent 72%);
+}
+
+/* Subtle Horizontal Motion Blur current streaks */
+.landing-motion-blur {
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  height: 220px;
+  bottom: 14%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(46, 196, 182, 0.18) 28%,
+      rgba(224, 109, 68, 0.16) 62%,
+      transparent 100%
+    );
+  filter: blur(36px);
+  transform: translate3d(-4%, 0, 0);
+  animation: tidalDrift 14s ease-in-out infinite alternate;
+}
+
+@keyframes tidalDrift {
+  from {
+    transform: translate3d(-5%, 0, 0) scaleY(0.92);
+  }
+  to {
+    transform: translate3d(5%, -8px, 0) scaleY(1.06);
+  }
+}
+
+.landing-hero-inner {
+  max-width: 720px;
+  position: relative;
+  z-index: 2;
+}
+
+.landing-release-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: rgba(13, 115, 132, 0.42);
+  border: 1px solid rgba(46, 196, 182, 0.48);
+  color: #e6faf8;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.landing-hero-title {
+  margin: 0;
+  font-size: clamp(3.3rem, 8.6vw, 6.8rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  color: #ffffff;
+}
+
+.landing-hero-lead {
+  margin: 26px 0 0;
+  max-width: 58ch;
+  font-size: clamp(1.12rem, 1.85vw, 1.38rem);
+  line-height: 1.5;
+  color: #d9eef2;
+  font-weight: 400;
+}
+
+.landing-hero-note {
+  margin: 18px 0 0;
+  max-width: 54ch;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: rgba(4, 37, 46, 0.64);
+  border: 1px solid rgba(255, 192, 166, 0.48);
+  color: #fff2ec;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.landing-hero-actions {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Signature oversized Material 3 pill Get Started CTA */
+.landing-pill-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70px;
+  padding: 0 46px;
+  border-radius: 9999px;
+  background: #2ec4b6;
+  color: #04252e;
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  box-shadow: 0 12px 34px rgba(46, 196, 182, 0.34);
+  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1), background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.landing-pill-cta:hover {
+  background: #5ae0d3;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(46, 196, 182, 0.44);
+}
+
+.landing-pill-cta:active {
+  transform: scale(0.97);
+}
+
+.landing-pill-cta-dark {
+  background: #04252e;
+  color: #f4fafb;
+  box-shadow: 0 10px 28px rgba(4, 37, 46, 0.28);
+}
+
+.landing-pill-cta-dark:hover {
+  background: #0d7384;
+  color: #ffffff;
+}
+
+.landing-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 54px;
+  padding: 0 24px;
+  border-radius: 9999px;
+  color: #f4fafb;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  border: 1.5px solid rgba(217, 238, 242, 0.55);
+  background: rgba(4, 37, 46, 0.38);
+  transition: background-color 180ms ease;
+}
+
+.landing-secondary-link:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* Genuine ordered Bayer 4x4 Dither 3-step transition ramp (sparse -> medium -> dense) */
+.landing-dither-edge {
+  height: 54px;
+  width: 100%;
+  background-color: #04252e;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Crect x='0' y='0' width='3' height='3' fill='%23eaf3f5'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Crect x='0' y='0' width='3' height='3' fill='%23eaf3f5'/%3E%3Crect x='6' y='6' width='3' height='3' fill='%23eaf3f5'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Crect x='0' y='0' width='3' height='3' fill='%23eaf3f5'/%3E%3Crect x='6' y='0' width='3' height='3' fill='%23eaf3f5'/%3E%3Crect x='3' y='3' width='3' height='3' fill='%23eaf3f5'/%3E%3Crect x='9' y='3' width='3' height='3' fill='%23eaf3f5'/%3E%3Crect x='0' y='6' width='3' height='3' fill='%23eaf3f5'/%3E%3Crect x='6' y='6' width='3' height='3' fill='%23eaf3f5'/%3E%3Crect x='3' y='9' width='3' height='3' fill='%23eaf3f5'/%3E%3Crect x='9' y='9' width='3' height='3' fill='%23eaf3f5'/%3E%3C/svg%3E"),
+    linear-gradient(to bottom, transparent 0, transparent 42px, #eaf3f5 42px, #eaf3f5 54px);
+  background-repeat: repeat-x, repeat-x, repeat-x, no-repeat;
+  background-position: 0 6px, 0 18px, 0 30px, 0 0;
+  background-size: 12px 12px, 12px 12px, 12px 12px, 100% 54px;
+}
+
+/* ── 2. Project Overview & Objectives (Clean M3 asymmetric band) ── */
+.landing-section {
+  padding: clamp(56px, 8vw, 108px) clamp(20px, 5vw, 64px);
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.landing-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+
+.landing-h2 {
+  margin: 0;
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: #04252e;
+}
+
+.landing-body-lg {
+  margin: 20px 0 0;
+  font-size: 1.1rem;
+  line-height: 1.62;
+  color: #20414a;
+  max-width: 58ch;
+}
+
+.landing-objectives {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.landing-objective {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding: 22px 24px;
+  border-radius: 26px;
+  background: #ffffff;
+  color: #072229;
+}
+
+.landing-obj-num {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  background: #0d7384;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.landing-objective:nth-child(2) .landing-obj-num {
+  background: #04252e;
+}
+
+.landing-objective:nth-child(3) .landing-obj-num {
+  background: #2ec4b6;
+  color: #04252e;
+}
+
+.landing-objective:nth-child(4) .landing-obj-num {
+  background: #b84a27;
+}
+
+.landing-objective h3 {
+  margin: 0 0 6px;
+  font-size: 1.16rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #04252e;
+}
+
+.landing-objective p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.52;
+  color: #2b4e57;
+}
+
+/* ── 3. Verified Data Band (Deep Teal + Halftone) ── */
+.landing-stats-band {
+  position: relative;
+  margin: 0 clamp(12px, 3vw, 32px);
+  padding: clamp(40px, 5vw, 68px) clamp(24px, 5vw, 60px);
+  border-radius: 36px;
+  background: linear-gradient(135deg, #04252e 0%, #094f5e 62%, #0d7384 100%);
+  color: #f4fafb;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.landing-stats-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(46, 196, 182, 0.22) 1.4px, transparent 1.7px);
+  background-size: 11px 11px;
+  -webkit-mask-image: linear-gradient(110deg, transparent 22%, #000 100%);
+  mask-image: linear-gradient(110deg, transparent 22%, #000 100%);
+}
+
+.landing-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.landing-stat-num {
+  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #6ef0e3;
+  font-variant-numeric: tabular-nums;
+}
+
+.landing-stat-label {
+  margin-top: 10px;
+  font-size: 0.96rem;
+  line-height: 1.4;
+  color: #d9eef2;
+}
+
+.landing-stats-meta {
+  margin-top: 26px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.84rem;
+  color: #b7dfe6;
+}
+
+/* ── 4. Delta Texture Split (Nano Banana Pro Risograph Artwork) ── */
+.landing-delta-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+.landing-delta-frame {
+  position: relative;
+  border-radius: 32px;
+  overflow: hidden;
+  background: #04252e;
+  aspect-ratio: 4 / 3;
+}
+
+.landing-delta-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.landing-strata-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing-strata-chip {
+  padding: 10px 16px;
+  border-radius: 9999px;
+  background: #d0eaef;
+  color: #04252e;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.landing-strata-chip-accent {
+  background: #fbe1d7;
+  color: #5b1d0c;
+}
+
+/* ── 5. Motion Blur Current Horizon Closing Band & Prince S Credit ── */
+.landing-closing {
+  position: relative;
+  margin: 12px clamp(12px, 3vw, 32px) 28px;
+  padding: clamp(56px, 8vw, 96px) clamp(24px, 6vw, 72px);
+  border-radius: 36px;
+  overflow: hidden;
+  background: #04252e;
+  color: #f4fafb;
+  isolation: isolate;
+}
+
+.landing-closing-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  z-index: -3;
+}
+
+.landing-closing-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(
+    90deg,
+    rgba(4, 37, 46, 0.92) 0%,
+    rgba(4, 37, 46, 0.72) 55%,
+    rgba(4, 37, 46, 0.36) 100%
+  );
+}
+
+.landing-closing-halftone {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(224, 109, 68, 0.22) 1.3px, transparent 1.6px);
+  background-size: 10px 10px;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 56%);
+  mask-image: linear-gradient(to top, #000 0%, transparent 56%);
+}
+
+.landing-closing-inner {
+  max-width: 660px;
+}
+
+.landing-closing h2 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+}
+
+.landing-closing p {
+  margin: 18px 0 0;
+  font-size: 1.08rem;
+  line-height: 1.56;
+  color: #d9eef2;
+  max-width: 54ch;
+}
+
+.landing-footer-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px clamp(20px, 5vw, 64px) 38px;
+  color: #20414a;
+  font-size: 0.92rem;
+}
+
+.landing-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.landing-footer-links a {
+  color: #074752;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (max-width: 920px) {
+  .landing-overview-grid,
+  .landing-delta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .landing-hero {
+    min-height: 86vh;
+    padding-top: 104px;
+  }
+
+  .landing-nav-links .landing-nav-link:first-child {
+    display: none;
+  }
+
+  .landing-pill-cta {
+    width: 100%;
+    min-height: 64px;
+  }
+
+  .landing-secondary-link {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .landing-stats-band,
+  .landing-closing {
+    margin-left: 10px;
+    margin-right: 10px;
+    border-radius: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-motion-blur {
+    animation: none !important;
+    transform: none !important;
+  }
+  .landing-pill-cta,
+  .landing-nav-link,
+  .landing-secondary-link {
+    transition: none !important;
+  }
+}

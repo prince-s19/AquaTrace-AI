@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 
 const ROUTES = [
   "/",
+  "/map/",
   "/scenario/",
   "/sites/hooghly_mouth/",
   "/methods/",
@@ -13,10 +14,29 @@ const ROUTES = [
 ];
 
 test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
-  test("home page shows 24 sites, OSM attribution, freshness badge, slider, filters & default-off surface", async ({
+  test("landing page credits Prince S only, renders textures, and Get Started redirects to /map/", async ({
     page,
   }) => {
     await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1, name: "AquaTrace AI" })).toBeVisible();
+    await expect(page.locator(".landing-halftone-layer")).toBeAttached();
+    await expect(page.locator(".landing-dither-edge")).toBeAttached();
+    await expect(page.locator(".landing-motion-blur")).toBeAttached();
+    await expect(page.locator(".landing-grain")).toBeAttached();
+    await expect(page.locator(".landing-strata-chip")).toHaveCount(5);
+    const body = await page.locator("body").innerText();
+    expect(body).toContain("Prince S");
+    expect(body).not.toMatch(/Anu Priya/i);
+
+    await page.getByRole("link", { name: "Get Started" }).first().click();
+    await expect(page).toHaveURL(/\/map\/$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Coastal risk map" })).toBeVisible();
+  });
+
+  test("map page shows 24 sites, OSM attribution, freshness badge, slider, filters & default-off surface", async ({
+    page,
+  }) => {
+    await page.goto("/map/");
     await expect(page.getByRole("heading", { level: 1, name: "Coastal risk map" })).toBeVisible();
     await expect(page.getByText("Updated monthly (scheduled)").first()).toBeVisible();
     await expect(page.getByText(/OpenStreetMap contributors/i).first()).toBeVisible();
@@ -102,7 +122,7 @@ test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
   test("B16d English is default, Tamil toggle is tucked in /settings/ and keeps 0 axe AA violations", async ({
     page,
   }) => {
-    await page.goto("/");
+    await page.goto("/map/");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.locator('button:visible:has-text("தமிழ்")')).toHaveCount(0);
 
@@ -112,7 +132,7 @@ test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
     await page.getByRole("button", { name: /தமிழ்/ }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "ta");
 
-    await page.goto("/");
+    await page.goto("/map/");
     await expect(page.locator("html")).toHaveAttribute("lang", "ta");
     await expect(page.getByRole("heading", { level: 1, name: "கடலோர இடர் வரைபடம்" })).toBeVisible();
 
@@ -148,7 +168,7 @@ test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
       return route.abort();
     });
 
-    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.goto("/map/", { waitUntil: "domcontentloaded" });
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await page.locator('button[aria-label="Dark"]:visible, button:visible:has-text("Dark")').first().click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -164,7 +184,7 @@ test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/");
+    await page.goto("/map/");
     await expect(page.locator(".pipeline-stage")).toHaveCount(11);
     await page.getByRole("button", { name: "Compare site" }).click();
     await page.locator("table").getByRole("button", { name: "Mahanadi (False Point)" }).click();
@@ -181,8 +201,8 @@ test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
   for (const route of ROUTES) {
     test(`axe WCAG 2.1 AA reports 0 violations on ${route}`, async ({ page }) => {
       await page.goto(route);
-      // Wait briefly for Leaflet client map hydration on home route.
-      if (route === "/") {
+      // Wait briefly for Leaflet client map hydration on map route.
+      if (route === "/map/") {
         await page.waitForTimeout(800);
       }
       const results = await new AxeBuilder({ page })
