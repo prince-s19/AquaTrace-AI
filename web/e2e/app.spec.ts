@@ -14,18 +14,21 @@ const ROUTES = [
 ];
 
 test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
-  test("landing page credits Prince S only, renders textures, and Get Started redirects to /map/", async ({
+  test("landing page credits Prince & Team, renders textures & motion, and Get Started redirects to /map/", async ({
     page,
   }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1, name: "AquaTrace AI" })).toBeVisible();
+    await expect(page.locator(".landing-scroll-progress")).toBeAttached();
     await expect(page.locator(".landing-halftone-layer")).toBeAttached();
     await expect(page.locator(".landing-dither-edge")).toBeAttached();
     await expect(page.locator(".landing-motion-blur")).toBeAttached();
     await expect(page.locator(".landing-grain")).toBeAttached();
     await expect(page.locator(".landing-strata-chip")).toHaveCount(5);
+    const creditLink = page.getByRole("link", { name: "Prince & Team" });
+    await expect(creditLink).toBeVisible();
+    await expect(creditLink).toHaveAttribute("href", "https://buildbyprince.framer.website/");
     const body = await page.locator("body").innerText();
-    expect(body).toContain("Prince S");
     expect(body).not.toMatch(/Anu Priya/i);
 
     await page.getByRole("link", { name: "Get Started" }).first().click();
