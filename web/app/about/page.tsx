@@ -11,7 +11,7 @@ export default function AboutPage() {
 
       <section className="panel" aria-labelledby="team-heading">
         <h2 id="team-heading" style={{ marginTop: 0 }}>
-          Team &amp; supervision
+          Team
         </h2>
         <div className="table-wrap" tabIndex={0} role="region" aria-label="Project team ownership">
           <table>
@@ -28,11 +28,6 @@ export default function AboutPage() {
                 <td>Prince S</td>
                 <td>Data &amp; modelling, Frontend &amp; map, Platform &amp; chat</td>
                 <td>Temporary sole owner until team confirms additional members</td>
-              </tr>
-              <tr>
-                <td>Ms. Anu Priya A</td>
-                <td>Project guide</td>
-                <td>Active</td>
               </tr>
             </tbody>
           </table>
