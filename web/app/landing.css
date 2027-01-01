@@ -121,6 +121,14 @@
   isolation: isolate;
 }
 
+.landing-hero-slides {
+  position: absolute;
+  inset: 0;
+  z-index: -5;
+  overflow: hidden;
+  background: #04252e;
+}
+
 .landing-hero-art {
   position: absolute;
   inset: 0;
@@ -128,7 +136,108 @@
   height: 100%;
   object-fit: cover;
   object-position: 68% center;
-  z-index: -5;
+  will-change: transform, opacity;
+}
+
+.landing-slide-controls {
+  position: absolute;
+  right: clamp(20px, 5vw, 64px);
+  bottom: 24px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 10px 7px 14px;
+  border-radius: 9999px;
+  background: rgba(4, 37, 46, 0.72);
+  border: 1px solid rgba(203, 231, 236, 0.28);
+}
+
+.landing-slide-caption {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #e6faf8;
+  white-space: nowrap;
+}
+
+.landing-slide-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.landing-slide-bar {
+  position: relative;
+  width: 24px;
+  height: 20px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.landing-slide-bar::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(217, 238, 242, 0.34);
+  position: relative;
+}
+
+.landing-slide-bar-fill {
+  position: absolute;
+  width: 24px;
+  height: 3px;
+  border-radius: 9999px;
+  background: #2ec4b6;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.landing-slide-bar-fill-static {
+  transform: scaleX(1);
+}
+
+.landing-slide-bar-fill-active {
+  animation: slideProgress 6.5s linear forwards;
+}
+
+@keyframes slideProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.landing-slide-pause {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: 1px solid rgba(203, 231, 236, 0.38);
+  background: rgba(13, 115, 132, 0.45);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.landing-slide-pause:hover {
+  background: #2ec4b6;
+  color: #04252e;
+}
+
+.landing-slide-pause:focus-visible,
+.landing-slide-bar:focus-visible {
+  outline: 3px solid #2ec4b6;
+  outline-offset: 2px;
 }
 
 /* Controlled directional scrim so white copy always hits AAA contrast */
@@ -656,6 +765,17 @@
   .landing-pill-cta {
     width: 100%;
     min-height: 64px;
+  }
+
+  .landing-slide-controls {
+    left: 16px;
+    right: 16px;
+    bottom: 14px;
+    justify-content: space-between;
+  }
+
+  .landing-slide-caption {
+    font-size: 0.72rem;
   }
 
   .landing-secondary-link {

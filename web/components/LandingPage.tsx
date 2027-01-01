@@ -3,6 +3,7 @@
 import Link from "next/link";
 import {
   animate,
+  AnimatePresence,
   motion,
   MotionConfig,
   useInView,
@@ -12,6 +13,39 @@ import {
   useTransform,
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+
+const SLIDE_DURATION_MS = 6500;
+
+const HERO_SLIDES = [
+  {
+    src: "/images/landing-hero-ocean.jpg",
+    alt: "Editorial hydrographic halftone illustration of river delta sediment plumes meeting the Bay of Bengal",
+    label: "Delta plume study",
+    pos: "68% center",
+    panX: "-2%",
+  },
+  {
+    src: "/images/landing-hero-shelf.jpg",
+    alt: "Editorial high-altitude illustration of a tropical barrier lagoon and shallow turquoise coastal shelf",
+    label: "Barrier lagoon shelf",
+    pos: "72% center",
+    panX: "2%",
+  },
+  {
+    src: "/images/landing-delta-dither.jpg",
+    alt: "Editorial risograph halftone illustration of winding mangrove river delta channels",
+    label: "Mangrove channels",
+    pos: "58% center",
+    panX: "-1.5%",
+  },
+  {
+    src: "/images/landing-current-blur.jpg",
+    alt: "Editorial motion-blur illustration of deep ocean surface currents at dusk",
+    label: "Ocean current study",
+    pos: "center 46%",
+    panX: "2%",
+  },
+];
 
 export interface LandingDataProps {
   hasRelease: boolean;
@@ -108,6 +142,21 @@ export function LandingPage({ data }: { data: LandingDataProps }) {
   const heroRef = useRef<HTMLElement>(null);
   const deltaRef = useRef<HTMLDivElement>(null);
   const closingRef = useRef<HTMLElement>(null);
+  const prefersReduced = useReducedMotion();
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  const isAutoPlaying = !paused && !prefersReduced;
+
+  useEffect(() => {
+    if (!isAutoPlaying) return;
+    const id = window.setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, SLIDE_DURATION_MS);
+    return () => window.clearInterval(id);
+  }, [isAutoPlaying]);
+
+  const currentSlide = HERO_SLIDES[slideIdx];
 
   // Global scroll progress hairline
   const { scrollYProgress } = useScroll();
@@ -177,14 +226,35 @@ export function LandingPage({ data }: { data: LandingDataProps }) {
           </nav>
         </header>
 
-        {/* 1. Full-bleed textured Hero with scroll-linked parallax & tidal motion blur */}
+        {/* 1. Full-bleed textured Hero with 4-scene Ken Burns slideshow & scroll-linked parallax */}
         <section ref={heroRef} className="landing-hero" aria-labelledby="landing-title">
-          <motion.img
-            src="/images/landing-hero-ocean.jpg"
-            alt="Abstract hydrographic halftone artwork of Bay of Bengal coastal currents and river delta sediment plumes"
-            className="landing-hero-art"
+          <motion.div
+            className="landing-hero-slides"
             style={{ y: heroArtY, scale: heroArtScale }}
-          />
+            aria-hidden="true"
+          >
+            <AnimatePresence mode="sync">
+              <motion.img
+                key={currentSlide.src}
+                src={currentSlide.src}
+                alt={currentSlide.alt}
+                className="landing-hero-art"
+                style={{ objectPosition: currentSlide.pos }}
+                initial={{ opacity: 0, scale: 1.01, x: "0%" }}
+                animate={{
+                  opacity: 1,
+                  scale: isAutoPlaying ? 1.09 : 1.01,
+                  x: isAutoPlaying ? currentSlide.panX : "0%",
+                }}
+                exit={{ opacity: 0 }}
+                transition={{
+                  opacity: { duration: 1.35, ease: EASE_OUT },
+                  scale: { duration: SLIDE_DURATION_MS / 1000 + 1.2, ease: "linear" },
+                  x: { duration: SLIDE_DURATION_MS / 1000 + 1.2, ease: "linear" },
+                }}
+              />
+            </AnimatePresence>
+          </motion.div>
           <div className="landing-hero-scrim" aria-hidden="true" />
           <div className="landing-halftone-layer" aria-hidden="true" />
           <motion.div
@@ -263,6 +333,52 @@ export function LandingPage({ data }: { data: LandingDataProps }) {
                 </Link>
               </motion.span>
             </motion.div>
+          </div>
+
+          {/* Slideshow progress bars & accessible pause/play control */}
+          <div className="landing-slide-controls" role="group" aria-label="Background ocean artwork slideshow">
+            <span className="landing-slide-caption">
+              {currentSlide.label} · Illustration
+            </span>
+            <div className="landing-slide-dots">
+              {HERO_SLIDES.map((slide, idx) => (
+                <button
+                  key={slide.src}
+                  type="button"
+                  className="landing-slide-bar"
+                  aria-label={`Show slide ${idx + 1}: ${slide.label}`}
+                  aria-pressed={idx === slideIdx}
+                  onClick={() => setSlideIdx(idx)}
+                >
+                  <span
+                    className={
+                      idx === slideIdx && isAutoPlaying
+                        ? "landing-slide-bar-fill landing-slide-bar-fill-active"
+                        : idx === slideIdx
+                          ? "landing-slide-bar-fill landing-slide-bar-fill-static"
+                          : "landing-slide-bar-fill"
+                    }
+                  />
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              className="landing-slide-pause"
+              aria-label={isAutoPlaying ? "Pause background slideshow" : "Play background slideshow"}
+              onClick={() => setPaused((p) => !p)}
+            >
+              {isAutoPlaying ? (
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="4" width="4" height="16" rx="1" />
+                  <rect x="14" y="4" width="4" height="16" rx="1" />
+                </svg>
+              ) : (
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4" />
+                </svg>
+              )}
+            </button>
           </div>
         </section>
 

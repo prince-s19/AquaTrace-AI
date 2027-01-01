@@ -25,6 +25,9 @@ test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
     await expect(page.locator(".landing-motion-blur")).toBeAttached();
     await expect(page.locator(".landing-grain")).toBeAttached();
     await expect(page.locator(".landing-strata-chip")).toHaveCount(5);
+    await expect(page.getByRole("button", { name: /Pause background slideshow/i })).toBeVisible();
+    await page.getByRole("button", { name: /Show slide 2/i }).click();
+    await expect(page.getByText(/Barrier lagoon shelf/i)).toBeVisible();
     const creditLink = page.getByRole("link", { name: "Prince & Team" });
     await expect(creditLink).toBeVisible();
     await expect(creditLink).toHaveAttribute("href", "https://buildbyprince.framer.website/");
