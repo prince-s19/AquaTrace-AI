@@ -1,8 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { motion, MotionConfig, useScroll, useSpring, useTransform } from "motion/react";
-import { useRef } from "react";
+import {
+  animate,
+  motion,
+  MotionConfig,
+  useInView,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
+import { useEffect, useRef, useState } from "react";
 
 export interface LandingDataProps {
   hasRelease: boolean;
@@ -18,6 +27,59 @@ export interface LandingDataProps {
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 const SPRING_TACTILE = { type: "spring" as const, stiffness: 380, damping: 28, mass: 0.8 };
+
+function CountUpStat({
+  value,
+  suffix = "",
+  hasRelease,
+  delay = 0,
+}: {
+  value: number | null;
+  suffix?: string;
+  hasRelease: boolean;
+  delay?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.35 });
+  const prefersReduced = useReducedMotion();
+  const [display, setDisplay] = useState<number>(value ?? 0);
+
+  useEffect(() => {
+    if (!hasRelease || value === null) return;
+    if (prefersReduced || value === 0) {
+      setDisplay(value);
+      return;
+    }
+    if (!inView) return;
+    setDisplay(0);
+    const controls = animate(0, value, {
+      duration: 1.25,
+      delay,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (latest) => setDisplay(Math.round(latest)),
+    });
+    return () => controls.stop();
+  }, [hasRelease, value, inView, prefersReduced, delay]);
+
+  if (!hasRelease || value === null) {
+    return (
+      <div ref={ref} className="landing-stat-num">
+        —
+      </div>
+    );
+  }
+
+  const finalText = `${value}${suffix}`;
+  return (
+    <div ref={ref} className="landing-stat-num">
+      <span className="sr-only">{finalText}</span>
+      <span aria-hidden="true">
+        {display}
+        {suffix}
+      </span>
+    </div>
+  );
+}
 
 const OBJECTIVES = [
   {
@@ -280,19 +342,23 @@ export function LandingPage({ data }: { data: LandingDataProps }) {
           <div className="landing-stats-grid">
             {[
               {
-                value: data.hasRelease ? String(data.siteCount) : "—",
+                value: data.hasRelease ? data.siteCount : null,
+                suffix: "",
                 label: "Verified Bay of Bengal & Gulf of Mannar sites",
               },
               {
-                value: data.hasRelease ? String(data.recordCount) : "—",
+                value: data.hasRelease ? data.recordCount : null,
+                suffix: "",
                 label: "Monthly site records across the 2025 study window",
               },
               {
-                value: data.hasRelease && data.coveragePct !== null ? `${data.coveragePct}%` : "—",
+                value: data.hasRelease && data.coveragePct !== null ? data.coveragePct : null,
+                suffix: "%",
                 label: "Nominal conformal prediction interval coverage",
               },
               {
-                value: data.hasRelease ? String(data.fieldCount) : "—",
+                value: data.hasRelease ? data.fieldCount : null,
+                suffix: "",
                 label: "Field-calibrated rows (Level 0 proxy stage today)",
               },
             ].map((item, idx) => (
@@ -303,7 +369,12 @@ export function LandingPage({ data }: { data: LandingDataProps }) {
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.4, delay: idx * 0.06, ease: EASE_OUT }}
               >
-                <div className="landing-stat-num">{item.value}</div>
+                <CountUpStat
+                  value={item.value}
+                  suffix={item.suffix}
+                  hasRelease={data.hasRelease}
+                  delay={idx * 0.08}
+                />
                 <div className="landing-stat-label">{item.label}</div>
               </motion.div>
             ))}
