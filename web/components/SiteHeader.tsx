@@ -94,7 +94,7 @@ export function SiteHeader({
   ageDays: number;
 }) {
   const pathname = usePathname() || "/";
-  const { locale, t, toggleLocale } = useLanguage();
+  const { locale, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
 
   const navItems: { href: string; label: string; shortLabel: string; icon: NavIconProps["kind"] }[] = [
@@ -148,14 +148,6 @@ export function SiteHeader({
           <button
             type="button"
             className="m3-circle-btn"
-            onClick={toggleLocale}
-            title={locale === "en" ? "தமிழ்" : "EN"}
-          >
-            {t.switchLabel}
-          </button>
-          <button
-            type="button"
-            className="m3-circle-btn"
             onClick={toggleTheme}
             title={theme === "light" ? t.themeToDark : t.themeToLight}
             aria-label={theme === "light" ? t.themeToDark : t.themeToLight}
@@ -176,6 +168,19 @@ export function SiteHeader({
               </svg>
             )}
           </button>
+          <Link
+            href="/settings/"
+            className="m3-circle-btn"
+            aria-label={t.navSettings}
+            title={t.navSettings}
+            aria-current={isCurrent("/settings/") ? "page" : undefined}
+            style={{ textDecoration: "none" }}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </Link>
         </div>
       </aside>
 
@@ -184,13 +189,22 @@ export function SiteHeader({
         <Link href="/" style={{ fontWeight: 700, fontSize: "1.05rem", color: "var(--md-sys-color-on-surface)", textDecoration: "none" }}>
           AquaTrace AI
         </Link>
-        <div style={{ display: "inline-flex", gap: "8px" }}>
+        <div style={{ display: "inline-flex", gap: "8px", alignItems: "center" }}>
           <button type="button" className="m3-btn-outlined" onClick={toggleTheme} style={{ minHeight: "34px", padding: "0 12px", fontSize: "0.8rem" }}>
             {theme === "light" ? t.themeToDark : t.themeToLight}
           </button>
-          <button type="button" className="m3-btn-outlined" onClick={toggleLocale} style={{ minHeight: "34px", padding: "0 12px", fontSize: "0.8rem" }}>
-            {t.switchLabel}
-          </button>
+          <Link
+            href="/settings/"
+            className="m3-circle-btn"
+            aria-label={t.navSettings}
+            title={t.navSettings}
+            style={{ width: "34px", height: "34px", textDecoration: "none" }}
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </Link>
         </div>
       </div>
 

@@ -21,6 +21,7 @@ const MIME = {
   ".jpg": "image/jpeg",
   ".ico": "image/x-icon",
   ".woff2": "font/woff2",
+  ".txt": "text/plain; charset=utf-8",
 };
 
 const server = http.createServer((req, res) => {
@@ -38,9 +39,24 @@ const server = http.createServer((req, res) => {
     if (fs.existsSync(withIndex)) {
       filePath = withIndex;
     } else {
-      res.writeHead(404);
-      res.end("Not found");
-      return;
+      // Next.js 16 static export writes __next.<seg>/<child>.txt nested on disk
+      // while the client router prefetches __next.<seg>.<child>.txt flat.
+      const base = path.basename(filePath);
+      if (base.startsWith("__next.") && base.endsWith(".txt")) {
+        const inner = base.slice("__next.".length, -".txt".length).replaceAll(".", path.sep);
+        const nested = path.resolve(path.dirname(filePath), `__next.${inner}.txt`);
+        if (nested.startsWith(OUT_DIR) && fs.existsSync(nested) && !fs.statSync(nested).isDirectory()) {
+          filePath = nested;
+        } else {
+          res.writeHead(404);
+          res.end("Not found");
+          return;
+        }
+      } else {
+        res.writeHead(404);
+        res.end("Not found");
+        return;
+      }
     }
   }
   const ext = path.extname(filePath).toLowerCase();

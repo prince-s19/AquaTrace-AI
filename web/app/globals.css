@@ -1120,6 +1120,18 @@ tbody tr:hover {
   border: 0;
 }
 
+.leaflet-container .leaflet-control-attribution {
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  font-size: 0.72rem;
+  padding: 2px 6px;
+}
+
+.leaflet-container .leaflet-control-attribution a {
+  color: var(--md-sys-color-primary);
+  text-decoration: underline;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto !important;

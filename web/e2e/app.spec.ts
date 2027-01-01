@@ -9,6 +9,7 @@ const ROUTES = [
   "/downloads/",
   "/status/",
   "/about/",
+  "/settings/",
 ];
 
 test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
@@ -98,11 +99,20 @@ test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Hooghly" })).toBeVisible();
   });
 
-  test("B16d Tamil toggle switches heading, html lang=ta, and keeps 0 axe AA violations", async ({
+  test("B16d English is default, Tamil toggle is tucked in /settings/ and keeps 0 axe AA violations", async ({
     page,
   }) => {
     await page.goto("/");
-    await page.locator('button:visible:has-text("தமிழ்")').first().click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator('button:visible:has-text("தமிழ்")')).toHaveCount(0);
+
+    await page.locator('a[href="/settings/"]:visible').first().click();
+    await expect(page).toHaveURL(/\/settings\/$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Settings" })).toBeVisible();
+    await page.getByRole("button", { name: /தமிழ்/ }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "ta");
+
+    await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("lang", "ta");
     await expect(page.getByRole("heading", { level: 1, name: "கடலோர இடர் வரைபடம்" })).toBeVisible();
 
@@ -112,7 +122,8 @@ test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
       .analyze();
     expect(taAxe.violations).toEqual([]);
 
-    await page.locator('button:visible:has-text("EN")').first().click();
+    await page.locator('a[href="/settings/"]:visible').first().click();
+    await page.getByRole("button", { name: "English (Default)", exact: true }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
   });
 

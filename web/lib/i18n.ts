@@ -13,6 +13,7 @@ export const MESSAGES = {
     navDownloads: "Downloads",
     navStatus: "Status",
     navAbout: "About",
+    navSettings: "Settings",
     freshnessLabel: "Updated monthly (scheduled)",
     latestComposite: "Latest composite",
     releaseLabel: "Release",
@@ -117,6 +118,18 @@ export const MESSAGES = {
     downloadsTitle: "Downloads",
     statusTitle: "Status",
     aboutTitle: "About AquaTrace AI",
+    settingsTitle: "Settings",
+    settingsLead:
+      "Preferences are stored locally in this browser only. AquaTrace AI uses no accounts, cookies, or tracking.",
+    settingsLanguageHeading: "Interface language",
+    settingsLanguageBody:
+      "English is the default interface language. Enable Tamil here to translate headings, navigation, and plain-language limits across every page.",
+    settingsAppearanceHeading: "Appearance",
+    settingsAppearanceBody:
+      "Switch between light and dark Material Design 3 Ocean Teal themes.",
+    settingsPrivacyNote:
+      "Dataset numbers, uncertainty intervals, and provenance checksums remain identical in both languages.",
+    settingsResetLabel: "Reset to defaults (English, Light)",
   },
   ta: {
     skipLink: "முதன்மை உள்ளடக்கத்திற்குச் செல்லவும்",
@@ -130,6 +143,7 @@ export const MESSAGES = {
     navDownloads: "பதிவிறக்கங்கள்",
     navStatus: "நிலை",
     navAbout: "எங்களைப் பற்றி",
+    navSettings: "அமைப்புகள்",
     freshnessLabel: "மாதாந்திர புதுப்பிப்பு (திட்டமிடப்பட்டது)",
     latestComposite: "சமீபத்திய மாதம்",
     releaseLabel: "வெளியீடு",
@@ -231,6 +245,18 @@ export const MESSAGES = {
     downloadsTitle: "பதிவிறக்கங்கள்",
     statusTitle: "நிலை",
     aboutTitle: "AquaTrace AI பற்றி",
+    settingsTitle: "அமைப்புகள்",
+    settingsLead:
+      "உங்கள் விருப்பங்கள் இந்த உலாவியில் மட்டுமே சேமிக்கப்படும். கணக்குகள், குக்கீகள் அல்லது கண்காணிப்பு எதுவும் இல்லை.",
+    settingsLanguageHeading: "இடைமுக மொழி",
+    settingsLanguageBody:
+      "ஆங்கிலம் இயல்புநிலை மொழியாகும். தலைப்புகள், வழிசெலுத்தல் மற்றும் வரம்புகளைத் தமிழில் பார்க்க இங்கே மாற்றலாம்.",
+    settingsAppearanceHeading: "தோற்றம்",
+    settingsAppearanceBody:
+      "ஒளி மற்றும் இருள் Ocean Teal தோற்றங்களுக்கிடையே மாற்றவும்.",
+    settingsPrivacyNote:
+      "தரவு எண்கள், நிச்சயமற்ற இடைவெளிகள் மற்றும் சரிபார்ப்புக் குறியீடுகள் இரண்டு மொழிகளிலும் மாறாமல் ஒரே மாதிரியாக இருக்கும்.",
+    settingsResetLabel: "இயல்புநிலைக்கு மீட்டமை (English, Light)",
   },
 } as const;
 
