@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CopyChecksumButton } from "@/components/CopyChecksumButton";
+import { IntervalRing } from "@/components/IntervalRing";
 import { PrintReportButton } from "@/components/PrintReportButton";
 import { CategoryBadge, GradeBadge } from "@/components/RiskBadge";
 import { SiteHistoryChart } from "@/components/SiteHistoryChart";
@@ -51,13 +53,15 @@ export default async function SiteDetailPage({
         <PrintReportButton />
       </div>
 
-      <h1>{feature.properties.name}</h1>
-      <p className="lead">
-        {STRATUM_LABELS[feature.properties.stratum] ?? feature.properties.stratum} · Coordinates:{" "}
-        <span className="tabular">
-          {lat.toFixed(4)}° N, {lon.toFixed(4)}° E
-        </span>
-      </p>
+      <section className="m3-page-hero">
+        <h1>{feature.properties.name}</h1>
+        <p className="lead" style={{ marginBottom: 0 }}>
+          {STRATUM_LABELS[feature.properties.stratum] ?? feature.properties.stratum} · Coordinates:{" "}
+          <span className="tabular">
+            {lat.toFixed(4)}° N, {lon.toFixed(4)}° E
+          </span>
+        </p>
+      </section>
 
       <div className="stat-row">
         <div className="stat-box">
@@ -72,7 +76,16 @@ export default async function SiteDetailPage({
           <div className="stat-value tabular" style={{ fontSize: "1.1rem" }}>
             {formatInterval(latestScored?.interval_low ?? null, latestScored?.interval_high ?? null)}
           </div>
-          <div style={{ fontSize: "0.84rem", color: "var(--ink-secondary)", marginTop: "0.3rem" }}>
+          <IntervalRing
+            score={latestScored?.score ?? null}
+            low={latestScored?.interval_low ?? null}
+            high={latestScored?.interval_high ?? null}
+            label={`Score ${formatScore(latestScored?.score)} within 90% interval ${formatInterval(
+              latestScored?.interval_low ?? null,
+              latestScored?.interval_high ?? null,
+            )}`}
+          />
+          <div style={{ fontSize: "0.84rem", color: "var(--md-sys-color-on-surface-variant)", marginTop: "0.3rem" }}>
             Boundary margin: <span className="tabular">{formatScore(latestScored?.category_margin)}</span>
           </div>
         </div>
@@ -235,7 +248,9 @@ export default async function SiteDetailPage({
               {Object.entries(latestScored?.source_checksums ?? {}).map(([k, v]) => (
                 <tr key={k}>
                   <td>{k}</td>
-                  <td className="mono">{v}</td>
+                  <td className="mono">
+                    {v} <CopyChecksumButton value={v} />
+                  </td>
                 </tr>
               ))}
             </tbody>

@@ -17,7 +17,7 @@ test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
   }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1, name: "Coastal risk map" })).toBeVisible();
-    await expect(page.getByText("Updated monthly (scheduled)")).toBeVisible();
+    await expect(page.getByText("Updated monthly (scheduled)").first()).toBeVisible();
     await expect(page.getByText(/OpenStreetMap contributors/i).first()).toBeVisible();
     await expect(page.getByText("24 of 24 sites")).toBeVisible();
 
@@ -28,7 +28,8 @@ test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
     // Move monthly slider to 2025-01 (index 0) -> unscored boundary lag notice appears.
     const slider = page.getByLabel(/Composite month/);
     await slider.fill("0");
-    await expect(page.getByText(/2025-01 is unscored/i)).toBeVisible();
+    await expect(page.getByText(/2025-01/i).first()).toBeVisible();
+    await expect(page.getByText(/unscored: 1-month and 2-month lag/i)).toBeVisible();
 
     // Filter by Coastal stratum = large_river_mouth -> 6 sites.
     await page.getByLabel("Coastal stratum").selectOption("large_river_mouth");
@@ -101,7 +102,7 @@ test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
     page,
   }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "Switch interface language to Tamil" }).click();
+    await page.locator('button:visible:has-text("தமிழ்")').first().click();
     await expect(page.locator("html")).toHaveAttribute("lang", "ta");
     await expect(page.getByRole("heading", { level: 1, name: "கடலோர இடர் வரைபடம்" })).toBeVisible();
 
@@ -111,8 +112,59 @@ test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
       .analyze();
     expect(taAxe.violations).toEqual([]);
 
-    await page.getByRole("button", { name: "Switch interface language to English" }).click();
+    await page.locator('button:visible:has-text("EN")').first().click();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  });
+
+  test("M3 dark theme keeps 0 axe WCAG 2.1 AA violations and no external font/script CDNs fire", async ({
+    page,
+  }) => {
+    const blockedExternal: string[] = [];
+    await page.route("**/*", (route) => {
+      const url = route.request().url();
+      if (
+        url.startsWith("http://127.0.0.1:4173") ||
+        url.startsWith("data:") ||
+        url.startsWith("blob:")
+      ) {
+        return route.continue();
+      }
+      // Allow OpenStreetMap map tiles only; fail on any external font/script/CDN!
+      if (url.startsWith("https://tile.openstreetmap.org/")) {
+        return route.abort();
+      }
+      blockedExternal.push(url);
+      return route.abort();
+    });
+
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await page.locator('button[aria-label="Dark"]:visible, button:visible:has-text("Dark")').first().click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    const darkAxe = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .exclude(".leaflet-tile-pane")
+      .analyze();
+    expect(darkAxe.violations).toEqual([]);
+    expect(blockedExternal).toEqual([]);
+  });
+
+  test("Compare two sites drawer and 11-stage pipeline render under reduced motion", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await expect(page.locator(".pipeline-stage")).toHaveCount(11);
+    await page.getByRole("button", { name: "Compare site" }).click();
+    await page.locator("table").getByRole("button", { name: "Mahanadi (False Point)" }).click();
+    await page.getByRole("button", { name: "Compare site" }).click();
+    await expect(page.getByRole("heading", { name: /Compare two sites/i })).toBeVisible();
+  });
+
+  test("Downloads copy checksum button announces confirmation", async ({ page }) => {
+    await page.goto("/downloads/");
+    await page.getByRole("button", { name: "Copy checksum" }).first().click();
+    await expect(page.getByRole("button", { name: "Checksum copied" })).toBeVisible();
   });
 
   for (const route of ROUTES) {

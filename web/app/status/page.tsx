@@ -10,10 +10,12 @@ export default function StatusPage() {
 
   return (
     <>
-      <h1>Status</h1>
-      <p className="lead">
-        Current active release metadata, known data limits, and optional scoring-service status.
-      </p>
+      <section className="m3-page-hero">
+        <h1>Status</h1>
+        <p className="lead">
+          Current active release metadata, known data limits, and optional scoring-service status.
+        </p>
+      </section>
 
       <div className="stat-row">
         <div className="stat-box">

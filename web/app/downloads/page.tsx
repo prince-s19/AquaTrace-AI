@@ -1,3 +1,4 @@
+import { CopyChecksumButton } from "@/components/CopyChecksumButton";
 import { loadCurrentPointer, loadResultsDocument } from "@/lib/release";
 
 export default function DownloadsPage() {
@@ -7,12 +8,14 @@ export default function DownloadsPage() {
 
   return (
     <>
-      <h1>Downloads</h1>
-      <p className="lead">
-        All files below match the active verified release (
-        <span className="mono">{pointer.active_release_version}</span>). Null values stay blank in
-        CSV and <span className="mono">null</span> in JSON — never replaced with zeros.
-      </p>
+      <section className="m3-page-hero">
+        <h1>Downloads</h1>
+        <p className="lead">
+          All files below match the active verified release (
+          <span className="mono">{pointer.active_release_version}</span>). Null values stay blank in
+          CSV and <span className="mono">null</span> in JSON — never replaced with zeros.
+        </p>
+      </section>
 
       <div className="download-grid">
         <article className="panel">
@@ -21,8 +24,9 @@ export default function DownloadsPage() {
             {results.records.length} site-month Appendix B records ({scoredCount} scored,{" "}
             {results.records.length - scoredCount} unscored).
           </p>
-          <p className="mono" style={{ fontSize: "0.8rem", color: "var(--ink-secondary)" }}>
-            SHA256: {pointer.results_sha256}
+          <p className="mono" style={{ fontSize: "0.8rem", color: "var(--md-sys-color-on-surface-variant)" }}>
+            SHA256: {pointer.results_sha256}{" "}
+            <CopyChecksumButton value={pointer.results_sha256} />
           </p>
           <a href="/release/results.json" download className="btn-primary">
             Download results.json
@@ -32,8 +36,9 @@ export default function DownloadsPage() {
         <article className="panel">
           <h2 style={{ marginTop: 0 }}>Site layer (GeoJSON)</h2>
           <p>24 verified Bay of Bengal coastal sites with latest valid snapshot properties.</p>
-          <p className="mono" style={{ fontSize: "0.8rem", color: "var(--ink-secondary)" }}>
-            SHA256: {pointer.geojson_sha256}
+          <p className="mono" style={{ fontSize: "0.8rem", color: "var(--md-sys-color-on-surface-variant)" }}>
+            SHA256: {pointer.geojson_sha256}{" "}
+            <CopyChecksumButton value={pointer.geojson_sha256} />
           </p>
           <a href="/release/sites.geojson" download className="btn-primary">
             Download sites.geojson

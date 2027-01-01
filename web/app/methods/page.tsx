@@ -1,3 +1,5 @@
+import { MethodsProgressBar } from "@/components/MethodsProgressBar";
+import { PipelineStages } from "@/components/PipelineStages";
 import { loadResultsDocument, loadRunRecord, loadUncertaintyReport } from "@/lib/release";
 
 export default function MethodsPage() {
@@ -13,11 +15,14 @@ export default function MethodsPage() {
 
   return (
     <>
-      <h1>Methods &amp; limits</h1>
-      <p className="lead">
-        Limitations are stated first so readers understand what this screening system cannot show
-        before reading any score or model error.
-      </p>
+      <MethodsProgressBar />
+      <section className="m3-page-hero">
+        <h1>Methods &amp; limits</h1>
+        <p className="lead">
+          Limitations are stated first so readers understand what this screening system cannot show
+          before reading any score or model error.
+        </p>
+      </section>
 
       <section className="panel notice-box-warn" aria-labelledby="limits-heading">
         <h2 id="limits-heading" style={{ marginTop: 0 }}>
@@ -193,6 +198,8 @@ export default function MethodsPage() {
           </table>
         </div>
       </section>
+
+      <PipelineStages />
 
       <section className="panel" aria-labelledby="citations-heading">
         <h2 id="citations-heading" style={{ marginTop: 0 }}>

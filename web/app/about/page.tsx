@@ -1,11 +1,13 @@
 export default function AboutPage() {
   return (
     <>
-      <h1>About AquaTrace AI</h1>
-      <p className="lead">
-        AquaTrace AI: Ocean Edition is a reproducible coastal screening project covering 24 zones
-        along the Bay of Bengal and Gulf of Mannar.
-      </p>
+      <section className="m3-page-hero">
+        <h1>About AquaTrace AI</h1>
+        <p className="lead">
+          AquaTrace AI: Ocean Edition is a reproducible coastal screening project covering 24 zones
+          along the Bay of Bengal and Gulf of Mannar.
+        </p>
+      </section>
 
       <section className="panel" aria-labelledby="team-heading">
         <h2 id="team-heading" style={{ marginTop: 0 }}>

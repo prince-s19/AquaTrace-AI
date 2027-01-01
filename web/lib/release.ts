@@ -50,7 +50,7 @@ export function getSortedMonths(results: ResultsDocument): string[] {
   return Array.from(new Set(results.records.map((r) => r.date))).sort();
 }
 
-export function getLatestDatasetMonth(results: ResultsDocument): string {
+export function getLatestDatasetMonth(results: ResultsDocument): string | null {
   const months = getSortedMonths(results);
-  return months[months.length - 1] ?? "2025-12";
+  return months.length > 0 ? months[months.length - 1] : null;
 }

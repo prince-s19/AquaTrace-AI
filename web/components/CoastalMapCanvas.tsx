@@ -1,8 +1,8 @@
 "use client";
 
 import L from "leaflet";
-import { useMemo } from "react";
-import { Circle, MapContainer, Marker, Rectangle, TileLayer, Tooltip } from "react-leaflet";
+import { useEffect, useMemo } from "react";
+import { Circle, MapContainer, Marker, Rectangle, TileLayer, Tooltip, useMap } from "react-leaflet";
 import {
   CATEGORY_STYLES,
   formatScore,
@@ -21,9 +21,16 @@ interface CoastalMapCanvasProps {
   webConfig: WebConfig;
 }
 
-interface IdwCell {
-  bounds: [[number, number], [number, number]];
-  color: string;
+function FitAllSitesBounds({ features }: { features: SiteFeature[] }) {
+  const map = useMap();
+  useEffect(() => {
+    if (features.length === 0) return;
+    const bounds = L.latLngBounds(
+      features.map((f) => [f.geometry.coordinates[1], f.geometry.coordinates[0]] as [number, number]),
+    );
+    map.fitBounds(bounds, { padding: [26, 26], maxZoom: 7 });
+  }, [map, features.length]);
+  return null;
 }
 
 function scoreToPreviewColor(score: number, p25: number, p50: number, p75: number): string {
@@ -42,7 +49,7 @@ export default function CoastalMapCanvas({
   showSurface,
   webConfig,
 }: CoastalMapCanvasProps) {
-  const idwCells = useMemo<IdwCell[]>(() => {
+  const idwCells = useMemo(() => {
     if (!showSurface) return [];
     const scoredPoints = features
       .map((f) => {
@@ -55,7 +62,6 @@ export default function CoastalMapCanvas({
         };
       })
       .filter((x): x is { lon: number; lat: number; score: number } => x !== null);
-
     if (scoredPoints.length < 3) return [];
 
     const vals = scoredPoints.map((p) => p.score).sort((a, b) => a - b);
@@ -64,7 +70,7 @@ export default function CoastalMapCanvas({
     const p50 = q(0.5);
     const p75 = q(0.75);
 
-    const cells: IdwCell[] = [];
+    const cells: { bounds: [[number, number], [number, number]]; color: string }[] = [];
     const step = 0.7;
     for (let lat = 8.2; lat < 22.4; lat += step) {
       for (let lon = 77.8; lon < 89.2; lon += step) {
@@ -82,7 +88,6 @@ export default function CoastalMapCanvas({
           wSum += w;
           vSum += w * pt.score;
         }
-        // Only tint cells within ~2.2 degrees of at least one real station.
         if (minDist2 > 4.84) continue;
         cells.push({
           bounds: [
@@ -104,6 +109,7 @@ export default function CoastalMapCanvas({
       style={{ width: "100%", height: "100%" }}
       aria-label="Coastal risk map of 24 Bay of Bengal sites"
     >
+      <FitAllSitesBounds features={features} />
       <TileLayer
         url={process.env.NEXT_PUBLIC_MAP_TILE_URL || webConfig.osm_tile_url}
         attribution={webConfig.osm_attribution_text}
@@ -131,7 +137,7 @@ export default function CoastalMapCanvas({
           const category = rec?.category ?? "UNSCORED";
           const grade = rec?.evidence_grade ?? feat.properties.evidence_grade;
           const width = intervalWidth(rec?.interval_low ?? null, rec?.interval_high ?? null);
-          const ringRadiusMeters = width !== null ? Math.round(14000 + width * 360000) : 0;
+          const ringRadiusMeters = width !== null ? Math.round(14000 + width * 340000) : 0;
           const st = CATEGORY_STYLES[category];
           const isSelected = id === selectedSiteId;
 
@@ -153,7 +159,7 @@ export default function CoastalMapCanvas({
                   pathOptions={{
                     color: st.color,
                     weight: isSelected ? 2 : 1,
-                    opacity: isSelected ? 0.85 : 0.45,
+                    opacity: isSelected ? 0.85 : 0.42,
                     fillColor: st.color,
                     fillOpacity: 0.08,
                     dashArray: category === "UNSCORED" ? "4 4" : undefined,
@@ -182,7 +188,8 @@ export default function CoastalMapCanvas({
               >
                 <Tooltip direction="top" offset={[0, -14]}>
                   <span>
-                    <strong>{feat.properties.name}</strong> — {st.symbol} {st.label} (Grade {grade})
+                    <strong>{feat.properties.name}</strong> — {st.symbol} {st.label} (Grade {grade},{" "}
+                    {formatScore(rec?.score)})
                   </span>
                 </Tooltip>
               </Marker>
