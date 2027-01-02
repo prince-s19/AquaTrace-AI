@@ -2,34 +2,47 @@
 
 import { useState } from "react";
 
+interface HealthResponse {
+  status?: string;
+  model_version?: string;
+  primary_model?: string;
+  artefact_sha256?: string;
+  data_window?: { start_date: string; end_date: string };
+  detail?: string;
+}
+
 export function StatusServiceProbe() {
-  const endpoint = process.env.NEXT_PUBLIC_SCORING_SERVICE_URL;
+  const externalEndpoint = process.env.NEXT_PUBLIC_SCORING_SERVICE_URL?.replace(/\/$/, "");
+  const healthUrl = externalEndpoint ? `${externalEndpoint}/health` : "/api/health/";
+  const label = externalEndpoint ? `${externalEndpoint}/health` : "/api/health/";
+
   const [statusText, setStatusText] = useState<string>(
-    endpoint
-      ? "Not checked yet. Click below to test the optional scoring service."
-      : "Scoring service URL is not configured in this static build (awaiting H5 Hugging Face Space deployment). The Coastal risk map does not depend on it.",
+    `Not checked yet. Click below to test the same-origin scoring API (${label}).`,
   );
   const [busy, setBusy] = useState(false);
 
-  if (!endpoint) {
-    return <p>{statusText}</p>;
-  }
-
   async function checkHealth() {
-    if (!endpoint) return;
     setBusy(true);
-    setStatusText("Checking scoring service health (free tier may sleep after inactivity)…");
+    setStatusText(`Checking ${label}…`);
     try {
-      const res = await fetch(`${endpoint.replace(/\/$/, "")}/health`);
+      const res = await fetch(healthUrl, { cache: "no-store" });
+      const json = (await res.json().catch(() => ({}))) as HealthResponse;
       if (!res.ok) {
-        setStatusText(`Service responded with HTTP ${res.status}.`);
+        setStatusText(
+          res.status === 503
+            ? `Awaiting verified Ridge JSON bundle (${json.detail ?? "HTTP 503"}). The Coastal risk map continues to work normally.`
+            : `Service responded with HTTP ${res.status}.`,
+        );
         return;
       }
-      const json = (await res.json()) as { model_version?: string };
-      setStatusText(`Healthy — active model version: ${json.model_version ?? "unknown"}.`);
+      const win = json.data_window ? ` · window ${json.data_window.start_date} to ${json.data_window.end_date}` : "";
+      const sha = json.artefact_sha256 ? ` · SHA256 ${json.artefact_sha256.slice(0, 12)}…` : "";
+      setStatusText(
+        `Healthy — model ${json.model_version ?? "unknown"} (${json.primary_model ?? "ridge"})${win}${sha}.`,
+      );
     } catch {
       setStatusText(
-        "Could not reach scoring service. It may be sleeping on the free CPU tier. The Coastal risk map remains unaffected.",
+        "Could not reach the scoring API right now. The Coastal risk map remains unaffected.",
       );
     } finally {
       setBusy(false);
@@ -40,7 +53,7 @@ export function StatusServiceProbe() {
     <div>
       <p>{statusText}</p>
       <button type="button" className="btn-secondary" onClick={checkHealth} disabled={busy}>
-        {busy ? "Checking…" : "Check scoring service /health"}
+        {busy ? "Checking…" : "Check scoring API /api/health/"}
       </button>
     </div>
   );

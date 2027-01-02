@@ -7,6 +7,8 @@ const nextConfig = {
   },
   outputFileTracingIncludes: {
     "/api/chat": ["./public/release/**", "./lib/chat-grounding/**"],
+    "/api/health": ["./lib/model-bundle/**"],
+    "/api/scenario": ["./lib/model-bundle/**"],
   },
 };
 

@@ -104,6 +104,24 @@ function main() {
     }
   }
 
+  // Sync optional Colab-exported pure-JSON Ridge bundle for Option A /api/scenario/ + /api/health/.
+  const modelBundleDir = path.join(WEB_ROOT, "lib", "model-bundle");
+  fs.mkdirSync(modelBundleDir, { recursive: true });
+  const modelCandidates = [
+    [path.join(REPO_ROOT, "models", "ridge_bundle.json"), "ridge_bundle.json"],
+    [path.join(REPO_ROOT, "models", "ridge_run_record.json"), "ridge_run_record.json"],
+  ];
+  let syncedBundleCount = 0;
+  for (const [src, destName] of modelCandidates) {
+    if (fs.existsSync(src)) {
+      fs.copyFileSync(src, path.join(modelBundleDir, destName));
+      syncedBundleCount += 1;
+    }
+  }
+  if (syncedBundleCount === 2) {
+    console.log("Synced verified Ridge JSON bundle to web/lib/model-bundle/.");
+  }
+
   console.log(
     `Synced verified release ${current.active_release_version} to web/public/release/ ` +
       `(${resultsDoc.records.length} records, SHA256 verified).`,
