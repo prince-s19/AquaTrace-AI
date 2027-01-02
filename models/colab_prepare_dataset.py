@@ -17,6 +17,7 @@ Strictly enforces DEC-018 (real data only):
 from __future__ import annotations
 
 import argparse
+import calendar
 import csv
 import hashlib
 import json
@@ -500,6 +501,9 @@ def prepare_dataset(
     raw_dir: Path,
     output_dir: Path,
     reuse_optical_from: Path | None = None,
+    year: int | None = None,
+    end_month: int = 12,
+    provenance_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Run full verified real-data B6 + B7 + Stage 7 audit extraction."""
     sites = load_sites_csv(REPO_ROOT / "data" / "reference" / "sites.csv")
@@ -508,10 +512,15 @@ def prepare_dataset(
     pred_cfg = json.loads((REPO_ROOT / "config" / "predictors.json").read_text(encoding="utf-8"))["constants"]
     target_cfg = json.loads((REPO_ROOT / "config" / "targets.json").read_text(encoding="utf-8"))["constants"]
 
-    start_date = str(study_cfg["study_start_date"]["value"])
-    end_date = str(study_cfg["study_end_date"]["value"])
+    if year is not None:
+        last_day = calendar.monthrange(year, end_month)[1]
+        start_date = f"{year:04d}-01-01"
+        end_date = f"{year:04d}-{end_month:02d}-{last_day:02d}"
+    else:
+        start_date = str(study_cfg["study_start_date"]["value"])
+        end_date = str(study_cfg["study_end_date"]["value"])
     months = generate_study_months(start_date, end_date)
-    prov_dir = REPO_ROOT / "release" / "provenance"
+    prov_dir = provenance_dir or (REPO_ROOT / "release" / "provenance")
     known_checksums = load_provenance_checksums(prov_dir)
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -652,11 +661,17 @@ def main() -> int:
     parser.add_argument("--raw-dir", required=True, type=Path)
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--reuse-optical-from", default=None, type=Path)
+    parser.add_argument("--year", default=None, type=int)
+    parser.add_argument("--end-month", default=12, type=int)
+    parser.add_argument("--provenance-dir", default=None, type=Path)
     args = parser.parse_args()
     summary = prepare_dataset(
         raw_dir=args.raw_dir,
         output_dir=args.output_dir,
         reuse_optical_from=args.reuse_optical_from,
+        year=args.year,
+        end_month=args.end_month,
+        provenance_dir=args.provenance_dir,
     )
     print(json.dumps(summary, indent=2))
     return 0 if summary["audit_status"] == "PASS" else 1

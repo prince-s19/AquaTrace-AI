@@ -8,6 +8,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import calendar
 import importlib.util
 import json
 from pathlib import Path
@@ -40,8 +41,25 @@ def main(argv: list[str] | None = None) -> int:
         default="all",
         help="Optional filter: all providers, reanalysis only (ERA5+GloFAS), or stac only (Sentinel-2+gauges)",
     )
+    parser.add_argument(
+        "--year",
+        type=int,
+        default=None,
+        help="Optional single calendar year override (e.g. 2021..2026) for multi-year chunked downloads.",
+    )
+    parser.add_argument(
+        "--end-month",
+        type=int,
+        default=12,
+        help="Optional last month (1..12) when using --year (e.g. 11 if Dec consolidated data is pending).",
+    )
     args = parser.parse_args(argv)
     dry_run = not args.download
+
+    if args.end_month < 1 or args.end_month > 12:
+        parser.error("--end-month must be between 1 and 12.")
+    if args.year is not None and (args.year < 2015 or args.year > 2035):
+        parser.error("--year must be between 2015 and 2035 (Sentinel-2 era).")
 
     config_schema = _load_module("config_schema_b3cli", REPO_ROOT / "config" / "schema.py")
     site_schema = _load_module("site_schema_b3cli", REPO_ROOT / "data" / "reference" / "schema.py")
@@ -57,10 +75,18 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     c = study_cfg["constants"]
+    if args.year is not None:
+        last_day = calendar.monthrange(args.year, args.end_month)[1]
+        start_date = f"{args.year:04d}-01-01"
+        end_date = f"{args.year:04d}-{args.end_month:02d}-{last_day:02d}"
+    else:
+        start_date = c["study_start_date"]["value"]
+        end_date = c["study_end_date"]["value"]
+
     plan = build_regional_download_plan(
         sites,
-        start_date=c["study_start_date"]["value"],
-        end_date=c["study_end_date"]["value"],
+        start_date=start_date,
+        end_date=end_date,
         regional_bbox_nwse=c["regional_bbox_nwse"]["value"],
         gauge_access_sites=set(),
     )
@@ -78,7 +104,7 @@ def main(argv: list[str] | None = None) -> int:
         dry_run=dry_run,
     )
 
-    print(f"B3 mode: {'dry-run' if dry_run else 'download'} | commit: {commit_hash[:12]}")
+    print(f"B3 mode: {'dry-run' if dry_run else 'download'} | window: {start_date}..{end_date} | commit: {commit_hash[:12]}")
     print(f"Sites validated: {len(sites)} | Planned items: {len(plan)}")
     print(json.dumps({k: len(v) for k, v in summary.items()}, indent=2))
 
