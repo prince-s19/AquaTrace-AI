@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "file_classification": "team-approved B12 web application configuration",
+  "updated_date": "2026-12-31",
+  "decision_ref": "DEC-042",
+  "constants": {
+    "osm_tile_url": {
+      "value": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      "reason": "Development basemap per DEC-007. Attribution to OpenStreetMap contributors must stay visible on the map at all times.",
+      "source": "DEC-007, AGENT.md Section 10, Blueprint v2.0 Section 13"
+    },
+    "osm_attribution_text": {
+      "value": "© OpenStreetMap contributors",
+      "reason": "Mandatory attribution for OpenStreetMap standard tiles.",
+      "source": "https://www.openstreetmap.org/copyright, AGENT.md Section 10"
+    },
+    "tile_provider_swap_plan": {
+      "value": "OpenStreetMap standard tiles are used for development and low-traffic review only. Before high-traffic public launch, swap NEXT_PUBLIC_MAP_TILE_URL to a dedicated commercial/hosted vector or raster provider (e.g., Protomaps/Stadia/MapTiler) while keeping contributor attribution visible.",
+      "reason": "Respect OpenStreetMap tile usage policy under growth (DEC-007, Blueprint v2.0 Section 21).",
+      "source": "DEC-007, Blueprint v2.0 Section 21"
+    },
+    "stale_after_days": {
+      "value": 45,
+      "reason": "Flag scheduled monthly data as stale in the site badge once the latest composite period is older than 45 days relative to the build or current check date.",
+      "source": "DEC-042, Blueprint v2.0 Section 11 and Section 18"
+    },
+    "interpolated_surface_label": {
+      "value": "Interpolated preview from 24 points — not measured between sites.",
+      "reason": "Prevent users from interpreting sparse IDW interpolation as real measurements between coastal zones.",
+      "source": "Blueprint v2.0 Section 13, DEC-042"
+    },
+    "default_map_center": {
+      "value": [15.5, 83.2],
+      "reason": "Centres the Bay of Bengal and Gulf of Mannar 24-site coastal network on initial load.",
+      "source": "data/reference/sites.csv bounds (DEC-025, DEC-028)"
+    },
+    "default_map_zoom": {
+      "value": 5,
+      "reason": "Shows all 24 sites from Thoothukudi port to the Sundarbans simultaneously at desktop and tablet widths.",
+      "source": "data/reference/sites.csv bounds, DEC-042"
+    }
+  }
+}

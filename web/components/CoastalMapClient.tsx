@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { CompareSitesDrawer } from "@/components/CompareSitesDrawer";
 import { useLanguage } from "@/components/LanguageProvider";
 import { CategoryBadge, GradeBadge } from "@/components/RiskBadge";
+import { useScreenContextStore } from "@/components/ScreenContextProvider";
 import {
   CATEGORY_STYLES,
   formatCloudPct,
@@ -52,6 +53,7 @@ export function CoastalMapClient({
   webConfig,
 }: CoastalMapClientProps) {
   const { t } = useLanguage();
+  const { setOverlay, clearOverlay } = useScreenContextStore();
   const defaultMonth = months[months.length - 1] ?? "";
   const [selectedMonth, setSelectedMonth] = useState<string>(defaultMonth);
   const [stratumFilter, setStratumFilter] = useState<string>("all");
@@ -144,6 +146,33 @@ export function CoastalMapClient({
   const selectedRec = selectedFeature
     ? recordsBySite.get(selectedFeature.properties.site_id)
     : undefined;
+
+  useEffect(() => {
+    setOverlay({
+      siteId: selectedFeature?.properties.site_id,
+      selectedMonth,
+      stratumFilter,
+      categoryFilter,
+      gradeFilter,
+      visibleSiteCount: filteredFeatures.length,
+      totalSiteCount: sitesGeoJson.features.length,
+      compareSiteIds: compareIds,
+      interpolatedPreviewOn: showSurface,
+    });
+  }, [
+    setOverlay,
+    selectedFeature?.properties.site_id,
+    selectedMonth,
+    stratumFilter,
+    categoryFilter,
+    gradeFilter,
+    filteredFeatures.length,
+    sitesGeoJson.features.length,
+    compareIds,
+    showSurface,
+  ]);
+
+  useEffect(() => () => clearOverlay(), [clearOverlay]);
 
   const hasFilters = stratumFilter !== "all" || categoryFilter !== "all" || gradeFilter !== "all";
   const isBoundaryLagMonth = selectedMonth === "2025-01" || selectedMonth === "2025-02";

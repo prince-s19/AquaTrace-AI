@@ -4,6 +4,7 @@ import { CopyChecksumButton } from "@/components/CopyChecksumButton";
 import { IntervalRing } from "@/components/IntervalRing";
 import { PrintReportButton } from "@/components/PrintReportButton";
 import { CategoryBadge, GradeBadge } from "@/components/RiskBadge";
+import { SiteScreenPublisher } from "@/components/SiteScreenPublisher";
 import { SiteHistoryChart } from "@/components/SiteHistoryChart";
 import {
   FEATURE_LABELS,
@@ -54,6 +55,7 @@ export default async function SiteDetailPage({
 
   return (
     <>
+      <SiteScreenPublisher siteId={site_id} />
       <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "0.75rem", marginBottom: "0.5rem" }}>
         <Link href="/map/" className="no-print">← Back to Coastal risk map</Link>
         <PrintReportButton />

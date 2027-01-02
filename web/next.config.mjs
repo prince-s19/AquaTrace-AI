@@ -1,9 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "export",
   trailingSlash: true,
   images: {
     unoptimized: true,
+  },
+  outputFileTracingIncludes: {
+    "/api/chat": ["./public/release/**", "./lib/chat-grounding/**"],
   },
 };
 

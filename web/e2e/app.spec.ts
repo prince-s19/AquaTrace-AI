@@ -223,6 +223,51 @@ test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
     await expect(page.getByRole("button", { name: "Checksum copied" })).toBeVisible();
   });
 
+  test("Beacon floating guide reads screen context, refuses off-topic, compares sites, and passes axe AA", async ({
+    page,
+  }) => {
+    await page.goto("/map/");
+    const launcher = page.getByRole("button", { name: /Open Beacon assistant/i });
+    await expect(launcher).toBeVisible();
+    await launcher.click();
+
+    const dialog = page.getByRole("dialog", { name: /Beacon/i });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText(/Reading: \/map\//)).toBeVisible();
+
+    // Screen-aware walkthrough via live POST /api/chat
+    await dialog.getByRole("button", { name: "Explain", exact: true }).click();
+    await expect(dialog.getByText(/Coastal risk map workspace/i)).toBeVisible({ timeout: 20000 });
+
+    // Strict guardrail refusal for off-topic query
+    const input = dialog.getByLabel(/Ask Beacon/i);
+    await input.fill("Write a pasta recipe");
+    await dialog.getByRole("button", { name: "Send question" }).click();
+    await expect(dialog.getByText(/outside|only answer questions about AquaTrace AI/i)).toBeVisible({
+      timeout: 15000,
+    });
+
+    // Two-site compare card directly in chat
+    await input.fill("Compare Hooghly and Chennai");
+    await dialog.getByRole("button", { name: "Send question" }).click();
+    await expect(dialog.locator(".beacon-compare-card")).toHaveCount(2, { timeout: 20000 });
+
+    // Accessibility with Beacon drawer open
+    const beaconAxe = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .exclude(".leaflet-tile-pane")
+      .analyze();
+    expect(beaconAxe.violations).toEqual([]);
+
+    // Escape closes Beacon cleanly
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+
+    // Hidden in print media
+    await page.emulateMedia({ media: "print" });
+    await expect(launcher).toBeHidden();
+  });
+
   for (const route of ROUTES) {
     test(`axe WCAG 2.1 AA reports 0 violations on ${route}`, async ({ page }) => {
       await page.goto(route);

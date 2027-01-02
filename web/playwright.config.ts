@@ -20,9 +20,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "node scripts/serve-out.mjs",
+    command: "npx next start -H 127.0.0.1 -p 4173",
     url: "http://127.0.0.1:4173",
     reuseExistingServer: !process.env.CI,
-    timeout: 30000,
+    timeout: 45000,
   },
 });

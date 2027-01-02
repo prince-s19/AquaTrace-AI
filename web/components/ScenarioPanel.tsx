@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useScreenContextStore } from "@/components/ScreenContextProvider";
 
 interface ScenarioResult {
   changed_feature: string;
@@ -36,12 +37,19 @@ const OPTIONS = [
 
 export function ScenarioPanel() {
   const endpoint = process.env.NEXT_PUBLIC_SCORING_SERVICE_URL;
+  const { setOverlay, clearOverlay } = useScreenContextStore();
   const [featureKey, setFeatureKey] = useState(OPTIONS[0].key);
   const selected = OPTIONS.find((o) => o.key === featureKey) ?? OPTIONS[0];
   const [valueStr, setValueStr] = useState(String(selected.defaultVal));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<ScenarioResult | null>(null);
+
+  useEffect(() => {
+    setOverlay({ scenarioFeatureKey: featureKey, scenarioInputValue: valueStr });
+  }, [setOverlay, featureKey, valueStr]);
+
+  useEffect(() => () => clearOverlay(), [clearOverlay]);
 
   function handleFeatureChange(nextKey: string) {
     setFeatureKey(nextKey);

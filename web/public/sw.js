@@ -44,6 +44,9 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  // Never cache live API routes (e.g. /api/chat).
+  if (url.pathname.startsWith("/api/")) return;
+
   // Network-first for release JSON so fresh published releases replace cached ones immediately.
   if (url.pathname.startsWith("/release/")) {
     event.respondWith(

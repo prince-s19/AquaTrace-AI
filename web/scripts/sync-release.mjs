@@ -89,6 +89,21 @@ function main() {
     }
   }
 
+  // Sync server-side grounding snapshots for the /api/chat route handler (Vercel-safe).
+  const groundingDir = path.join(WEB_ROOT, "lib", "chat-grounding");
+  fs.mkdirSync(groundingDir, { recursive: true });
+  const groundingCopies = [
+    [path.join(REPO_ROOT, "config", "chat.json"), "chat-config.json"],
+    [path.join(REPO_ROOT, "config", "web.json"), "web-config.json"],
+    [path.join(REPO_ROOT, "models", "run_record.json"), "run_record.json"],
+    [path.join(REPO_ROOT, "models", "uncertainty_report.json"), "uncertainty_report.json"],
+  ];
+  for (const [src, destName] of groundingCopies) {
+    if (fs.existsSync(src)) {
+      fs.copyFileSync(src, path.join(groundingDir, destName));
+    }
+  }
+
   console.log(
     `Synced verified release ${current.active_release_version} to web/public/release/ ` +
       `(${resultsDoc.records.length} records, SHA256 verified).`,
