@@ -411,10 +411,28 @@ export function BeaconChat({
   const avatarStyle = { "--bot-face": "#FFFFFF" } as React.CSSProperties;
 
   return (
-    <div className="beacon-root no-print">
+    <div className={`beacon-root no-print${open ? " is-open" : ""}`}>
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         {srNotice}
       </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            key="aqua-ai-backdrop"
+            className="beacon-backdrop"
+            aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => {
+              setOpen(false);
+              setTimeout(() => launcherRef.current?.focus(), 30);
+            }}
+          />
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {open && (
@@ -770,6 +788,10 @@ export function BeaconChat({
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleTextareaKeyDown}
                   placeholder={isTa ? "கேள்வி கேளுங்கள்…" : "Ask Aqua AI…"}
+                  autoComplete="off"
+                  data-gramm="false"
+                  data-gramm_editor="false"
+                  data-enable-grammarly="false"
                   disabled={busy}
                 />
                 <motion.button

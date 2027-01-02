@@ -1163,13 +1163,19 @@ tbody tr:hover {
   border-radius: var(--radius-card);
 }
 
-/* Footer */
+/* Footer — reserves right & bottom clearance for floating Aqua AI companion */
 .site-footer {
   margin-top: 48px;
-  padding: 28px 24px 36px;
+  padding: 28px 116px 40px 24px;
   border-top: 1px solid var(--md-sys-color-outline-variant);
   color: var(--md-sys-color-on-surface-variant);
   font-size: 0.88rem;
+}
+
+@media (max-width: 720px) {
+  .site-footer {
+    padding: 24px 20px 184px 20px;
+  }
 }
 
 .footer-inner {
@@ -1296,8 +1302,17 @@ tbody tr:hover {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 12px;
+  gap: 10px;
   pointer-events: none;
+}
+
+.beacon-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1999;
+  background: rgba(10, 10, 10, 0.36);
+  pointer-events: auto;
 }
 
 .beacon-launcher,
@@ -1506,8 +1521,8 @@ tbody tr:hover {
 .beacon-panel {
   position: relative;
   z-index: 2001;
-  width: min(392px, calc(100vw - 24px));
-  height: min(560px, calc(100vh - 104px));
+  width: min(392px, calc(100vw - 124px));
+  height: min(540px, calc(100dvh - 154px));
   display: flex;
   flex-direction: column;
   border-radius: 26px;
@@ -2101,10 +2116,21 @@ tbody tr:hover {
   color: var(--md-sys-color-on-surface-variant);
 }
 
+@media (max-width: 1024px) {
+  .beacon-backdrop {
+    display: block;
+  }
+}
+
 @media (max-width: 720px) {
   .beacon-root {
     right: 12px;
     bottom: 84px;
+  }
+
+  /* Prevent floating launcher from overlapping the open bottom-sheet composer on phones */
+  .beacon-root.is-open .beacon-launcher {
+    display: none;
   }
 
   .beacon-launcher-avatar {
@@ -2120,9 +2146,20 @@ tbody tr:hover {
     right: 0;
     bottom: 0;
     width: 100vw;
-    height: min(78vh, 600px);
+    height: min(82dvh, 620px);
     border-radius: 26px 26px 0 0;
     border-bottom: none;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
     transform-origin: bottom center;
+  }
+}
+
+@media (max-height: 680px) and (min-width: 721px) {
+  .beacon-panel {
+    height: calc(100dvh - 138px);
+  }
+  .beacon-welcome-clean {
+    padding-top: 6px;
+    gap: 8px;
   }
 }
