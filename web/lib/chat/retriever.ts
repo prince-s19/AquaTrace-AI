@@ -351,8 +351,8 @@ export function retrieveContext(
       ageDays,
       passages: [
         locale === "ta"
-          ? `நான் Beacon — AquaTrace AI-இன் சரிபார்க்கப்பட்ட கடலோர வழிகாட்டி. நான் release ${releaseVersion} (கடைசி மாதம் ${data.latestMonth}) மற்றும் 24 தளங்களின் உண்மையான தரவுகளில் இருந்து மட்டுமே பதிலளிப்பேன். எந்தப் பக்கத்தையும் விளக்கவோ, இரண்டு தளங்களை ஒப்பிடவோ, அல்லது முறைகளை விளக்கவோ என்னைக் கேட்கலாம்.`
-          : `I am Beacon, AquaTrace AI's grounded coastal guide. I answer strictly from release ${releaseVersion} (latest composite ${data.latestMonth}), the 24 verified Bay of Bengal and Gulf of Mannar sites, methodology docs, and the screen you are currently viewing. Ask me to explain this screen, look up or compare sites, or clarify any score, grade, or limitation.`,
+          ? `நான் Aqua AI — AquaTrace AI-இன் சரிபார்க்கப்பட்ட கடலோர வழிகாட்டி. நான் release ${releaseVersion} (கடைசி மாதம் ${data.latestMonth}) மற்றும் 24 தளங்களின் உண்மையான தரவுகளில் இருந்து மட்டுமே பதிலளிப்பேன்.`
+          : `I am Aqua AI, AquaTrace AI's grounded coastal assistant. I answer strictly from release ${releaseVersion} (latest composite ${data.latestMonth}), the 24 verified Bay of Bengal and Gulf of Mannar sites, methods, and the screen you are currently viewing.`,
       ],
       allowedNumbers,
       citations: defaultCitations,

@@ -223,24 +223,29 @@ test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
     await expect(page.getByRole("button", { name: "Checksum copied" })).toBeVisible();
   });
 
-  test("Beacon floating guide reads screen context, refuses off-topic, compares sites, and passes axe AA", async ({
+  test("Aqua AI floating assistant reads screen context, refuses off-topic, compares sites, and passes axe AA", async ({
     page,
   }) => {
     await page.goto("/map/");
-    const launcher = page.getByRole("button", { name: /Open Beacon assistant/i });
+    const launcher = page.getByRole("button", { name: /Open Aqua AI assistant/i });
     await expect(launcher).toBeVisible();
     await launcher.click();
 
-    const dialog = page.getByRole("dialog", { name: /Beacon/i });
+    const dialog = page.getByRole("dialog", { name: /Aqua AI/i });
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByText(/Reading: \/map\//)).toBeVisible();
+    await expect(dialog.getByText(/\/map\//)).toBeVisible();
 
-    // Screen-aware walkthrough via live POST /api/chat
+    // Info icon popover holds scope note cleanly
+    await dialog.getByRole("button", { name: /About Aqua AI scope/i }).click();
+    await expect(dialog.getByText(/Strict scope: verified release data/i)).toBeVisible();
+    await dialog.getByRole("button", { name: /About Aqua AI scope/i }).click();
+
+    // Screen-aware walkthrough via live POST /api/chat/
     await dialog.getByRole("button", { name: "Explain", exact: true }).click();
     await expect(dialog.getByText(/Coastal risk map workspace/i)).toBeVisible({ timeout: 20000 });
 
     // Strict guardrail refusal for off-topic query
-    const input = dialog.getByLabel(/Ask Beacon/i);
+    const input = dialog.getByLabel(/Ask Aqua AI/i);
     await input.fill("Write a pasta recipe");
     await dialog.getByRole("button", { name: "Send question" }).click();
     await expect(dialog.getByText(/I can only answer questions about AquaTrace AI/i)).toBeVisible({
@@ -252,14 +257,14 @@ test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
     await dialog.getByRole("button", { name: "Send question" }).click();
     await expect(dialog.locator(".beacon-compare-card")).toHaveCount(2, { timeout: 20000 });
 
-    // Accessibility with Beacon drawer open
-    const beaconAxe = await new AxeBuilder({ page })
+    // Accessibility with Aqua AI drawer open
+    const chatAxe = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .exclude(".leaflet-tile-pane")
       .analyze();
-    expect(beaconAxe.violations).toEqual([]);
+    expect(chatAxe.violations).toEqual([]);
 
-    // Escape closes Beacon cleanly
+    // Escape closes Aqua AI cleanly
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
 

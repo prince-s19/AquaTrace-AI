@@ -2,12 +2,10 @@
 
 import {
   AI_BOT_MOTIONS,
-  AI_BOT_SHAPES,
   AiBotAvatar,
   type AiBotActivity,
   type AiBotEmotion,
   type AiBotMotion,
-  type AiBotShape,
 } from "@aicss/react/ai-bot-avatar";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
@@ -21,7 +19,7 @@ import type { ChatApiResponse, ChatProviderUsed, ScreenContext } from "@/lib/cha
 
 interface MessageEntry {
   id: string;
-  role: "user" | "beacon";
+  role: "user" | "bot";
   text: string;
   meta?: ChatApiResponse;
   isError?: boolean;
@@ -29,16 +27,7 @@ interface MessageEntry {
 
 const EASE_SPRING = { type: "spring" as const, stiffness: 380, damping: 32, mass: 0.9 };
 const MAX_CHARS = 500;
-const BEACON_COLORS = ["#FF8A8A", "#C92A2A"] as const;
-const SHAPE_STORAGE_KEY = "aquatrace_beacon_shape";
-
-const SHAPE_LABELS: Record<AiBotShape, string> = {
-  flower: "Flower",
-  pebble: "Pebble",
-  squircle: "Squircle",
-  blob: "Blob",
-  circle: "Circle",
-};
+const BOT_COLORS = ["#FF8A8A", "#C92A2A"] as const;
 
 function providerLabel(provider: ChatProviderUsed, isTa: boolean): string {
   if (provider === "gemini") return "Gemini";
@@ -63,6 +52,7 @@ export function BeaconChat({
   const { overlay } = useScreenContextStore();
 
   const [open, setOpen] = useState(false);
+  const [infoOpen, setInfoOpen] = useState(false);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [messages, setMessages] = useState<MessageEntry[]>([]);
@@ -70,8 +60,7 @@ export function BeaconChat({
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [srNotice, setSrNotice] = useState("");
 
-  // Expressive AiBotAvatar live state driven by chat lifecycle
-  const [botShape, setBotShape] = useState<AiBotShape>("flower");
+  // Expressive Flower AiBotAvatar live state driven by chat lifecycle
   const [botEmotion, setBotEmotion] = useState<AiBotEmotion>("happy");
   const [botActivity, setBotActivity] = useState<AiBotActivity>("idle");
   const [botMotion, setBotMotion] = useState<AiBotMotion | null>(null);
@@ -97,26 +86,12 @@ export function BeaconChat({
   }, [motionIdx, triggerMotion]);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(SHAPE_STORAGE_KEY) as AiBotShape | null;
-    if (saved && AI_BOT_SHAPES.includes(saved)) {
-      setBotShape(saved);
-    }
-  }, []);
-
-  useEffect(() => {
     return () => {
       if (speakTimerRef.current) clearTimeout(speakTimerRef.current);
       if (moodTimerRef.current) clearTimeout(moodTimerRef.current);
     };
   }, []);
 
-  function selectShape(next: AiBotShape) {
-    setBotShape(next);
-    window.localStorage.setItem(SHAPE_STORAGE_KEY, next);
-    triggerMotion("bounce");
-  }
-
-  // Derive live emotion & activity harmoniously from busy / typing / last message
   const activeEmotion: AiBotEmotion = busy ? "thinking" : botEmotion;
   const activeActivity: AiBotActivity = busy
     ? "idle"
@@ -127,7 +102,7 @@ export function BeaconChat({
         : "idle";
 
   const guide = SCREEN_GUIDES[routeKey] ?? SCREEN_GUIDES.other;
-  const quickChips = isTa ? guide.quickChipsTa : guide.quickChipsEn;
+  const quickChips = (isTa ? guide.quickChipsTa : guide.quickChipsEn).slice(0, 3);
 
   const siteSlugFromPath = useMemo(() => {
     const m = /^\/sites\/([^/]+)/.exec(pathname);
@@ -159,12 +134,9 @@ export function BeaconChat({
     const parts: string[] = [pathname === "/" ? "/" : pathname.replace(/\/$/, "") + "/"];
     if (screenContext.selectedMonth) parts.push(screenContext.selectedMonth);
     if (typeof screenContext.visibleSiteCount === "number") {
-      parts.push(`${screenContext.visibleSiteCount}/${screenContext.totalSiteCount ?? 24} sites`);
+      parts.push(`${screenContext.visibleSiteCount}/${screenContext.totalSiteCount ?? 24}`);
     }
     if (screenContext.siteId) parts.push(screenContext.siteId.replaceAll("_", " "));
-    if (screenContext.stratumFilter && screenContext.stratumFilter !== "all") {
-      parts.push(screenContext.stratumFilter.replaceAll("_", " "));
-    }
     return parts.join(" · ");
   }, [pathname, screenContext]);
 
@@ -174,13 +146,13 @@ export function BeaconChat({
       const t = setTimeout(() => inputRef.current?.focus(), 60);
       return () => clearTimeout(t);
     }
+    setInfoOpen(false);
   }, [open, triggerMotion]);
 
   useEffect(() => {
     scrollEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, busy, open]);
 
-  // Global keyboard shortcuts: Alt+C toggles Beacon, Escape closes it cleanly.
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.altKey && (e.key === "c" || e.key === "C")) {
@@ -190,13 +162,17 @@ export function BeaconChat({
       }
       if (e.key === "Escape" && open) {
         e.preventDefault();
-        setOpen(false);
-        setTimeout(() => launcherRef.current?.focus(), 30);
+        if (infoOpen) {
+          setInfoOpen(false);
+        } else {
+          setOpen(false);
+          setTimeout(() => launcherRef.current?.focus(), 30);
+        }
       }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open]);
+  }, [open, infoOpen]);
 
   const scheduleMoodReset = useCallback((speakingMs: number, settleEmotion: AiBotEmotion = "happy") => {
     if (speakTimerRef.current) clearTimeout(speakTimerRef.current);
@@ -216,10 +192,11 @@ export function BeaconChat({
       const userId = `u-${Date.now()}`;
       setMessages((prev) => [...prev, { id: userId, role: "user", text: trimmed }]);
       setInput("");
+      setInfoOpen(false);
       setBusy(true);
       setBotEmotion("thinking");
       setBotActivity("idle");
-      setSrNotice(isTa ? "Beacon வெளியீட்டுத் தரவைச் சரிபார்க்கிறது…" : "Beacon is checking release records…");
+      setSrNotice(isTa ? "Aqua AI சரிபார்க்கிறது…" : "Aqua AI is checking release records…");
 
       try {
         const res = await fetch("/api/chat/", {
@@ -239,12 +216,12 @@ export function BeaconChat({
             ...prev,
             {
               id: `b-${Date.now()}`,
-              role: "beacon",
+              role: "bot",
               text:
                 (payload && "error" in payload && payload.error) ||
                 (isTa
-                  ? "சரிபார்ப்புச் சேவையை இப்போது அணுக முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
-                  : "Could not reach Beacon right now. The Coastal risk map continues to work normally."),
+                  ? "சேவையை இப்போது அணுக முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
+                  : "Could not reach Aqua AI right now."),
               isError: true,
             },
           ]);
@@ -259,13 +236,12 @@ export function BeaconChat({
           ...prev,
           {
             id: `b-${Date.now()}`,
-            role: "beacon",
+            role: "bot",
             text: reply.answer,
             meta: reply,
           },
         ]);
 
-        // Match avatar emotion & motion honestly to reply outcome!
         if (reply.status === "refused") {
           setBotEmotion("surprised");
           triggerMotion("wiggle");
@@ -285,18 +261,18 @@ export function BeaconChat({
 
         setSrNotice(
           isTa
-            ? `Beacon பதில் தயாராக உள்ளது (${providerLabel(reply.providerUsed, true)})`
-            : `Beacon replied (${providerLabel(reply.providerUsed, false)})`,
+            ? `Aqua AI பதில் தயாராக உள்ளது (${providerLabel(reply.providerUsed, true)})`
+            : `Aqua AI replied (${providerLabel(reply.providerUsed, false)})`,
         );
       } catch {
         setMessages((prev) => [
           ...prev,
           {
             id: `b-${Date.now()}`,
-            role: "beacon",
+            role: "bot",
             text: isTa
-              ? "இணைய இணைப்பு அல்லது சேவையகத் தொடர்பில் சிக்கல். தயவுசெய்து மீண்டும் முயற்சிக்கவும்."
-              : "Network error reaching /api/chat/. Please try again when connected.",
+              ? "இணைய இணைப்பில் சிக்கல். மீண்டும் முயற்சிக்கவும்."
+              : "Network error reaching Aqua AI. Please try again.",
             isError: true,
           },
         ]);
@@ -346,30 +322,29 @@ export function BeaconChat({
       <AnimatePresence>
         {open && (
           <motion.section
-            key="beacon-panel"
+            key="aqua-ai-panel"
             className="beacon-panel"
             role="dialog"
             aria-modal="false"
-            aria-label={isTa ? "Beacon — AquaTrace AI வழிகாட்டி" : "Beacon — AquaTrace AI coastal guide"}
+            aria-label={isTa ? "Aqua AI — கடலோர உதவியாளர்" : "Aqua AI assistant"}
             initial={{ opacity: 0, y: 20, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.95 }}
             transition={EASE_SPRING}
           >
-            {/* Header with Onyx → Grapefruit halftone accent + live AiBotAvatar */}
+            {/* Clean compact header */}
             <header className="beacon-header">
               <div className="beacon-header-main">
                 <button
                   type="button"
                   className="beacon-bot-trigger"
                   onClick={cycleMotion}
-                  title={isTa ? "Beacon-ஐ அசைத்துப் பார்" : "Tap Beacon to play a motion"}
-                  aria-label={isTa ? "Beacon-ஐ அசைத்துப் பார்" : "Play Beacon motion"}
+                  aria-label={isTa ? "Aqua AI-ஐ அசைத்துப் பார்" : "Animate Aqua AI"}
                 >
                   <AiBotAvatar
-                    colors={BEACON_COLORS}
-                    size={38}
-                    shape={botShape}
+                    colors={BOT_COLORS}
+                    size={36}
+                    shape="flower"
                     emotion={activeEmotion}
                     activity={activeActivity}
                     motion={botMotion}
@@ -378,13 +353,13 @@ export function BeaconChat({
                     followCursor
                     hoverGiggle
                     onTickle={() => setChuckleKey((k) => k + 1)}
-                    label="Beacon animated assistant"
+                    label="Aqua AI avatar"
                     style={avatarStyle}
                   />
                 </button>
                 <div style={{ minWidth: 0 }}>
                   <div className="beacon-title-row">
-                    <h2 className="beacon-title">Beacon</h2>
+                    <h2 className="beacon-title">Aqua AI</h2>
                     <span className="beacon-scope-pill">
                       {busy
                         ? isTa
@@ -399,17 +374,26 @@ export function BeaconChat({
                               ? "கேட்கிறது"
                               : "Listening"
                             : isTa
-                              ? "தரவு மட்டும்"
-                              : "Grounded"}
+                              ? "தயார்"
+                              : "Ready"}
                     </span>
                   </div>
-                  <p className="beacon-subtitle">
-                    {isTa
-                      ? `வெளியீடு ${releaseVersion} · ${latestMonth}`
-                      : `Release ${releaseVersion} · ${latestMonth}`}
-                  </p>
                 </div>
                 <div className="beacon-header-actions">
+                  <button
+                    type="button"
+                    className={`beacon-icon-btn${infoOpen ? " is-active" : ""}`}
+                    onClick={() => setInfoOpen((v) => !v)}
+                    aria-expanded={infoOpen}
+                    aria-label={isTa ? "Aqua AI தகவல்" : "About Aqua AI scope"}
+                    title={isTa ? "தகவல்" : "Info"}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <line x1="12" y1="16" x2="12" y2="11" />
+                      <line x1="12" y1="8" x2="12.01" y2="8" />
+                    </svg>
+                  </button>
                   {messages.length > 0 && (
                     <button
                       type="button"
@@ -422,14 +406,12 @@ export function BeaconChat({
                         triggerMotion("float");
                         setSrNotice(isTa ? "உரையாடல் அழிக்கப்பட்டது" : "Chat cleared");
                       }}
-                      title={isTa ? "உரையாடலை அழி" : "Clear chat"}
+                      title={isTa ? "அழி" : "Clear"}
                       aria-label={isTa ? "உரையாடலை அழி" : "Clear chat"}
                     >
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <polyline points="3 6 5 6 21 6" />
                         <path d="M19 6l-1 14H6L5 6" />
-                        <path d="M10 11v6" />
-                        <path d="M14 11v6" />
                       </svg>
                     </button>
                   )}
@@ -441,9 +423,9 @@ export function BeaconChat({
                       setTimeout(() => launcherRef.current?.focus(), 30);
                     }}
                     title={isTa ? "மூடு (Esc)" : "Close (Esc)"}
-                    aria-label={isTa ? "Beacon-ஐ மூடு" : "Close Beacon"}
+                    aria-label={isTa ? "Aqua AI-ஐ மூடு" : "Close Aqua AI"}
                   >
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <line x1="18" y1="6" x2="6" y2="18" />
                       <line x1="6" y1="6" x2="18" y2="18" />
                     </svg>
@@ -454,7 +436,6 @@ export function BeaconChat({
               <div className="beacon-context-strip">
                 <span className="beacon-live-dot" aria-hidden="true" />
                 <span className="beacon-context-text" title={contextStripText}>
-                  {isTa ? "படிக்கும் திரை: " : "Reading: "}
                   {contextStripText}
                 </span>
                 <button
@@ -466,70 +447,62 @@ export function BeaconChat({
                   {isTa ? "விளக்கு" : "Explain"}
                 </button>
               </div>
+
+              {/* Collapsible info popover behind the header "i" icon */}
+              <AnimatePresence initial={false}>
+                {infoOpen && (
+                  <motion.div
+                    className="beacon-info-popover"
+                    role="note"
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <p style={{ margin: "0 0 6px" }}>
+                      {isTa
+                        ? "சரிபார்க்கப்பட்ட AquaTrace AI வெளியீட்டுத் தரவு மற்றும் பக்க வழிகாட்டிகளில் இருந்து மட்டுமே பதிலளிக்கும்."
+                        : "Strict scope: verified release data and screen guides only. No web browsing, particle detection claims, or health advice."}
+                    </p>
+                    <p className="mono" style={{ margin: 0, opacity: 0.85, fontSize: "0.7rem" }}>
+                      {releaseVersion} · {latestMonth} · Alt+C
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </header>
 
-            {/* Body */}
+            {/* Clean airy body */}
             <div className="beacon-body">
               {messages.length === 0 ? (
-                <div className="beacon-welcome">
-                  {/* Centerpiece expressive AiBotAvatar */}
-                  <div className="beacon-welcome-hero">
-                    <button
-                      type="button"
-                      className="beacon-hero-bot-btn"
-                      onClick={cycleMotion}
-                      aria-label={isTa ? "Beacon-ஐத் தட்டி அசைவு பார்" : "Tap Beacon to bounce or spin"}
-                    >
-                      <AiBotAvatar
-                        colors={BEACON_COLORS}
-                        size={82}
-                        shape={botShape}
-                        emotion={activeEmotion}
-                        activity={activeActivity}
-                        motion={botMotion}
-                        motionKey={motionKey}
-                        chuckleKey={chuckleKey}
-                        followCursor
-                        hoverGiggle
-                        onTickle={() => setChuckleKey((k) => k + 1)}
-                        label="Beacon coastal companion"
-                        style={avatarStyle}
-                      />
-                    </button>
-                    <div className="beacon-shape-row" role="group" aria-label={isTa ? "Beacon வடிவம்" : "Beacon avatar shape"}>
-                      {AI_BOT_SHAPES.map((shape) => (
-                        <button
-                          key={shape}
-                          type="button"
-                          className={`beacon-shape-pill${botShape === shape ? " is-active" : ""}`}
-                          onClick={() => selectShape(shape)}
-                          aria-pressed={botShape === shape}
-                        >
-                          {SHAPE_LABELS[shape]}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
+                <div className="beacon-welcome-clean">
+                  <button
+                    type="button"
+                    className="beacon-hero-bot-btn"
+                    onClick={cycleMotion}
+                    aria-label={isTa ? "Aqua AI-ஐத் தட்டி அசைவு பார்" : "Tap Aqua AI to bounce or spin"}
+                  >
+                    <AiBotAvatar
+                      colors={BOT_COLORS}
+                      size={92}
+                      shape="flower"
+                      emotion={activeEmotion}
+                      activity={activeActivity}
+                      motion={botMotion}
+                      motionKey={motionKey}
+                      chuckleKey={chuckleKey}
+                      followCursor
+                      hoverGiggle
+                      onTickle={() => setChuckleKey((k) => k + 1)}
+                      label="Aqua AI companion"
+                      style={avatarStyle}
+                    />
+                  </button>
 
-                  <p className="beacon-welcome-lead">
-                    {isTa
-                      ? "வணக்கம்! இந்தப் பக்கத்தைப் புரிந்துகொள்ளவும், 24 கடலோர தளங்களின் சரிபார்க்கப்பட்ட தரவைப் பார்க்கவும் உதவுவேன்."
-                      : "Ask about the screen you are viewing, compare any of the 24 coastal sites, or check grades, intervals, and methods."}
+                  <p className="beacon-welcome-short">
+                    {isTa ? "எப்படி உதவலாம்?" : "How can I help on this page?"}
                   </p>
-                  <div className="beacon-guard-box">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                    </svg>
-                    <span>
-                      {isTa
-                        ? "இணையத் தேடல் இல்லை. AquaTrace AI-இன் சரிபார்க்கப்பட்ட தரவிலிருந்து மட்டுமே பதில்."
-                        : "Strict scope: verified release data and screen guides only. No web browsing or health advice."}
-                    </span>
-                  </div>
 
-                  <div className="beacon-chips-label">
-                    {isTa ? "இந்தப் பக்கத்திற்கான கேள்விகள்" : "Suggested for this screen"}
-                  </div>
                   <div className="beacon-chip-grid">
                     {quickChips.map((chip, idx) => (
                       <motion.button
@@ -538,7 +511,7 @@ export function BeaconChat({
                         className="beacon-chip"
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.04 * idx, duration: 0.24 }}
+                        transition={{ delay: 0.04 * idx, duration: 0.22 }}
                         whileTap={{ scale: 0.97 }}
                         onClick={() => void sendQuestion(chip)}
                         disabled={busy}
@@ -568,7 +541,6 @@ export function BeaconChat({
                       >
                         <div className="beacon-msg-text">{msg.text}</div>
 
-                        {/* Optional verified two-site compare card */}
                         {msg.meta?.compareCards && msg.meta.compareCards.length === 2 && (
                           <div className="beacon-compare-grid">
                             {msg.meta.compareCards.map((c) => (
@@ -590,7 +562,6 @@ export function BeaconChat({
                           </div>
                         )}
 
-                        {/* Inline safe deep-link actions */}
                         {msg.meta?.actions && msg.meta.actions.length > 0 && (
                           <div className="beacon-actions">
                             {msg.meta.actions.map((act) => (
@@ -609,8 +580,7 @@ export function BeaconChat({
                           </div>
                         )}
 
-                        {/* Provenance & verification bar */}
-                        {msg.role === "beacon" && msg.meta && (
+                        {msg.role === "bot" && msg.meta && (
                           <div className="beacon-meta-wrap">
                             <div className="beacon-meta-bar">
                               <button
@@ -679,7 +649,7 @@ export function BeaconChat({
                         <span />
                         <span />
                       </span>
-                      <span>{isTa ? "வெளியீட்டுத் தரவைச் சரிபார்க்கிறது…" : "Checking release records…"}</span>
+                      <span>{isTa ? "சரிபார்க்கிறது…" : "Checking…"}</span>
                     </div>
                   )}
                   <div ref={scrollEndRef} />
@@ -687,26 +657,22 @@ export function BeaconChat({
               )}
             </div>
 
-            {/* Footer composer */}
+            {/* Clean minimal composer */}
             <form className="beacon-composer" onSubmit={handleSubmit}>
               <div className="beacon-input-wrap">
-                <label htmlFor="beacon-question-input" className="sr-only">
-                  {isTa ? "Beacon-இடம் கேள்வி கேளுங்கள்" : "Ask Beacon about this screen or verified release data"}
+                <label htmlFor="aqua-ai-input" className="sr-only">
+                  {isTa ? "Aqua AI-இடம் கேளுங்கள்" : "Ask Aqua AI"}
                 </label>
                 <textarea
                   ref={inputRef}
-                  id="beacon-question-input"
+                  id="aqua-ai-input"
                   className="beacon-input"
                   rows={1}
                   maxLength={MAX_CHARS}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleTextareaKeyDown}
-                  placeholder={
-                    isTa
-                      ? "இந்தப் பக்கம் அல்லது 24 தளங்களைப் பற்றிக் கேளுங்கள்…"
-                      : "Ask about this screen or any of the 24 sites…"
-                  }
+                  placeholder={isTa ? "கேள்வி கேளுங்கள்…" : "Ask Aqua AI…"}
                   disabled={busy}
                 />
                 <motion.button
@@ -714,38 +680,31 @@ export function BeaconChat({
                   className="beacon-send-btn"
                   disabled={busy || !input.trim()}
                   whileTap={{ scale: 0.92 }}
-                  aria-label={isTa ? "கேள்வி அனுப்பு" : "Send question"}
+                  aria-label={isTa ? "அனுப்பு" : "Send question"}
                 >
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <line x1="22" y1="2" x2="11" y2="13" />
                     <polygon points="22 2 15 22 11 13 2 9 22 2" />
                   </svg>
                 </motion.button>
               </div>
-              <div className="beacon-footnote">
-                <span>
-                  {isTa
-                    ? "திட்டத் தரவு மட்டும் · Alt+C"
-                    : "Verified release only · Zero web browsing · Alt+C"}
-                </span>
-                {input.length > 350 && (
-                  <span className="tabular">
-                    {input.length}/{MAX_CHARS}
-                  </span>
-                )}
-              </div>
+              {input.length > 380 && (
+                <div className="beacon-char-count tabular">
+                  {input.length}/{MAX_CHARS}
+                </div>
+              )}
             </form>
           </motion.section>
         )}
       </AnimatePresence>
 
-      {/* Floating Launcher Pill with live cursor-tracking AiBotAvatar */}
+      {/* Floating Launcher Pill */}
       <motion.button
         ref={launcherRef}
         type="button"
         className="beacon-launcher"
         aria-expanded={open}
-        aria-label={open ? (isTa ? "Beacon-ஐ மூடு" : "Close Beacon assistant") : isTa ? "Beacon உதவியாளரைத் திற (Alt+C)" : "Open Beacon assistant (Alt+C)"}
+        aria-label={open ? (isTa ? "Aqua AI-ஐ மூடு" : "Close Aqua AI") : isTa ? "Aqua AI உதவியாளரைத் திற" : "Open Aqua AI assistant"}
         onClick={() => setOpen((prev) => !prev)}
         whileHover={{ y: -2, scale: 1.03 }}
         whileTap={{ scale: 0.95 }}
@@ -753,9 +712,9 @@ export function BeaconChat({
       >
         <span className="beacon-launcher-avatar" aria-hidden="true">
           <AiBotAvatar
-            colors={BEACON_COLORS}
+            colors={BOT_COLORS}
             size={36}
-            shape={botShape}
+            shape="flower"
             emotion={open ? "wink" : activeEmotion}
             activity={activeActivity}
             motion={botMotion}
@@ -768,7 +727,7 @@ export function BeaconChat({
             style={avatarStyle}
           />
         </span>
-        <span className="beacon-launcher-label">{open ? (isTa ? "மூடு" : "Close") : "Beacon"}</span>
+        <span className="beacon-launcher-label">{open ? (isTa ? "மூடு" : "Close") : "Aqua AI"}</span>
       </motion.button>
     </div>
   );

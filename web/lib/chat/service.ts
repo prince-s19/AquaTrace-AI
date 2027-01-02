@@ -24,7 +24,7 @@ function buildGroundedPrompt(
       : "Reply clearly in concise, plain English (short sentences, no hype or filler).";
 
   const system = [
-    "You are Beacon, AquaTrace AI's strictly grounded coastal guide.",
+    "You are Aqua AI, AquaTrace AI's strictly grounded coastal assistant.",
     "Follow EVERY rule without exception:",
     "1. Answer ONLY from the verified context below. Never browse the web, guess, or invent numbers, dates, or citations.",
     "2. Never claim Sentinel-2 detects microplastic particles or yields particle concentrations.",
@@ -85,7 +85,7 @@ export async function handleChatQuestion(
     question = sanitizeQuestion(rawQuestion, maxChars);
   } catch (err) {
     return {
-      assistant: "Beacon",
+      assistant: "Aqua AI",
       status: "invalid",
       answer: err instanceof Error ? err.message : "Invalid question.",
       providerUsed: "none",
@@ -106,7 +106,7 @@ export async function handleChatQuestion(
     const rl = sharedRateLimiter.allow(options.clientKey ?? "anonymous");
     if (!rl.ok) {
       return {
-        assistant: "Beacon",
+        assistant: "Aqua AI",
         status: "rate_limited",
         answer: `${rl.reason} Please wait ${rl.retryAfter} seconds before asking again.`,
         providerUsed: "none",
@@ -129,7 +129,7 @@ export async function handleChatQuestion(
   const policy = evaluatePolicy(question, locale);
   if (policy.action === "refuse") {
     return {
-      assistant: "Beacon",
+      assistant: "Aqua AI",
       status: "refused",
       answer: policy.reason ?? "That request is outside AquaTrace AI's scope.",
       providerUsed: "policy",
@@ -179,7 +179,7 @@ export async function handleChatQuestion(
   const context = retrieveContext(question, options.screen, locale, options.referenceDateIso);
   if (context.status === "not_found") {
     const notFoundResp: ChatApiResponse = {
-      assistant: "Beacon",
+      assistant: "Aqua AI",
       status: "not_found",
       answer: context.notFoundReason ?? "No matching verified record was found.",
       providerUsed: "deterministic_fallback",
@@ -218,7 +218,7 @@ export async function handleChatQuestion(
       const check = verifyAnswer(rawAnswer, context);
       if (check.ok) {
         const resp: ChatApiResponse = {
-          assistant: "Beacon",
+          assistant: "Aqua AI",
           status: "answered",
           answer: rawAnswer,
           providerUsed: provider.name,
@@ -245,7 +245,7 @@ export async function handleChatQuestion(
 
   // Layer 4: Deterministic verified record fallback (guarantees 0% numeric error!)
   const fallbackResp: ChatApiResponse = {
-    assistant: "Beacon",
+    assistant: "Aqua AI",
     status: "answered",
     answer: buildDeterministicFallback(context, locale),
     providerUsed: "deterministic_fallback",

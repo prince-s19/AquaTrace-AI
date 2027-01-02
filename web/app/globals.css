@@ -1292,7 +1292,7 @@ tbody tr:hover {
   position: fixed;
   right: 20px;
   bottom: 20px;
-  z-index: 950;
+  z-index: 2000;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -1435,15 +1435,6 @@ tbody tr:hover {
   outline-offset: 2px;
 }
 
-.beacon-input:focus-visible {
-  outline: none;
-}
-
-.beacon-input-wrap:focus-within {
-  outline: 3px solid #ff6b6b;
-  outline-offset: 1px;
-}
-
 .beacon-launcher-dot {
   position: relative;
   width: 10px;
@@ -1481,8 +1472,10 @@ tbody tr:hover {
 }
 
 .beacon-panel {
-  width: min(410px, calc(100vw - 24px));
-  height: min(610px, calc(100vh - 104px));
+  position: relative;
+  z-index: 2001;
+  width: min(392px, calc(100vw - 24px));
+  height: min(560px, calc(100vh - 104px));
   display: flex;
   flex-direction: column;
   border-radius: 26px;
@@ -1949,28 +1942,93 @@ tbody tr:hover {
   flex-shrink: 0;
 }
 
+.beacon-icon-btn.is-active {
+  background: #ff6b6b;
+  color: #0a0a0a;
+  border-color: #ff6b6b;
+}
+
+.beacon-info-popover {
+  position: relative;
+  overflow: hidden;
+  margin-top: 9px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(255, 237, 213, 0.12);
+  border: 1px solid rgba(255, 237, 213, 0.22);
+  color: #ffedd5;
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.beacon-welcome-clean {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 100%;
+  padding: 12px 4px 4px;
+}
+
+.beacon-welcome-short {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+  text-align: center;
+}
+
+.beacon-welcome-clean .beacon-chip-grid {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.beacon-char-count {
+  margin-top: 4px;
+  padding-right: 10px;
+  text-align: right;
+  font-size: 0.68rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
 .beacon-input-wrap {
   display: flex;
   align-items: flex-end;
   gap: 8px;
-  padding: 5px 6px 5px 14px;
-  border-radius: 22px;
+  padding: 5px 6px 5px 15px;
+  border-radius: 9999px;
   background: var(--md-sys-color-surface-container-lowest);
-  border: 1px solid var(--md-sys-color-outline-variant);
+  border: 1.5px solid var(--md-sys-color-outline-variant);
+  transition: border-color 0.16s ease;
+}
+
+.beacon-input-wrap:focus-within {
+  outline: none;
+  border-color: #ff6b6b;
 }
 
 .beacon-input {
   flex: 1;
   resize: none;
-  border: none;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
   background: transparent;
   color: var(--md-sys-color-on-surface);
   font-family: var(--font-plain);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   line-height: 1.4;
-  padding: 7px 0;
-  max-height: 92px;
+  padding: 8px 0;
+  max-height: 88px;
   min-height: 22px;
+}
+
+.beacon-input:focus,
+.beacon-input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
 }
 
 .beacon-input::placeholder {

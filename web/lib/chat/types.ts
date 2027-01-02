@@ -73,7 +73,7 @@ export type ChatProviderUsed =
   | "none";
 
 export interface ChatApiResponse {
-  assistant: "Beacon";
+  assistant: "Aqua AI";
   status: ChatStatus;
   answer: string;
   providerUsed: ChatProviderUsed;

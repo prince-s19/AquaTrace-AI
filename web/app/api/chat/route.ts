@@ -16,7 +16,7 @@ export async function GET() {
   const data = loadGroundingData();
   return NextResponse.json(
     {
-      assistant: "Beacon",
+      assistant: "Aqua AI",
       grounding: "strict_local_release_only",
       releaseVersion: data.resultsDoc.release_version,
       latestMonth: data.latestMonth,
