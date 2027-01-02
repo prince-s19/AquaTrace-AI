@@ -18,33 +18,41 @@ All code phases (**`B1` → `B17`**) are built and verified locally. Complete th
 
 ---
 
-## Step 2 — Vercel Web Hosting (`H5`, B12 & B16)
+## Step 2 — Vercel Web Hosting (`H5`, B12 & B16) — LIVE
 
-1. Sign in at `https://vercel.com` and import `https://github.com/prince-s19/AquaTrace-AI`.
-2. Set project settings:
+Production site is live at **`https://aquatrace-ai.vercel.app`** (`aquatrace-ai` project, GitHub auto-deploy on `main`).
+
+1. Project settings (already configured on Vercel):
+   - **Framework Preset**: `Next.js`
    - **Root Directory**: `web`
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `out`
-   - **Node.js Version**: `26.x` (pinned in `web/package.json`)
-3. Optional Environment Variables (Project Settings → Environment Variables):
+   - **Build Command**: `npm run build` (runs `prebuild` → `sync-release.mjs` for `public/release/` & `lib/chat-grounding/`)
+   - **Output Directory**: **default / empty (`null`)** — **do NOT override to `out`**, because `web/next.config.mjs` serves `34` SSG-prerendered pages **plus** the dynamic **`POST /api/chat/`** Vercel serverless route handler (`DEC-060`).
+   - **Node.js Version**: `26.x` (`web/package.json` `engines.node`; exact `26.15.1` local/CI pin enforced in `.nvmrc` & `ci/run_checks.py` per `DEC-005`/`DEC-062`).
+2. Optional Environment Variables (Project Settings → Environment Variables):
    - `NEXT_PUBLIC_SCORING_SERVICE_URL` = your HF Space URL (enables `/scenario/` live calls & `/status/` health probe; map works identically without it!).
    - `NEXT_PUBLIC_MAP_TILE_URL` = dedicated tile provider URL before high public traffic (`DEC-007`).
-4. Deploy and check `/`, `/scenario/`, `/sites/hooghly_mouth/`, `/methods/`, `/downloads/`, `/status/`, `/about/`, plus the `தமிழ்` toggle.
+3. Note on trailing slash: `trailingSlash: true` is enabled, so all API requests target **`/api/chat/`** (no `308` redirect hop).
 
 ---
 
-## Step 3 — Gemini + Groq API Keys for Grounded Chat (`H6`, B14 & B15)
+## Step 3 — Gemini + Groq API Keys for Grounded Chat (`H6`, B14 & B15) — LIVE
 
-1. Add **server-side only** environment variables (never `NEXT_PUBLIC_*`!):
-   - `GEMINI_API_KEY` (from Google AI Studio)
-   - `GEMINI_MODEL` (pick the current free-tier model ID on release day and log it in `docs/decision-log.md` per `DEC-007`)
-   - `GROQ_API_KEY` (from Groq Console — optional fallback when Gemini hits quota/errors)
-   - `GROQ_MODEL` (current Groq model ID chosen on release day, never hardcoded)
-2. Run live evaluation check:
-   ```powershell
-   .venv\Scripts\python.exe chat/evaluate_bank.py --mode live --output chat/eval_results_live.json
-   ```
-   Confirm `gate_status == "PASS"` (`0%` numeric/citation error, `>= 95%` refusal accuracy) before enabling public chat.
+Live server-side keys are configured in Vercel Environment Variables (**never `NEXT_PUBLIC_*`!**):
+
+- `GEMINI_API_KEY` (Google AI Studio — primary)
+- `GEMINI_MODEL` = `gemini-3.8-flash` (`DEC-059`, free tier, GA, no tools / no web search grounding)
+- `GROQ_API_KEY` (Groq Console — fallback)
+- `GROQ_MODEL` = `openai/gpt-oss-120b` (`DEC-059`)
+- Deterministic verified-record fallback guarantees `0%` numeric error if both LLMs are unavailable or rejected by the verifier.
+
+Verify endpoint health: `GET https://aquatrace-ai.vercel.app/api/chat/` returns `providersConfigured` (`gemini: true`, `groq: true`, `deterministicFallback: true`).
+
+Optional offline/live evaluation bank check:
+```powershell
+.venv\Scripts\python.exe chat/evaluate_bank.py --mode deterministic
+.venv\Scripts\python.exe chat/evaluate_bank.py --mode live --output chat/eval_results_live.json
+```
+Confirm `gate_status == "PASS"` (`0%` numeric/citation error, `>= 95%` refusal accuracy).
 
 ---
 
