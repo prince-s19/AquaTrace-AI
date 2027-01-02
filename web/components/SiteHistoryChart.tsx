@@ -43,11 +43,12 @@ export function SiteHistoryChart({ siteName, records }: SiteHistoryChartProps) {
             tickFormatter={(v: number) => v.toFixed(2)}
           />
           <Tooltip
-            formatter={(value: unknown, name: string) => {
+            formatter={(value: unknown, name?: string | number) => {
+              const label = String(name ?? "");
               if (Array.isArray(value)) {
                 return [`${Number(value[0]).toFixed(3)} to ${Number(value[1]).toFixed(3)}`, "90% interval"];
               }
-              return [value === null ? "Unscored" : Number(value).toFixed(3), name === "score" ? "Relative proxy score" : name];
+              return [value === null ? "Unscored" : Number(value).toFixed(3), label === "score" ? "Relative proxy score" : label];
             }}
           />
           <Area
