@@ -54,7 +54,7 @@ export function SiteHistoryChart({ siteName, records }: SiteHistoryChartProps) {
             type="monotone"
             dataKey="band"
             name="90% interval"
-            fill="#0b6270"
+            fill="#ff6b6b"
             fillOpacity={0.14}
             stroke="none"
             connectNulls={false}
@@ -63,9 +63,9 @@ export function SiteHistoryChart({ siteName, records }: SiteHistoryChartProps) {
             type="monotone"
             dataKey="score"
             name="score"
-            stroke="#0b6270"
+            stroke="#a62626"
             strokeWidth={2.5}
-            dot={{ r: 3.5, fill: "#0b6270" }}
+            dot={{ r: 3.5, fill: "#a62626" }}
             connectNulls={false}
           />
         </ComposedChart>

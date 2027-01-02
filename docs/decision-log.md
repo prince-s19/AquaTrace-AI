@@ -403,3 +403,8 @@ Format: **ID · Date · Status · Topic · Decision & Reason · Source / Owner**
 - **Topic**: Onyx, Grapefruit Pink & Papaya Whip gradient palette on landing page (`/`)
 - **Decision / Record**: Per Prince S's supplied palette reference, updated `web/app/landing.css` to **Onyx (`#0A0A0A`)**, **Grapefruit Pink (`#FF6B6B`)**, and **Papaya Whip (`#FFEDD5`)** with soft radial mesh gradients layered over the 4 distinct photorealistic ocean plates (`grayscale` toned for cohesive editorial color harmony). All primary contrast pairs achieve WCAG AAA (`#0A0A0A` on `#FFEDD5` = `17.4:1`, `#0A0A0A` on `#FF6B6B` = `7.26:1`). Preserves all textures (halftone, 3-step Bayer 4×4 dither ramp, motion blur, grain), `motion/react` slideshow + count-up stats, hidden scrollbar, and footer credit.
 - **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-056` · 2027-01-02 · Approved by Prince S
+- **Topic**: Full-app design system unification — Onyx, Grapefruit Pink & Papaya Whip across all 34 pages
+- **Decision / Record**: Extended the `DEC-055` brand system globally across `web/app/globals.css` (both Light Papaya Whip `#FFEDD5` and Dark Onyx `#0A0A0A` themes, zero leftover teal hexes in `CoastalMapCanvas.tsx` or `SiteHistoryChart.tsx`), `AppShell.tsx` (`<MotionConfig reducedMotion="user">`, top `3px` scroll progress hairline, subtle tactile paper grain, crisp route transitions with `opacity: 1` always), `HomeHeroLeft.tsx` (Onyx → Grapefruit Pink gradient + halftone hero card & tactile pill buttons), `.m3-page-hero` halftone headers, and `SiteFooter.tsx` (`Crafted with ♥ by Prince & Team` link globally). Preserves CVD-safe shape+colour+text+grade cues and WCAG 2.1 AA contrast everywhere.
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).

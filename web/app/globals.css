@@ -1,55 +1,58 @@
-/* AquaTrace AI — Material Design 3 Expressive Shell (modeled on m3.material.io)
- * Palette: Ocean Teal #0B6270 tonal seed (ZERO default purple #6750A4 / #6442D6).
- * Verified WCAG 2.1 AA/AAA contrast on both Light & Dark tonal ramps.
+/* AquaTrace AI — Unified Onyx · Grapefruit Pink · Papaya Whip (Material Design 3 Expressive)
+ * Brand palette (DEC-055 / DEC-056):
+ *   Onyx:            #0A0A0A
+ *   Grapefruit Pink: #FF6B6B
+ *   Papaya Whip:     #FFEDD5
+ * Verified WCAG 2.1 AA/AAA contrast on both Light (Papaya Whip) & Dark (Onyx) themes.
  */
 
 :root,
 [data-theme="light"] {
   color-scheme: light;
-  --md-sys-color-background: #fafcfd;
-  --md-sys-color-surface: #fafcfd;
-  --md-sys-color-surface-rail: #f0f5f7;
-  --md-sys-color-surface-container-lowest: #ffffff;
-  --md-sys-color-surface-container-low: #f0f5f7;
-  --md-sys-color-surface-container: #e6eff2;
-  --md-sys-color-surface-container-high: #dbe7ec;
-  --md-sys-color-surface-container-highest: #cfdfe5;
-  --md-sys-color-on-surface: #122129;
-  --md-sys-color-on-surface-variant: #364c58;
-  --md-sys-color-primary: #0b6270;
+  --md-sys-color-background: #ffedd5;
+  --md-sys-color-surface: #ffedd5;
+  --md-sys-color-surface-rail: #fff5e8;
+  --md-sys-color-surface-container-lowest: #fffbf5;
+  --md-sys-color-surface-container-low: #fff4e6;
+  --md-sys-color-surface-container: #fbe4cc;
+  --md-sys-color-surface-container-high: #f5d6ba;
+  --md-sys-color-surface-container-highest: #ecc6a7;
+  --md-sys-color-on-surface: #0a0a0a;
+  --md-sys-color-on-surface-variant: #4a322e;
+  --md-sys-color-primary: #a62626;
   --md-sys-color-on-primary: #ffffff;
-  --md-sys-color-primary-container: #c5e8ee;
-  --md-sys-color-on-primary-container: #04323a;
-  --md-sys-color-secondary: #3b5864;
-  --md-sys-color-on-secondary: #ffffff;
-  --md-sys-color-secondary-container: #cfe5ed;
-  --md-sys-color-on-secondary-container: #102a35;
-  --md-sys-color-tertiary: #734c00;
+  --md-sys-color-primary-container: #ff6b6b;
+  --md-sys-color-on-primary-container: #0a0a0a;
+  --md-sys-color-secondary: #5c2b29;
+  --md-sys-color-on-secondary: #ffedd5;
+  --md-sys-color-secondary-container: #ffd8d2;
+  --md-sys-color-on-secondary-container: #0a0a0a;
+  --md-sys-color-tertiary: #7a4200;
   --md-sys-color-on-tertiary: #ffffff;
-  --md-sys-color-tertiary-container: #fce8be;
-  --md-sys-color-on-tertiary-container: #3a2600;
+  --md-sys-color-tertiary-container: #ffe3b8;
+  --md-sys-color-on-tertiary-container: #3b1e00;
   --md-sys-color-error: #8f1d2c;
   --md-sys-color-on-error: #ffffff;
-  --md-sys-color-error-container: #f9dce0;
+  --md-sys-color-error-container: #ffd6da;
   --md-sys-color-on-error-container: #560d17;
-  --md-sys-color-inverse-surface: #122129;
-  --md-sys-color-inverse-on-surface: #edf4f7;
-  --md-sys-color-outline: #5c7380;
-  --md-sys-color-outline-variant: #c8d6dc;
+  --md-sys-color-inverse-surface: #0a0a0a;
+  --md-sys-color-inverse-on-surface: #ffedd5;
+  --md-sys-color-outline: #8c675e;
+  --md-sys-color-outline-variant: #e6c9b3;
 
   /* CVD-safe risk bands (paired with distinct shapes ■ ▲ ◆ ● ○) */
-  --band-critical-fg: #8f1d2c;
-  --band-critical-bg: #f9e4e7;
-  --band-vhigh-fg: #9e3608;
-  --band-vhigh-bg: #fce9e0;
-  --band-high-fg: #734c00;
-  --band-high-bg: #fbf0d3;
-  --band-mod-fg: #0b5a75;
-  --band-mod-bg: #ddeff6;
-  --band-unscored-fg: #415562;
-  --band-unscored-bg: #e7eef1;
-  --grade-c-bg: #6f3b00;
-  --grade-c-fg: #ffffff;
+  --band-critical-fg: #7f111d;
+  --band-critical-bg: #ffd6da;
+  --band-vhigh-fg: #8f2e00;
+  --band-vhigh-bg: #ffddcb;
+  --band-high-fg: #6a4300;
+  --band-high-bg: #fff0c2;
+  --band-mod-fg: #1f3558;
+  --band-mod-bg: #dfe8f5;
+  --band-unscored-fg: #3c302e;
+  --band-unscored-bg: #efe4dc;
+  --grade-c-bg: #6b3c00;
+  --grade-c-fg: #fffbf5;
 
   /* Self-hosted OFL-1.1 typefaces */
   --font-display: "Inter", "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
@@ -70,49 +73,49 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --md-sys-color-background: #0c171e;
-  --md-sys-color-surface: #0c171e;
-  --md-sys-color-surface-rail: #101f28;
-  --md-sys-color-surface-container-lowest: #081117;
-  --md-sys-color-surface-container-low: #12222c;
-  --md-sys-color-surface-container: #172b37;
-  --md-sys-color-surface-container-high: #1f3644;
-  --md-sys-color-surface-container-highest: #274252;
-  --md-sys-color-on-surface: #e6eff4;
-  --md-sys-color-on-surface-variant: #b3c7d3;
-  --md-sys-color-primary: #63ccd9;
-  --md-sys-color-on-primary: #032a31;
-  --md-sys-color-primary-container: #104f5a;
-  --md-sys-color-on-primary-container: #c8edf2;
-  --md-sys-color-secondary: #a9c7d4;
-  --md-sys-color-on-secondary: #0e2630;
-  --md-sys-color-secondary-container: #223f4d;
-  --md-sys-color-on-secondary-container: #d6eaf3;
-  --md-sys-color-tertiary: #f0c264;
-  --md-sys-color-on-tertiary: #362200;
-  --md-sys-color-tertiary-container: #563a00;
-  --md-sys-color-on-tertiary-container: #fce8be;
+  --md-sys-color-background: #0a0a0a;
+  --md-sys-color-surface: #0a0a0a;
+  --md-sys-color-surface-rail: #110d0d;
+  --md-sys-color-surface-container-lowest: #140f0f;
+  --md-sys-color-surface-container-low: #191212;
+  --md-sys-color-surface-container: #211717;
+  --md-sys-color-surface-container-high: #2b1d1d;
+  --md-sys-color-surface-container-highest: #362424;
+  --md-sys-color-on-surface: #ffedd5;
+  --md-sys-color-on-surface-variant: #dec4b2;
+  --md-sys-color-primary: #ff6b6b;
+  --md-sys-color-on-primary: #0a0a0a;
+  --md-sys-color-primary-container: #4a1818;
+  --md-sys-color-on-primary-container: #ffedd5;
+  --md-sys-color-secondary: #e0b8a8;
+  --md-sys-color-on-secondary: #0a0a0a;
+  --md-sys-color-secondary-container: #3d1c1c;
+  --md-sys-color-on-secondary-container: #ffedd5;
+  --md-sys-color-tertiary: #f3c178;
+  --md-sys-color-on-tertiary: #291700;
+  --md-sys-color-tertiary-container: #4f3100;
+  --md-sys-color-on-tertiary-container: #ffe9c7;
   --md-sys-color-error: #ff9aa6;
   --md-sys-color-on-error: #4b0b14;
   --md-sys-color-error-container: #6d1622;
   --md-sys-color-on-error-container: #ffd9de;
-  --md-sys-color-inverse-surface: #e6eff4;
-  --md-sys-color-inverse-on-surface: #0c171e;
-  --md-sys-color-outline: #7c96a6;
-  --md-sys-color-outline-variant: #2c4654;
+  --md-sys-color-inverse-surface: #ffedd5;
+  --md-sys-color-inverse-on-surface: #0a0a0a;
+  --md-sys-color-outline: #96736a;
+  --md-sys-color-outline-variant: #3e2929;
 
   --band-critical-fg: #ff9aa6;
-  --band-critical-bg: #36161c;
+  --band-critical-bg: #3b131a;
   --band-vhigh-fg: #ffad85;
-  --band-vhigh-bg: #331d12;
-  --band-high-fg: #f2c96b;
-  --band-high-bg: #2f250d;
-  --band-mod-fg: #7ad0ec;
-  --band-mod-bg: #112c38;
-  --band-unscored-fg: #b9cad3;
-  --band-unscored-bg: #1e2d37;
-  --grade-c-bg: #e5a952;
-  --grade-c-fg: #0c171e;
+  --band-vhigh-bg: #381a10;
+  --band-high-fg: #f3c96b;
+  --band-high-bg: #33240a;
+  --band-mod-fg: #a3c4f3;
+  --band-mod-bg: #15243b;
+  --band-unscored-fg: #d1bfb3;
+  --band-unscored-bg: #261d1c;
+  --grade-c-bg: #f3c178;
+  --grade-c-fg: #0a0a0a;
 }
 
 *,
@@ -188,6 +191,39 @@ a {
 /* ===== M3 SHELL: 88px LEFT NAVIGATION RAIL (Desktop) ===== */
 .m3-shell {
   min-height: 100vh;
+  position: relative;
+}
+
+.app-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 900;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, #ff6b6b 0%, #ffb09c 55%, #0a0a0a 100%);
+  pointer-events: none;
+}
+
+[data-theme="dark"] .app-scroll-progress {
+  background: linear-gradient(90deg, #ff6b6b 0%, #ffb09c 55%, #ffedd5 100%);
+}
+
+.app-grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 850;
+  pointer-events: none;
+  opacity: 0.032;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+[data-theme="dark"] .app-grain-overlay {
+  mix-blend-mode: screen;
+  opacity: 0.024;
 }
 
 .m3-rail {
@@ -216,15 +252,16 @@ a {
 .m3-rail-fab {
   width: 56px;
   height: 56px;
-  border-radius: 16px;
-  background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
+  border-radius: 18px;
+  background: #ff6b6b;
+  color: #0a0a0a;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
   font-weight: 700;
   font-size: 0.9rem;
+  box-shadow: 0 6px 18px rgba(255, 107, 107, 0.28);
   transition: border-radius 220ms cubic-bezier(0.2, 0, 0, 1), transform 150ms ease;
 }
 
@@ -450,11 +487,26 @@ html:lang(ta) .m3-hero-title {
 }
 
 .m3-hero-right {
-  background: var(--md-sys-color-primary-container);
+  background:
+    radial-gradient(ellipse 72% 88% at 92% 94%, #ff6b6b 0%, rgba(255, 107, 107, 0.34) 48%, transparent 78%),
+    linear-gradient(148deg, #0a0a0a 0%, #1d0f0f 46%, #4a1c1c 84%, #7a2b2b 100%);
   border-radius: var(--radius-hero);
   overflow: hidden;
   min-height: 440px;
   position: relative;
+  isolation: isolate;
+}
+
+.m3-hero-right::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 237, 213, 0.2) 1.25px, transparent 1.6px);
+  background-size: 10px 10px;
+  -webkit-mask-image: linear-gradient(115deg, transparent 22%, #000 100%);
+  mask-image: linear-gradient(115deg, transparent 22%, #000 100%);
 }
 
 @media (max-width: 640px) {
@@ -564,12 +616,34 @@ html:lang(ta) .m3-hero-title {
   color: var(--md-sys-color-primary);
 }
 
-/* Inner Page M3 Hero Card (Matches m3.material.io/components!) */
+/* Inner Page M3 Hero Card (unified Onyx/Grapefruit halftone accent!) */
 .m3-page-hero {
+  position: relative;
+  overflow: hidden;
   background: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--radius-hero);
   padding: clamp(28px, 4vw, 48px);
   margin-bottom: 16px;
+}
+
+.m3-page-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.m3-page-hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 44%;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 107, 107, 0.22) 1.3px, transparent 1.65px);
+  background-size: 10px 10px;
+  -webkit-mask-image: linear-gradient(to left, #000 0%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 0%, transparent 100%);
 }
 
 .m3-page-hero h1 {
@@ -949,8 +1023,8 @@ tbody tr:hover {
 }
 
 .row-selected {
-  background: var(--md-sys-color-primary-container) !important;
-  color: var(--md-sys-color-on-primary-container);
+  background: var(--md-sys-color-secondary-container) !important;
+  color: var(--md-sys-color-on-secondary-container);
 }
 
 /* Stat Row & Downloads Bento */
@@ -1103,6 +1177,31 @@ tbody tr:hover {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px 24px;
+}
+
+.footer-crafted {
+  margin: 14px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.footer-heart {
+  color: #c81e45;
+}
+
+[data-theme="dark"] .footer-heart {
+  color: #ff6b6b;
+}
+
+.footer-crafted a {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .leaflet-container {

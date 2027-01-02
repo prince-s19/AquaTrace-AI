@@ -144,7 +144,7 @@ export default function CoastalMapCanvas({
           const icon = L.divIcon({
             className: "at-marker-btn",
             html: `<div style="transform:${isSelected ? "scale(1.18)" : "scale(1)"};filter:${
-              isSelected ? "drop-shadow(0 0 4px #0b6270)" : "none"
+              isSelected ? "drop-shadow(0 0 5px #ff6b6b)" : "none"
             }">${markerSvgData(category, grade)}</div>`,
             iconSize: [28, 28],
             iconAnchor: [14, 14],

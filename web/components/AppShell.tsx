@@ -1,8 +1,11 @@
 "use client";
 
+import { motion, MotionConfig, useScroll, useSpring } from "motion/react";
 import { usePathname } from "next/navigation";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 export function AppShell({
   children,
@@ -24,6 +27,13 @@ export function AppShell({
   const pathname = usePathname() || "/";
   const isLanding = pathname === "/";
 
+  const { scrollYProgress } = useScroll();
+  const progressScale = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
   if (isLanding) {
     return (
       <div className="landing-shell">
@@ -36,19 +46,35 @@ export function AppShell({
   }
 
   return (
-    <div className="m3-shell">
-      <SiteHeader
-        hasRelease={hasRelease}
-        freshnessLabel={freshnessLabel}
-        releaseVersion={releaseVersion}
-        latestMonth={latestMonth}
-        stale={stale}
-        ageDays={ageDays}
-      />
-      <div className="m3-main-wrap">
-        <main id="main-content">{children}</main>
-        <SiteFooter />
+    <MotionConfig reducedMotion="user">
+      <div className="m3-shell">
+        <motion.div
+          className="app-scroll-progress no-print"
+          style={{ scaleX: progressScale }}
+          aria-hidden="true"
+        />
+        <div className="app-grain-overlay no-print" aria-hidden="true" />
+        <SiteHeader
+          hasRelease={hasRelease}
+          freshnessLabel={freshnessLabel}
+          releaseVersion={releaseVersion}
+          latestMonth={latestMonth}
+          stale={stale}
+          ageDays={ageDays}
+        />
+        <div className="m3-main-wrap">
+          <motion.main
+            key={pathname}
+            id="main-content"
+            initial={{ y: 10, opacity: 1 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.34, ease: EASE_OUT }}
+          >
+            {children}
+          </motion.main>
+          <SiteFooter />
+        </div>
       </div>
-    </div>
+    </MotionConfig>
   );
 }

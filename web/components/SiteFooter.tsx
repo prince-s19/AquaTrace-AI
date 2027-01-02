@@ -20,6 +20,20 @@ export function SiteFooter() {
           {" | "}Satellite &amp; reanalysis: Copernicus CDSE, CDS &amp; EWDS.
         </p>
       </div>
+      <p className="footer-crafted">
+        Crafted with{" "}
+        <span className="footer-heart" role="img" aria-label="love">
+          ♥
+        </span>{" "}
+        by{" "}
+        <a
+          href="https://buildbyprince.framer.website/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Prince &amp; Team
+        </a>
+      </p>
     </footer>
   );
 }

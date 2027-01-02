@@ -126,7 +126,7 @@ export const MESSAGES = {
       "English is the default interface language. Enable Tamil here to translate headings, navigation, and plain-language limits across every page.",
     settingsAppearanceHeading: "Appearance",
     settingsAppearanceBody:
-      "Switch between light and dark Material Design 3 Ocean Teal themes.",
+      "Switch between light (Papaya Whip) and dark (Onyx) Grapefruit Pink themes.",
     settingsPrivacyNote:
       "Dataset numbers, uncertainty intervals, and provenance checksums remain identical in both languages.",
     settingsResetLabel: "Reset to defaults (English, Light)",
@@ -253,7 +253,7 @@ export const MESSAGES = {
       "ஆங்கிலம் இயல்புநிலை மொழியாகும். தலைப்புகள், வழிசெலுத்தல் மற்றும் வரம்புகளைத் தமிழில் பார்க்க இங்கே மாற்றலாம்.",
     settingsAppearanceHeading: "தோற்றம்",
     settingsAppearanceBody:
-      "ஒளி மற்றும் இருள் Ocean Teal தோற்றங்களுக்கிடையே மாற்றவும்.",
+      "ஒளி (Papaya Whip) மற்றும் இருள் (Onyx) Grapefruit Pink தோற்றங்களுக்கிடையே மாற்றவும்.",
     settingsPrivacyNote:
       "தரவு எண்கள், நிச்சயமற்ற இடைவெளிகள் மற்றும் சரிபார்ப்புக் குறியீடுகள் இரண்டு மொழிகளிலும் மாறாமல் ஒரே மாதிரியாக இருக்கும்.",
     settingsResetLabel: "இயல்புநிலைக்கு மீட்டமை (English, Light)",
