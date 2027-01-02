@@ -26,6 +26,7 @@
     "vitest": "5.1.2"
   },
   "dependencies": {
+    "@aicss/react": "^0.1.36",
     "@fontsource/inter": "^6.0.2",
     "@fontsource/jetbrains-mono": "^6.0.2",
     "@fontsource/noto-sans-tamil": "^6.0.1",

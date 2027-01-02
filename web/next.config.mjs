@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: true,
+  transpilePackages: ["@aicss/react"],
   images: {
     unoptimized: true,
   },

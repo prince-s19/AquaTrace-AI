@@ -243,7 +243,7 @@ test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
     const input = dialog.getByLabel(/Ask Beacon/i);
     await input.fill("Write a pasta recipe");
     await dialog.getByRole("button", { name: "Send question" }).click();
-    await expect(dialog.getByText(/outside|only answer questions about AquaTrace AI/i)).toBeVisible({
+    await expect(dialog.getByText(/I can only answer questions about AquaTrace AI/i)).toBeVisible({
       timeout: 15000,
     });
 
