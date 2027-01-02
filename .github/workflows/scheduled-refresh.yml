@@ -14,7 +14,13 @@ on:
         options:
           - dry-run
           - refresh
+          - incremental-score
           - forced-failure-test
+      target_month:
+        description: "Optional YYYY-MM for incremental-score (blank = previous completed month)"
+        required: false
+        type: string
+        default: ""
 
 concurrency:
   group: aquatrace-refresh
@@ -49,7 +55,11 @@ jobs:
         id: refresh
         run: |
           MODE="${{ github.event.inputs.mode || 'refresh' }}"
-          python ci/run_scheduled_refresh.py --mode "$MODE" --trigger "${{ github.event_name }}"
+          MONTH_ARG=""
+          if [ -n "${{ github.event.inputs.target_month }}" ]; then
+            MONTH_ARG="--target-month ${{ github.event.inputs.target_month }}"
+          fi
+          python ci/run_scheduled_refresh.py --mode "$MODE" --trigger "${{ github.event_name }}" $MONTH_ARG
 
       - name: Upload refresh run record
         if: always()
@@ -61,7 +71,7 @@ jobs:
           retention-days: 30
 
       - name: Auto-commit promoted release on scheduled PASS (triggers Vercel deploy)
-        if: success() && (github.event_name == 'schedule' || github.event.inputs.mode == 'refresh')
+        if: success() && (github.event_name == 'schedule' || github.event.inputs.mode == 'refresh' || github.event.inputs.mode == 'incremental-score')
         run: |
           if [ -n "$(git status --porcelain release/)" ]; then
             git config user.name "github-actions[bot]"
