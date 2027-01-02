@@ -418,3 +418,8 @@ Format: **ID · Date · Status · Topic · Decision & Reason · Source / Owner**
 - **Topic**: Live Vercel production deployment (`H5` web complete)
 - **Decision / Record**: Created brand-new Vercel project **`aquatrace-ai`** (`prince192006n-4254s-projects`, Node `26.x`, zero existing projects modified) and deployed the verified static export `web/out/` (`34/34` pages, commit `3912eba`) to production: **`https://aquatrace-ai.vercel.app`** (deployment `dpl_6XTXuXczsS9o76EMAqGX5F1DGafT`, status `READY`). Verified HTTP `200` on `/`, `/map/`, `/about/`, `/methods/`, `/downloads/`, `/status/`, `/settings/`, `/sites/hooghly_mouth/`, `/manifest.webmanifest`, `/sw.js`, and `/release/results.json`. Auto-deploy on GitHub push requires granting the Vercel GitHub App (`https://github.com/apps/vercel`) access to `prince-s19/AquaTrace-AI` whenever desired.
 - **Owner**: Prince S (temporary — all roles, `DEC-008`).
+
+### `DEC-059` · 2027-01-02 · Approved by Prince S
+- **Topic**: Confirmed chat LLM model IDs for `H6` (`DEC-007`)
+- **Decision / Record**: Selected and verified against official provider documentation: **`GEMINI_MODEL=gemini-3.8-flash`** (primary — Google's newest GA Flash model, **Free Tier: Free of charge** for input/output/caching, no shutdown date announced; free-tier terms allow Google product improvement, acceptable because chat sends only sanitized public release records with zero personal data) and **`GROQ_MODEL=openai/gpt-oss-120b`** (fallback — verified exact Groq model ID). Both model IDs live strictly in Vercel server-side environment variables (never hardcoded, never `NEXT_PUBLIC_*`, zero keys committed).
+- **Owner**: Prince S (temporary — all roles, `DEC-008`).
