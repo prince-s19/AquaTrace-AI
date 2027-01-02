@@ -1172,9 +1172,9 @@ tbody tr:hover {
   font-size: 0.88rem;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 780px) {
   .site-footer {
-    padding: 24px 20px 184px 20px;
+    padding: 24px 20px 190px 20px;
   }
 }
 
@@ -2122,13 +2122,13 @@ tbody tr:hover {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 780px) {
   .beacon-root {
     right: 12px;
-    bottom: 84px;
+    bottom: 88px;
   }
 
-  /* Prevent floating launcher from overlapping the open bottom-sheet composer on phones */
+  /* Prevent floating launcher from overlapping the open panel or bottom nav bar on tablets/phones */
   .beacon-root.is-open .beacon-launcher {
     display: none;
   }
@@ -2142,10 +2142,10 @@ tbody tr:hover {
 
   .beacon-panel {
     position: fixed;
-    left: 0;
+    left: auto;
     right: 0;
     bottom: 0;
-    width: 100vw;
+    width: min(440px, 100vw);
     height: min(82dvh, 620px);
     border-radius: 26px 26px 0 0;
     border-bottom: none;
@@ -2154,7 +2154,14 @@ tbody tr:hover {
   }
 }
 
-@media (max-height: 680px) and (min-width: 721px) {
+@media (max-width: 600px) {
+  .beacon-panel {
+    left: 0;
+    width: 100vw;
+  }
+}
+
+@media (max-height: 680px) and (min-width: 781px) {
   .beacon-panel {
     height: calc(100dvh - 138px);
   }

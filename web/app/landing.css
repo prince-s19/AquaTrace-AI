@@ -718,7 +718,7 @@
   font-size: 0.92rem;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 780px) {
   .landing-footer-line {
     padding: 20px 20px 140px 20px;
   }
