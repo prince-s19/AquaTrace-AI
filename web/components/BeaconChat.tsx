@@ -160,7 +160,7 @@ export function BeaconChat({
       setSrNotice(isTa ? "Beacon வெளியீட்டுத் தரவைச் சரிபார்க்கிறது…" : "Beacon is checking release records…");
 
       try {
-        const res = await fetch("/api/chat", {
+        const res = await fetch("/api/chat/", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

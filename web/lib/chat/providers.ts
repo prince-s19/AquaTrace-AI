@@ -42,12 +42,13 @@ export class GeminiProvider implements LLMProvider {
           "x-goog-api-key": apiKey,
         },
         // Strictly NO tools / NO Google Search grounding — local verified context only.
+        // Use generous maxOutputTokens so reasoning models (e.g. gemini-3.8-flash) never truncate visible text.
         body: JSON.stringify({
           system_instruction: { parts: [{ text: systemPrompt }] },
           contents: [{ role: "user", parts: [{ text: userPrompt }] }],
           generationConfig: {
             temperature: 0.0,
-            maxOutputTokens: 450,
+            maxOutputTokens: 2048,
           },
         }),
       },
@@ -58,9 +59,17 @@ export class GeminiProvider implements LLMProvider {
       throw new Error(`Gemini HTTP ${res.status}`);
     }
     const body = (await res.json()) as {
-      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+      candidates?: Array<{
+        finishReason?: string;
+        content?: { parts?: Array<{ text?: string; thought?: boolean }> };
+      }>;
     };
-    const text = (body.candidates?.[0]?.content?.parts ?? [])
+    const cand = body.candidates?.[0];
+    if (cand?.finishReason === "MAX_TOKENS") {
+      throw new Error("Gemini output truncated at MAX_TOKENS.");
+    }
+    const text = (cand?.content?.parts ?? [])
+      .filter((p) => !p.thought)
       .map((p) => p.text ?? "")
       .join("")
       .trim();
@@ -98,7 +107,7 @@ export class GroqProvider implements LLMProvider {
             { role: "user", content: userPrompt },
           ],
           temperature: 0.0,
-          max_tokens: 900,
+          max_tokens: 2048,
         }),
       },
       timeoutMs,
@@ -108,9 +117,16 @@ export class GroqProvider implements LLMProvider {
       throw new Error(`Groq HTTP ${res.status}`);
     }
     const body = (await res.json()) as {
-      choices?: Array<{ message?: { content?: string } }>;
+      choices?: Array<{
+        finish_reason?: string;
+        message?: { content?: string };
+      }>;
     };
-    const text = String(body.choices?.[0]?.message?.content ?? "").trim();
+    const choice = body.choices?.[0];
+    if (choice?.finish_reason === "length") {
+      throw new Error("Groq output truncated at max_tokens.");
+    }
+    const text = String(choice?.message?.content ?? "").trim();
     if (!text) throw new Error("Groq returned empty text.");
     return text;
   }
