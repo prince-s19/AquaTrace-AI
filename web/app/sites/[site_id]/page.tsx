@@ -45,6 +45,12 @@ export default async function SiteDetailPage({
     0.0001,
     ...(latestScored?.attribution ?? []).map((a) => Math.abs(a.contribution)),
   );
+  const cloudyMonths = siteRecords.filter((r) => r.scene_count === 0).map((r) => r.date);
+  const unscoredMonths = siteRecords.filter((r) => r.score === null).map((r) => r.date);
+  const gradeNow = latestScored?.evidence_grade ?? feature.properties.evidence_grade;
+  const reasonNow = latestScored?.evidence_reason ?? feature.properties.evidence_reason;
+  const targetLevelNow = latestScored?.target_level ?? 0;
+  const dischargeSourceNow = latestScored?.discharge_source ?? "GloFAS v4.0";
 
   return (
     <>
@@ -95,17 +101,61 @@ export default async function SiteDetailPage({
             <GradeBadge grade={latestScored?.evidence_grade ?? feature.properties.evidence_grade} />
             <span style={{ fontSize: "0.88rem" }}>Level {latestScored?.target_level ?? 0} proxy</span>
           </div>
-          <div style={{ fontSize: "0.84rem", color: "var(--ink-secondary)", marginTop: "0.35rem" }}>
+          <div style={{ fontSize: "0.84rem", color: "var(--md-sys-color-on-surface-variant)", marginTop: "0.35rem" }}>
             {latestScored?.evidence_reason ?? feature.properties.evidence_reason}
           </div>
         </div>
       </div>
 
+      <section
+        className="notice-box notice-box-warn"
+        aria-labelledby="site-limits-heading"
+        style={{ marginBottom: "1rem", borderRadius: "var(--radius-card)", padding: "20px 24px" }}
+      >
+        <h2 id="site-limits-heading" style={{ marginTop: 0, fontSize: "1.2rem" }}>
+          What this site record cannot show
+        </h2>
+        <ul style={{ marginBottom: 0, paddingLeft: "1.2rem" }}>
+          <li>
+            <strong>No particle detection or safety label:</strong> Sentinel-2 optical imagery does
+            not detect microplastic particles, and this screening band is never beach, seafood, or
+            regulatory safety advice.
+          </li>
+          <li>
+            <strong>Calibration level:</strong> Currently <strong>Level {targetLevelNow} proxy</strong>{" "}
+            {targetLevelNow === 0
+              ? "(0 verified in-situ field samples available for this site yet)."
+              : "(calibrated against recorded field data)."}
+          </li>
+          {gradeNow !== "A" && (
+            <li>
+              <strong>Evidence grade {gradeNow} limit:</strong> {reasonNow}
+            </li>
+          )}
+          <li>
+            <strong>River discharge source:</strong> Uses {dischargeSourceNow} reanalysis rather
+            than a local in-situ river gauge (<span className="mono">no_gauge_access</span>).
+          </li>
+          {cloudyMonths.length > 0 && (
+            <li>
+              <strong>Cloud-masked months:</strong> {cloudyMonths.length} of {siteRecords.length}{" "}
+              months had zero clear Sentinel-2 scenes ({cloudyMonths.join(", ")}).
+            </li>
+          )}
+          {unscoredMonths.length > 0 && (
+            <li>
+              <strong>Unscored boundary months:</strong> {unscoredMonths.join(", ")} are left blank
+              because 1- and 2-month lag inputs precede the study window.
+            </li>
+          )}
+        </ul>
+      </section>
+
       <section className="panel" aria-labelledby="history-heading">
         <h2 id="history-heading" style={{ marginTop: 0 }}>
           2025 monthly history
         </h2>
-        <p style={{ fontSize: "0.92rem", color: "var(--ink-secondary)" }}>
+        <p style={{ fontSize: "0.92rem", color: "var(--md-sys-color-on-surface-variant)" }}>
           Relative proxy scale (<span className="mono">{latestScored?.score_scale}</span>). Gaps are
           left empty rather than filled with zeros.
         </p>

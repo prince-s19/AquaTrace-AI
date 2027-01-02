@@ -84,6 +84,10 @@ test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
   }) => {
     await page.goto("/sites/hooghly_mouth/");
     await expect(page.getByRole("heading", { level: 1, name: "Hooghly" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 2, name: "What this site record cannot show" }),
+    ).toBeVisible();
+    await expect(page.getByText(/no_gauge_access/i)).toBeVisible();
     await expect(page.getByText(/not causal proof of pollution/i)).toBeVisible();
     const rows = page.locator("table").first().locator("tbody tr");
     await expect(rows).toHaveCount(12);
@@ -104,6 +108,17 @@ test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
     expect(resCsv.ok()).toBeTruthy();
     const csvLines = (await resCsv.text()).trim().split("\n");
     expect(csvLines).toHaveLength(289);
+
+    const manifestRes = await request.get("/manifest.webmanifest");
+    expect(manifestRes.ok()).toBeTruthy();
+    const manifest = await manifestRes.json();
+    expect(manifest.start_url).toBe("/map/");
+
+    const iconRes = await request.get("/icon.svg");
+    expect(iconRes.ok()).toBeTruthy();
+
+    const swRes = await request.get("/sw.js");
+    expect(swRes.ok()).toBeTruthy();
   });
 
   test("B16a scenario page shows honest offline notice when service URL is unconfigured", async ({

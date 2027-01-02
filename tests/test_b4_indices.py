@@ -7,7 +7,6 @@ import math
 from pathlib import Path
 import sys
 
-import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:

@@ -14,7 +14,6 @@ from dataclasses import dataclass
 import hashlib
 import os
 import re
-from typing import Any
 
 EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
 FORBIDDEN_ALERT_PHRASES = (

@@ -335,8 +335,8 @@ class KnowledgeRetriever:
         passages = [
             f"Release {release_version} covers 24 coastal sites across 2025-01 to 2025-12 "
             f"(288 rows: 240 scored, 48 unscored boundary lag rows, 46 cloud-obscured composites).",
-            f"Evidence grades: A=0 (no in-situ field samples yet), B=272 (satellite and GloFAS only), "
-            f"C=16 (downgraded for extrapolation, >50% cloud loss, or >15 km ungauged GloFAS distance).",
+            "Evidence grades: A=0 (no in-situ field samples yet), B=272 (satellite and GloFAS only), "
+            "C=16 (downgraded for extrapolation, >50% cloud loss, or >15 km ungauged GloFAS distance).",
             f"Spatial block CV (n=194): Ridge RMSE {metrics.get('spatial_cv_ridge', {}).get('rmse')}, "
             f"Random Forest RMSE {metrics.get('spatial_cv_random_forest', {}).get('rmse')}, "
             f"Climatology RMSE {metrics.get('spatial_cv_climatology', {}).get('rmse')}, "

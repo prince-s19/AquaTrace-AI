@@ -12,6 +12,7 @@ import "./globals.css";
 import { AppShell } from "@/components/AppShell";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { M3Registry } from "@/components/m3/M3Registry";
+import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { isDatasetStale } from "@/lib/format";
 import {
@@ -25,6 +26,14 @@ export const metadata: Metadata = {
   title: "AquaTrace AI — Coastal risk map",
   description:
     "Material Design 3 interface presenting relative coastal proxy screening scores across 24 Bay of Bengal sites with uncertainty intervals and evidence grades.",
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: "/icon.svg",
+  },
+};
+
+export const viewport = {
+  themeColor: "#0a0a0a",
 };
 
 export default function RootLayout({
@@ -47,6 +56,7 @@ export default function RootLayout({
         <ThemeProvider>
           <LanguageProvider>
             <M3Registry />
+            <ServiceWorkerRegister />
             <AppShell
               hasRelease={hasRelease}
               freshnessLabel={results.data_freshness_label}

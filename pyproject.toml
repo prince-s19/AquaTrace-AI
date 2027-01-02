@@ -19,3 +19,8 @@ download = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+
+[tool.ruff.lint]
+# Focused bug/dead-code lint gate (DEC-057); MIT licence (ruff 0.17.8).
+select = ["E", "F", "W"]
+ignore = ["E501", "E402"]

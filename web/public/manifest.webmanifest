@@ -1,0 +1,19 @@
+{
+  "name": "AquaTrace AI — Coastal risk map",
+  "short_name": "AquaTrace AI",
+  "description": "Reproducible coastal screening across 24 Bay of Bengal and Gulf of Mannar sites with 90% uncertainty intervals and evidence grades. Sentinel-2 does not detect microplastic particles.",
+  "start_url": "/map/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffedd5",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
