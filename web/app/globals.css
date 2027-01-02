@@ -1430,10 +1430,18 @@ tbody tr:hover {
 .beacon-action-link:focus-visible,
 .beacon-meta-toggle:focus-visible,
 .beacon-copy-btn:focus-visible,
-.beacon-send-btn:focus-visible,
-.beacon-input:focus-visible {
+.beacon-send-btn:focus-visible {
   outline: 3px solid #ff6b6b;
   outline-offset: 2px;
+}
+
+.beacon-input:focus-visible {
+  outline: none;
+}
+
+.beacon-input-wrap:focus-within {
+  outline: 3px solid #ff6b6b;
+  outline-offset: 1px;
 }
 
 .beacon-launcher-dot {
