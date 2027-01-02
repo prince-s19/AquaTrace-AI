@@ -37,6 +37,10 @@ test.describe("B12 Coastal risk map E2E & WCAG 2.1 AA", () => {
     await page.getByRole("link", { name: "Get Started" }).first().click();
     await expect(page).toHaveURL(/\/map\/$/);
     await expect(page.getByRole("heading", { level: 1, name: "Coastal risk map" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Prince & Team" })).toHaveCount(0);
+
+    await page.goto("/about/");
+    await expect(page.getByRole("link", { name: "Prince & Team" })).toBeVisible();
   });
 
   test("map page shows 24 sites, OSM attribution, freshness badge, slider, filters & default-off surface", async ({
