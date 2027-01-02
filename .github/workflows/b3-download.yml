@@ -12,13 +12,14 @@ on:
           - dry-run
           - download
       scope:
-        description: "Which sources to run (stac finishes fast; reanalysis runs ERA5+GloFAS)"
+        description: "Which sources to run (stac/ewds bypass CDS queue; reanalysis runs ERA5+GloFAS)"
         required: true
         type: choice
         default: all
         options:
           - all
           - stac
+          - ewds
           - reanalysis
       year:
         description: "Single calendar year override (keeps EWDS/CDS jobs fast & timeout-free; default uses config/study.json)"

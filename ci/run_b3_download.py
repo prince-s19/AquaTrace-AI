@@ -37,9 +37,9 @@ def main(argv: list[str] | None = None) -> int:
     group.add_argument("--download", action="store_true", help="Execute real downloads (requires H3 secrets)")
     parser.add_argument(
         "--scope",
-        choices=("all", "reanalysis", "stac"),
+        choices=("all", "reanalysis", "ewds", "stac"),
         default="all",
-        help="Optional filter: all providers, reanalysis only (ERA5+GloFAS), or stac only (Sentinel-2+gauges)",
+        help="Optional filter: all providers, reanalysis (ERA5+GloFAS), ewds (GloFAS only, bypasses CDS queue), or stac (Sentinel-2+gauges)",
     )
     parser.add_argument(
         "--year",
@@ -92,6 +92,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     if args.scope == "reanalysis":
         plan = [r for r in plan if r.provider in ("cds_era5", "ewds_glofas")]
+    elif args.scope == "ewds":
+        plan = [r for r in plan if r.provider == "ewds_glofas"]
     elif args.scope == "stac":
         plan = [r for r in plan if r.provider in ("cdse_stac", "river_gauge")]
 

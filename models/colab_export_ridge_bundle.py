@@ -17,6 +17,7 @@ Purpose:
 from __future__ import annotations
 
 import argparse
+import calendar
 import hashlib
 import json
 import platform
@@ -115,10 +116,18 @@ def export_ridge_bundle(
     runtime_id = assert_colab_runtime(confirm_colab=confirm_colab)
 
     import numpy as np
+    import pandas as pd
     import sklearn
     from sklearn.linear_model import Ridge
     from sklearn.pipeline import Pipeline
     from sklearn.preprocessing import StandardScaler
+
+    try:
+        import xgboost as xgb
+
+        xgboost_version = str(xgb.__version__)
+    except ImportError:
+        xgboost_version = "not_used_ridge_only"
 
     model_cfg = json.loads((REPO_ROOT / "models" / "config.json").read_text(encoding="utf-8"))["constants"]
     pred_cfg = json.loads((REPO_ROOT / "config" / "predictors.json").read_text(encoding="utf-8"))["constants"]
@@ -140,8 +149,10 @@ def export_ridge_bundle(
 
     merged_rows = stitch_cross_year_lags(merged_raw)
     months = sorted({str(r["month"]) for r in merged_rows})
+    last_y, last_m = (int(p) for p in months[-1].split("-"))
+    last_day = calendar.monthrange(last_y, last_m)[1]
     start_date = f"{months[0]}-01"
-    end_date = f"{months[-1]}-28"
+    end_date = f"{last_y:04d}-{last_m:02d}-{last_day:02d}"
 
     audit = run_leakage_audit(
         rows=merged_rows,
@@ -305,7 +316,9 @@ def export_ridge_bundle(
         "library_versions": {
             "python": platform.python_version(),
             "numpy": np.__version__,
+            "pandas": pd.__version__,
             "scikit-learn": sklearn.__version__,
+            "xgboost": xgboost_version,
         },
         "metrics": {
             "spatial_cv_ridge": spatial_metrics,
