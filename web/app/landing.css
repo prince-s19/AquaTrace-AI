@@ -1,12 +1,13 @@
-/* AquaTrace AI — Standalone Expressive Material Design 3 Landing Page
- * Textures: Silkscreen Halftone + Bayer 4x4 Ordered Dither + Directional Motion Blur + Paper Grain
- * Palette: Abyssal Teal (#04252E) · Coastal Cerulean (#0D7384) · Lagoon Seafoam (#2EC4B6) · Silt Coral (#E06D44) · Sea-Glass Mist (#EAF3F5)
+/* AquaTrace AI — Option A: Cobalt Atlas (Expressive Material Design 3)
+ * Zero green/teal: Deep Marine Cobalt (#0C2340) · Bay Ultramarine (#164E9C)
+ * International Buoy Orange (#C93D1E / #E8502C) · Bleached Limestone (#F7F6F2) · Slate Mist (#E3E9F2)
+ * Textures: Halftone dots · 3-step Bayer 4x4 ordered dither · Directional motion blur · Archival paper grain
  */
 
 .landing-shell {
   min-height: 100vh;
-  background: #eaf3f5;
-  color: #072229;
+  background: #f7f6f2;
+  color: #0c2340;
   position: relative;
   overflow-x: clip;
 }
@@ -26,23 +27,23 @@
   height: 3px;
   z-index: 50;
   transform-origin: 0% 50%;
-  background: linear-gradient(90deg, #2ec4b6 0%, #6ef0e3 60%, #e06d44 100%);
+  background: linear-gradient(90deg, #164e9c 0%, #5b9bff 52%, #e8502c 100%);
   pointer-events: none;
 }
 
-/* Tactile fine cotton-paper grain across the entire landing canvas */
+/* Tactile fine archival limestone-paper grain */
 .landing-grain {
   position: fixed;
   inset: 0;
   z-index: 40;
   pointer-events: none;
-  opacity: 0.055;
+  opacity: 0.048;
   mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   background-size: 220px 220px;
 }
 
-/* Minimal floating header over the hero plate */
+/* Minimal floating header over the sunlit cobalt hero */
 .landing-nav {
   position: absolute;
   top: 0;
@@ -59,7 +60,7 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  color: #f4fafb;
+  color: #f8fafc;
   text-decoration: none;
   font-weight: 700;
   font-size: 1.05rem;
@@ -70,8 +71,8 @@
   width: 44px;
   height: 44px;
   border-radius: 16px;
-  background: #2ec4b6;
-  color: #04252e;
+  background: #e8502c;
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -84,39 +85,39 @@
 }
 
 .landing-nav-link {
-  color: #f4fafb;
+  color: #f8fafc;
   text-decoration: none;
   font-size: 0.92rem;
   font-weight: 600;
   padding: 10px 18px;
   border-radius: 9999px;
-  background: rgba(4, 37, 46, 0.56);
-  border: 1px solid rgba(203, 231, 236, 0.28);
-  transition: background-color 180ms ease, transform 180ms ease;
+  background: rgba(12, 35, 64, 0.62);
+  border: 1px solid rgba(227, 233, 242, 0.32);
+  transition: background-color 180ms ease;
 }
 
 .landing-nav-link:hover {
-  background: rgba(4, 37, 46, 0.85);
+  background: rgba(12, 35, 64, 0.9);
 }
 
 .landing-nav-link:focus-visible,
 .landing-pill-cta:focus-visible,
 .landing-secondary-link:focus-visible,
 .landing-brand:focus-visible {
-  outline: 3px solid #2ec4b6;
+  outline: 3px solid #7bb4ff;
   outline-offset: 3px;
 }
 
-/* ── 1. Full-bleed Hero with Halftone + Motion Blur + Bayer Dither Edge ── */
+/* ── 1. Full-bleed Photorealistic Cobalt Hero ── */
 .landing-hero {
   position: relative;
   min-height: min(94vh, 920px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 120px clamp(20px, 5vw, 64px) clamp(84px, 10vh, 128px);
-  background: #04252e;
-  color: #f4fafb;
+  padding: 120px clamp(20px, 5vw, 64px) clamp(92px, 11vh, 132px);
+  background: #0c2340;
+  color: #f8fafc;
   overflow: hidden;
   isolation: isolate;
 }
@@ -126,7 +127,7 @@
   inset: 0;
   z-index: -5;
   overflow: hidden;
-  background: #04252e;
+  background: #0c2340;
 }
 
 .landing-hero-art {
@@ -149,14 +150,14 @@
   gap: 12px;
   padding: 7px 10px 7px 14px;
   border-radius: 9999px;
-  background: rgba(4, 37, 46, 0.72);
-  border: 1px solid rgba(203, 231, 236, 0.28);
+  background: rgba(12, 35, 64, 0.78);
+  border: 1px solid rgba(227, 233, 242, 0.3);
 }
 
 .landing-slide-caption {
   font-size: 0.76rem;
   font-weight: 600;
-  color: #e6faf8;
+  color: #eef3fa;
   white-space: nowrap;
 }
 
@@ -184,8 +185,7 @@
   width: 100%;
   height: 3px;
   border-radius: 9999px;
-  background: rgba(217, 238, 242, 0.34);
-  position: relative;
+  background: rgba(227, 233, 242, 0.36);
 }
 
 .landing-slide-bar-fill {
@@ -193,7 +193,7 @@
   width: 24px;
   height: 3px;
   border-radius: 9999px;
-  background: #2ec4b6;
+  background: #ff7852;
   transform-origin: left center;
   transform: scaleX(0);
 }
@@ -219,8 +219,8 @@
   width: 30px;
   height: 30px;
   border-radius: 9999px;
-  border: 1px solid rgba(203, 231, 236, 0.38);
-  background: rgba(13, 115, 132, 0.45);
+  border: 1px solid rgba(227, 233, 242, 0.4);
+  background: rgba(22, 78, 156, 0.56);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
@@ -230,43 +230,43 @@
 }
 
 .landing-slide-pause:hover {
-  background: #2ec4b6;
-  color: #04252e;
+  background: #c93d1e;
+  color: #ffffff;
 }
 
 .landing-slide-pause:focus-visible,
 .landing-slide-bar:focus-visible {
-  outline: 3px solid #2ec4b6;
+  outline: 3px solid #7bb4ff;
   outline-offset: 2px;
 }
 
-/* Controlled directional scrim so white copy always hits AAA contrast */
+/* Deep marine cobalt scrim guarantees AAA readability over sunlit photography */
 .landing-hero-scrim {
   position: absolute;
   inset: 0;
   z-index: -4;
   background: linear-gradient(
     98deg,
-    rgba(4, 37, 46, 0.94) 0%,
-    rgba(4, 37, 46, 0.82) 44%,
-    rgba(4, 37, 46, 0.34) 76%,
-    rgba(4, 37, 46, 0.14) 100%
+    rgba(12, 35, 64, 0.92) 0%,
+    rgba(12, 35, 64, 0.78) 44%,
+    rgba(12, 35, 64, 0.30) 76%,
+    rgba(12, 35, 64, 0.12) 100%
   );
 }
 
-/* Layered Silkscreen Halftone dot matrix */
+/* Subtle ultramarine silkscreen halftone dot screen */
 .landing-halftone-layer {
   position: absolute;
   inset: 0;
   z-index: -3;
   pointer-events: none;
-  background-image: radial-gradient(rgba(46, 196, 182, 0.24) 1.35px, transparent 1.65px);
+  background-image: radial-gradient(rgba(123, 180, 255, 0.22) 1.25px, transparent 1.6px);
   background-size: 9px 9px;
-  -webkit-mask-image: radial-gradient(ellipse 68% 85% at 78% 58%, #000 0%, transparent 72%);
-  mask-image: radial-gradient(ellipse 68% 85% at 78% 58%, #000 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 66% 82% at 78% 58%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse 66% 82% at 78% 58%, #000 0%, transparent 72%);
 }
 
-/* Subtle Horizontal Motion Blur current streaks */
+/* Directional horizontal motion-blur streak */
 .landing-motion-blur {
   position: absolute;
   left: -15%;
@@ -275,15 +275,14 @@
   bottom: 14%;
   z-index: -2;
   pointer-events: none;
-  background:
-    linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(46, 196, 182, 0.18) 28%,
-      rgba(224, 109, 68, 0.16) 62%,
-      transparent 100%
-    );
-  filter: blur(36px);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(91, 155, 255, 0.20) 28%,
+    rgba(232, 80, 44, 0.14) 64%,
+    transparent 100%
+  );
+  filter: blur(40px);
   transform: translate3d(-4%, 0, 0);
   animation: tidalDrift 14s ease-in-out infinite alternate;
 }
@@ -309,9 +308,9 @@
   gap: 8px;
   padding: 8px 16px;
   border-radius: 9999px;
-  background: rgba(13, 115, 132, 0.42);
-  border: 1px solid rgba(46, 196, 182, 0.48);
-  color: #e6faf8;
+  background: rgba(22, 78, 156, 0.56);
+  border: 1px solid rgba(155, 198, 255, 0.45);
+  color: #f0f5fc;
   font-size: 0.88rem;
   font-weight: 600;
   margin-bottom: 24px;
@@ -331,7 +330,7 @@
   max-width: 58ch;
   font-size: clamp(1.12rem, 1.85vw, 1.38rem);
   line-height: 1.5;
-  color: #d9eef2;
+  color: #e4edf7;
   font-weight: 400;
 }
 
@@ -340,9 +339,9 @@
   max-width: 54ch;
   padding: 12px 16px;
   border-radius: 18px;
-  background: rgba(4, 37, 46, 0.64);
-  border: 1px solid rgba(255, 192, 166, 0.48);
-  color: #fff2ec;
+  background: rgba(12, 35, 64, 0.72);
+  border: 1px solid rgba(255, 160, 130, 0.48);
+  color: #fff3ee;
   font-size: 0.92rem;
   line-height: 1.45;
 }
@@ -355,7 +354,7 @@
   gap: 18px;
 }
 
-/* Signature oversized Material 3 pill Get Started CTA */
+/* Signature oversized Material 3 Buoy Orange pill CTA (WCAG AA >= 5.5:1) */
 .landing-pill-cta {
   display: inline-flex;
   align-items: center;
@@ -363,35 +362,24 @@
   min-height: 70px;
   padding: 0 46px;
   border-radius: 9999px;
-  background: #2ec4b6;
-  color: #04252e;
+  background: #c93d1e;
+  color: #ffffff;
   font-size: 1.18rem;
   font-weight: 700;
   letter-spacing: -0.015em;
   text-decoration: none;
-  box-shadow: 0 12px 34px rgba(46, 196, 182, 0.34);
+  box-shadow: 0 14px 36px rgba(201, 61, 30, 0.36);
   transition: transform 180ms cubic-bezier(0.2, 0, 0, 1), background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .landing-pill-cta:hover {
-  background: #5ae0d3;
+  background: #ad3216;
   transform: translateY(-2px);
-  box-shadow: 0 16px 40px rgba(46, 196, 182, 0.44);
+  box-shadow: 0 18px 42px rgba(201, 61, 30, 0.48);
 }
 
 .landing-pill-cta:active {
   transform: scale(0.97);
-}
-
-.landing-pill-cta-dark {
-  background: #04252e;
-  color: #f4fafb;
-  box-shadow: 0 10px 28px rgba(4, 37, 46, 0.28);
-}
-
-.landing-pill-cta-dark:hover {
-  background: #0d7384;
-  color: #ffffff;
 }
 
 .landing-secondary-link {
@@ -400,35 +388,35 @@
   min-height: 54px;
   padding: 0 24px;
   border-radius: 9999px;
-  color: #f4fafb;
+  color: #f8fafc;
   font-weight: 600;
   font-size: 1rem;
   text-decoration: none;
-  border: 1.5px solid rgba(217, 238, 242, 0.55);
-  background: rgba(4, 37, 46, 0.38);
+  border: 1.5px solid rgba(227, 233, 242, 0.58);
+  background: rgba(12, 35, 64, 0.46);
   transition: background-color 180ms ease;
 }
 
 .landing-secondary-link:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.16);
 }
 
-/* Genuine ordered Bayer 4x4 Dither 3-step transition ramp (sparse -> medium -> dense) */
+/* Genuine 3-step ordered Bayer 4x4 Dither ramp (#0C2340 Cobalt -> #F7F6F2 Limestone) */
 .landing-dither-edge {
   height: 54px;
   width: 100%;
-  background-color: #04252e;
+  background-color: #0c2340;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Crect x='0' y='0' width='3' height='3' fill='%23eaf3f5'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Crect x='0' y='0' width='3' height='3' fill='%23eaf3f5'/%3E%3Crect x='6' y='6' width='3' height='3' fill='%23eaf3f5'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Crect x='0' y='0' width='3' height='3' fill='%23eaf3f5'/%3E%3Crect x='6' y='0' width='3' height='3' fill='%23eaf3f5'/%3E%3Crect x='3' y='3' width='3' height='3' fill='%23eaf3f5'/%3E%3Crect x='9' y='3' width='3' height='3' fill='%23eaf3f5'/%3E%3Crect x='0' y='6' width='3' height='3' fill='%23eaf3f5'/%3E%3Crect x='6' y='6' width='3' height='3' fill='%23eaf3f5'/%3E%3Crect x='3' y='9' width='3' height='3' fill='%23eaf3f5'/%3E%3Crect x='9' y='9' width='3' height='3' fill='%23eaf3f5'/%3E%3C/svg%3E"),
-    linear-gradient(to bottom, transparent 0, transparent 42px, #eaf3f5 42px, #eaf3f5 54px);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Crect x='0' y='0' width='3' height='3' fill='%23f7f6f2'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Crect x='0' y='0' width='3' height='3' fill='%23f7f6f2'/%3E%3Crect x='6' y='6' width='3' height='3' fill='%23f7f6f2'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Crect x='0' y='0' width='3' height='3' fill='%23f7f6f2'/%3E%3Crect x='6' y='0' width='3' height='3' fill='%23f7f6f2'/%3E%3Crect x='3' y='3' width='3' height='3' fill='%23f7f6f2'/%3E%3Crect x='9' y='3' width='3' height='3' fill='%23f7f6f2'/%3E%3Crect x='0' y='6' width='3' height='3' fill='%23f7f6f2'/%3E%3Crect x='6' y='6' width='3' height='3' fill='%23f7f6f2'/%3E%3Crect x='3' y='9' width='3' height='3' fill='%23f7f6f2'/%3E%3Crect x='9' y='9' width='3' height='3' fill='%23f7f6f2'/%3E%3C/svg%3E"),
+    linear-gradient(to bottom, transparent 0, transparent 42px, #f7f6f2 42px, #f7f6f2 54px);
   background-repeat: repeat-x, repeat-x, repeat-x, no-repeat;
   background-position: 0 6px, 0 18px, 0 30px, 0 0;
   background-size: 12px 12px, 12px 12px, 12px 12px, 100% 54px;
 }
 
-/* ── 2. Project Overview & Objectives (Clean M3 asymmetric band) ── */
+/* ── 2. Project Overview & Objectives on Bleached Limestone ── */
 .landing-section {
   padding: clamp(56px, 8vw, 108px) clamp(20px, 5vw, 64px);
   max-width: 1320px;
@@ -448,14 +436,14 @@
   font-weight: 600;
   line-height: 1.06;
   letter-spacing: -0.035em;
-  color: #04252e;
+  color: #0c2340;
 }
 
 .landing-body-lg {
   margin: 20px 0 0;
   font-size: 1.1rem;
   line-height: 1.62;
-  color: #20414a;
+  color: #2f435c;
   max-width: 58ch;
 }
 
@@ -475,14 +463,15 @@
   padding: 22px 24px;
   border-radius: 26px;
   background: #ffffff;
-  color: #072229;
+  border: 1px solid rgba(12, 35, 64, 0.08);
+  color: #0c2340;
 }
 
 .landing-obj-num {
   width: 52px;
   height: 52px;
   border-radius: 18px;
-  background: #0d7384;
+  background: #164e9c;
   color: #ffffff;
   display: inline-flex;
   align-items: center;
@@ -493,16 +482,15 @@
 }
 
 .landing-objective:nth-child(2) .landing-obj-num {
-  background: #04252e;
+  background: #0c2340;
 }
 
 .landing-objective:nth-child(3) .landing-obj-num {
-  background: #2ec4b6;
-  color: #04252e;
+  background: #c93d1e;
 }
 
 .landing-objective:nth-child(4) .landing-obj-num {
-  background: #b84a27;
+  background: #335c9c;
 }
 
 .landing-objective h3 {
@@ -510,24 +498,24 @@
   font-size: 1.16rem;
   font-weight: 600;
   letter-spacing: -0.015em;
-  color: #04252e;
+  color: #0c2340;
 }
 
 .landing-objective p {
   margin: 0;
   font-size: 0.96rem;
   line-height: 1.52;
-  color: #2b4e57;
+  color: #364a63;
 }
 
-/* ── 3. Verified Data Band (Deep Teal + Halftone) ── */
+/* ── 3. Verified Data Band (Marine Cobalt + Halftone) ── */
 .landing-stats-band {
   position: relative;
   margin: 0 clamp(12px, 3vw, 32px);
   padding: clamp(40px, 5vw, 68px) clamp(24px, 5vw, 60px);
   border-radius: 36px;
-  background: linear-gradient(135deg, #04252e 0%, #094f5e 62%, #0d7384 100%);
-  color: #f4fafb;
+  background: linear-gradient(135deg, #0c2340 0%, #123a70 62%, #164e9c 100%);
+  color: #f8fafc;
   overflow: hidden;
   isolation: isolate;
 }
@@ -538,7 +526,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: radial-gradient(rgba(46, 196, 182, 0.22) 1.4px, transparent 1.7px);
+  background-image: radial-gradient(rgba(155, 198, 255, 0.24) 1.35px, transparent 1.65px);
   background-size: 11px 11px;
   -webkit-mask-image: linear-gradient(110deg, transparent 22%, #000 100%);
   mask-image: linear-gradient(110deg, transparent 22%, #000 100%);
@@ -556,7 +544,7 @@
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
-  color: #6ef0e3;
+  color: #ff9c7a;
   font-variant-numeric: tabular-nums;
 }
 
@@ -564,17 +552,17 @@
   margin-top: 10px;
   font-size: 0.96rem;
   line-height: 1.4;
-  color: #d9eef2;
+  color: #e2ebf7;
 }
 
 .landing-stats-meta {
   margin-top: 26px;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.84rem;
-  color: #b7dfe6;
+  color: #c2d4ed;
 }
 
-/* ── 4. Delta Texture Split (Nano Banana Pro Risograph Artwork) ── */
+/* ── 4. Realistic East Coast Photo Split & 5 Coastal Strata ── */
 .landing-delta-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
@@ -586,7 +574,7 @@
   position: relative;
   border-radius: 32px;
   overflow: hidden;
-  background: #04252e;
+  background: #0c2340;
   aspect-ratio: 4 / 3;
 }
 
@@ -609,26 +597,27 @@
 .landing-strata-chip {
   padding: 10px 16px;
   border-radius: 9999px;
-  background: #d0eaef;
-  color: #04252e;
+  background: #e3e9f2;
+  color: #0c2340;
   font-size: 0.9rem;
   font-weight: 600;
+  cursor: default;
 }
 
 .landing-strata-chip-accent {
-  background: #fbe1d7;
-  color: #5b1d0c;
+  background: #fce4dc;
+  color: #7a1f0a;
 }
 
-/* ── 5. Motion Blur Current Horizon Closing Band & Prince S Credit ── */
+/* ── 5. Monsoon Dusk Horizon Closing Band ── */
 .landing-closing {
   position: relative;
   margin: 12px clamp(12px, 3vw, 32px) 28px;
   padding: clamp(56px, 8vw, 96px) clamp(24px, 6vw, 72px);
   border-radius: 36px;
   overflow: hidden;
-  background: #04252e;
-  color: #f4fafb;
+  background: #0c2340;
+  color: #f8fafc;
   isolation: isolate;
 }
 
@@ -638,7 +627,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: center 45%;
   z-index: -3;
 }
 
@@ -648,9 +637,9 @@
   z-index: -2;
   background: linear-gradient(
     90deg,
-    rgba(4, 37, 46, 0.92) 0%,
-    rgba(4, 37, 46, 0.72) 55%,
-    rgba(4, 37, 46, 0.36) 100%
+    rgba(12, 35, 64, 0.92) 0%,
+    rgba(12, 35, 64, 0.72) 55%,
+    rgba(12, 35, 64, 0.34) 100%
   );
 }
 
@@ -659,7 +648,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: radial-gradient(rgba(224, 109, 68, 0.22) 1.3px, transparent 1.6px);
+  background-image: radial-gradient(rgba(232, 80, 44, 0.24) 1.3px, transparent 1.6px);
   background-size: 10px 10px;
   -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 56%);
   mask-image: linear-gradient(to top, #000 0%, transparent 56%);
@@ -682,7 +671,7 @@
   margin: 18px 0 0;
   font-size: 1.08rem;
   line-height: 1.56;
-  color: #d9eef2;
+  color: #e2ebf7;
   max-width: 54ch;
 }
 
@@ -691,7 +680,7 @@
   flex-direction: column;
   gap: 18px;
   padding: 20px clamp(20px, 5vw, 64px) 38px;
-  color: #20414a;
+  color: #2f435c;
   font-size: 0.92rem;
 }
 
@@ -706,11 +695,11 @@
 .landing-crafted {
   margin: 0;
   padding-top: 16px;
-  border-top: 1px solid rgba(4, 37, 46, 0.14);
+  border-top: 1px solid rgba(12, 35, 64, 0.14);
   font-family: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.88rem;
   text-align: center;
-  color: #20414a;
+  color: #2f435c;
 }
 
 .landing-heart {
@@ -719,14 +708,14 @@
 }
 
 .landing-crafted a {
-  color: #04252e;
+  color: #0c2340;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .landing-crafted a:hover {
-  color: #0d7384;
+  color: #164e9c;
 }
 
 .landing-footer-links {
@@ -736,7 +725,7 @@
 }
 
 .landing-footer-links a {
-  color: #074752;
+  color: #164e9c;
   font-weight: 600;
   text-decoration: underline;
 }

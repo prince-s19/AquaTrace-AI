@@ -18,31 +18,31 @@ const SLIDE_DURATION_MS = 6500;
 
 const HERO_SLIDES = [
   {
-    src: "/images/landing-hero-ocean.jpg",
-    alt: "Editorial hydrographic halftone illustration of river delta sediment plumes meeting the Bay of Bengal",
-    label: "Delta plume study",
+    src: "/images/cobalt-aerial-waves.jpg",
+    alt: "Aerial photograph of deep marine cobalt open-ocean swells and white breaking sea foam",
+    label: "Aerial ocean swell",
     pos: "68% center",
     panX: "-2%",
   },
   {
-    src: "/images/landing-hero-shelf.jpg",
-    alt: "Editorial high-altitude illustration of a tropical barrier lagoon and shallow turquoise coastal shelf",
-    label: "Barrier lagoon shelf",
-    pos: "72% center",
+    src: "/images/cobalt-eastcoast-shore.jpg",
+    alt: "Golden-hour shoreline photograph of gentle white surf washing over dark wet sand",
+    label: "East coast shoreline",
+    pos: "62% center",
     panX: "2%",
   },
   {
-    src: "/images/landing-delta-dither.jpg",
-    alt: "Editorial risograph halftone illustration of winding mangrove river delta channels",
-    label: "Mangrove channels",
-    pos: "58% center",
+    src: "/images/cobalt-macro-refraction.jpg",
+    alt: "Macro photograph of sunlit deep royal-blue ocean ripples and white refraction light",
+    label: "Surface refraction",
+    pos: "66% center",
     panX: "-1.5%",
   },
   {
-    src: "/images/landing-current-blur.jpg",
-    alt: "Editorial motion-blur illustration of deep ocean surface currents at dusk",
-    label: "Ocean current study",
-    pos: "center 46%",
+    src: "/images/cobalt-monsoon-dusk.jpg",
+    alt: "Wide weather photograph of monsoon clouds over dark indigo sea with an orange dusk horizon",
+    label: "Monsoon horizon",
+    pos: "center 48%",
     panX: "2%",
   },
 ];
@@ -502,13 +502,13 @@ export function LandingPage({ data }: { data: LandingDataProps }) {
           )}
         </motion.section>
 
-        {/* 4. Risograph Delta Art & 5 Coastal Strata */}
+        {/* 4. Realistic East Coast Shoreline & 5 Coastal Strata */}
         <section className="landing-section" aria-labelledby="strata-heading">
           <div className="landing-delta-grid">
             <div ref={deltaRef} className="landing-delta-frame">
               <motion.img
-                src="/images/landing-delta-dither.jpg"
-                alt="Risograph halftone aerial artwork of winding mangrove river delta channels and terracotta sediment eddies"
+                src="/images/cobalt-eastcoast-shore.jpg"
+                alt="Golden-hour documentary photograph of surf washing across dark wet sand along a Bay of Bengal shoreline"
                 style={{ y: deltaImgY, scale: 1.1 }}
               />
             </div>
@@ -549,11 +549,11 @@ export function LandingPage({ data }: { data: LandingDataProps }) {
           </div>
         </section>
 
-        {/* 5. Motion Blur Current Horizon Closing Band */}
+        {/* 5. Monsoon Dusk Horizon Closing Band */}
         <section ref={closingRef} className="landing-closing" aria-labelledby="closing-heading">
           <motion.img
-            src="/images/landing-current-blur.jpg"
-            alt="Minimalist long-exposure ocean surface currents swept with horizontal motion blur under a warm dusk horizon"
+            src="/images/cobalt-monsoon-dusk.jpg"
+            alt="Wide editorial photograph of slate-blue monsoon clouds over a dark indigo sea with a warm orange horizon band"
             className="landing-closing-art"
             style={{ scale: closingScale }}
           />
