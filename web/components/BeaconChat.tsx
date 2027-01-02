@@ -73,6 +73,11 @@ export function BeaconChat({
   const scrollEndRef = useRef<HTMLDivElement | null>(null);
   const speakTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const moodTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastReactRef = useRef<number>(0);
+  const interactIdxRef = useRef<number>(0);
+  const prevPathRef = useRef<string>(pathname);
+  const isSleepyRef = useRef<boolean>(false);
 
   const triggerMotion = useCallback((m: AiBotMotion) => {
     setBotMotion(m);
@@ -89,8 +94,100 @@ export function BeaconChat({
     return () => {
       if (speakTimerRef.current) clearTimeout(speakTimerRef.current);
       if (moodTimerRef.current) clearTimeout(moodTimerRef.current);
+      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
     };
   }, []);
+
+  // Helper: brief playful emotion + motion reaction, throttled so it stays tasteful
+  const reactBriefly = useCallback(
+    (emotion: AiBotEmotion, motionName: AiBotMotion, settleMs = 2600, minGapMs = 950) => {
+      if (busy) return;
+      const now = Date.now();
+      if (now - lastReactRef.current < minGapMs) return;
+      lastReactRef.current = now;
+      isSleepyRef.current = false;
+      setBotEmotion(emotion);
+      triggerMotion(motionName);
+      if (moodTimerRef.current) clearTimeout(moodTimerRef.current);
+      moodTimerRef.current = setTimeout(() => {
+        setBotEmotion("happy");
+      }, settleMs);
+    },
+    [busy, triggerMotion],
+  );
+
+  // React softly when navigating between pages
+  useEffect(() => {
+    if (prevPathRef.current !== pathname) {
+      prevPathRef.current = pathname;
+      reactBriefly("happy", "float", 2400, 400);
+    }
+  }, [pathname, reactBriefly]);
+
+  // Global passive interaction observer: Aqua AI reacts playfully to clicks,
+  // filter/slider changes, scroll bursts, and gets sleepy after 25s idle.
+  useEffect(() => {
+    const CLICK_REACTIONS: Array<[AiBotEmotion, AiBotMotion]> = [
+      ["wink", "bounce"],
+      ["happy", "jump"],
+      ["surprised", "spin"],
+      ["love", "wiggle"],
+      ["happy", "float"],
+    ];
+
+    const resetIdleTimer = () => {
+      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+      if (isSleepyRef.current && !open && !busy) {
+        isSleepyRef.current = false;
+        reactBriefly("surprised", "jump", 1800, 300);
+      }
+      idleTimerRef.current = setTimeout(() => {
+        if (!open && !busy) {
+          isSleepyRef.current = true;
+          setBotEmotion("sleepy");
+        }
+      }, 25_000);
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      resetIdleTimer();
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      // Ignore clicks inside the chat panel or launcher (handled explicitly)
+      if (target.closest(".beacon-root")) return;
+      if (target.closest("button, a, [role='button'], .leaflet-marker-icon")) {
+        const [em, mo] = CLICK_REACTIONS[interactIdxRef.current % CLICK_REACTIONS.length];
+        interactIdxRef.current += 1;
+        reactBriefly(em, mo, 2200, 1100);
+      }
+    };
+
+    const onInputChange = (e: Event) => {
+      resetIdleTimer();
+      const target = e.target as HTMLElement | null;
+      if (!target || target.closest(".beacon-root")) return;
+      if (target.matches("select, input[type='range'], input[type='checkbox']")) {
+        reactBriefly("thinking", "wiggle", 2200, 900);
+      }
+    };
+
+    const onScroll = () => {
+      resetIdleTimer();
+    };
+
+    resetIdleTimer();
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
+    window.addEventListener("change", onInputChange, { passive: true });
+    window.addEventListener("input", onInputChange, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("change", onInputChange);
+      window.removeEventListener("input", onInputChange);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [busy, open, reactBriefly]);
 
   const activeEmotion: AiBotEmotion = busy ? "thinking" : botEmotion;
   const activeActivity: AiBotActivity = busy
@@ -698,7 +795,7 @@ export function BeaconChat({
         )}
       </AnimatePresence>
 
-      {/* Floating Launcher Pill */}
+      {/* Independent Floating Flower Companion + compact name pill underneath */}
       <motion.button
         ref={launcherRef}
         type="button"
@@ -706,14 +803,14 @@ export function BeaconChat({
         aria-expanded={open}
         aria-label={open ? (isTa ? "Aqua AI-ஐ மூடு" : "Close Aqua AI") : isTa ? "Aqua AI உதவியாளரைத் திற" : "Open Aqua AI assistant"}
         onClick={() => setOpen((prev) => !prev)}
-        whileHover={{ y: -2, scale: 1.03 }}
-        whileTap={{ scale: 0.95 }}
+        whileHover={{ y: -3, scale: 1.04 }}
+        whileTap={{ scale: 0.94 }}
         transition={EASE_SPRING}
       >
         <span className="beacon-launcher-avatar" aria-hidden="true">
           <AiBotAvatar
             colors={BOT_COLORS}
-            size={36}
+            size={66}
             shape="flower"
             emotion={open ? "wink" : activeEmotion}
             activity={activeActivity}
@@ -727,7 +824,9 @@ export function BeaconChat({
             style={avatarStyle}
           />
         </span>
-        <span className="beacon-launcher-label">{open ? (isTa ? "மூடு" : "Close") : "Aqua AI"}</span>
+        <span className="beacon-launcher-tag">
+          {open ? (isTa ? "மூடு" : "Close") : "Aqua AI"}
+        </span>
       </motion.button>
     </div>
   );
