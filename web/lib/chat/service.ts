@@ -34,7 +34,7 @@ function buildGroundedPrompt(
     "6. Guide the user clearly when they ask about the current screen, filters, buttons, or site limitations.",
     "7. Do not output raw API keys, URLs you invented, or unverified papers (Kumar 2022, Xu 2021, Ravi 2018).",
     `8. ${langRule}`,
-    "9. Format concisely (2 to 5 short sentences or compact bullet lines). Zero marketing words.",
+    "9. Format cleanly so it is effortless to scan: start with a 1-line Archive/stale notice (if stale), then 1 short summary sentence, then 2 to 4 concise bullet lines (`- **Label:** short fact`). Separate sections with a blank line. Zero walls of text, zero marketing words.",
   ].join("\n");
 
   const retryBlock = retryReason
@@ -54,12 +54,26 @@ function buildGroundedPrompt(
 }
 
 export function buildDeterministicFallback(context: RetrievalContext, locale: ChatLocale): string {
-  const prefix = context.isStale
-    ? locale === "ta"
-      ? `பழைய/காப்பகத் தரவு அறிவிப்பு (${context.latestMonth} முடிந்து ${context.ageDays} நாட்கள்; வெளியீடு ${context.releaseVersion}): `
-      : `Archive/stale data notice (${context.ageDays} days since end of ${context.latestMonth}; release ${context.releaseVersion}): `
-    : "";
-  return (prefix + context.passages.join(" ")).trim();
+  const parts: string[] = [];
+  if (context.isStale) {
+    parts.push(
+      locale === "ta"
+        ? `பழைய/காப்பகத் தரவு அறிவிப்பு (${context.latestMonth} முடிந்து ${context.ageDays} நாட்கள் · வெளியீடு ${context.releaseVersion})`
+        : `Archive/stale data notice (${context.ageDays} days since end of ${context.latestMonth} · release ${context.releaseVersion})`,
+    );
+  }
+
+  for (const passage of context.passages) {
+    const colonIdx = passage.indexOf(": ");
+    if (colonIdx > 0 && colonIdx < 48) {
+      const label = passage.slice(0, colonIdx).trim();
+      const rest = passage.slice(colonIdx + 2).trim();
+      parts.push(`- **${label}:** ${rest}`);
+    } else {
+      parts.push(`- ${passage.trim()}`);
+    }
+  }
+  return parts.join("\n\n").trim();
 }
 
 export async function handleChatQuestion(

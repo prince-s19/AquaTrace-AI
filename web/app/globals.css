@@ -1785,10 +1785,110 @@ tbody tr:hover {
 
 .beacon-msg-bot {
   align-self: flex-start;
+  max-width: 97%;
+  padding: 12px 14px;
   background: var(--md-sys-color-surface-container-low);
   color: var(--md-sys-color-on-surface);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-bottom-left-radius: 6px;
+}
+
+/* Safe Markdown-lite formatting for crisp scannable Aqua AI replies */
+.aqua-md-root {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.aqua-md-p {
+  margin: 0;
+}
+
+.aqua-md-heading {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--md-sys-color-on-surface);
+  margin-top: 2px;
+}
+
+.aqua-md-stale {
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+.aqua-md-list,
+.aqua-md-ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.aqua-md-list li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.aqua-md-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.56em;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #ff6b6b;
+}
+
+.aqua-md-ol {
+  counter-reset: aquaStep;
+}
+
+.aqua-md-ol li {
+  position: relative;
+  padding-left: 22px;
+  counter-increment: aquaStep;
+}
+
+.aqua-md-ol li::before {
+  content: counter(aquaStep);
+  position: absolute;
+  left: 0;
+  top: 0.14em;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: rgba(255, 107, 107, 0.2);
+  color: var(--md-sys-color-primary);
+  font-size: 0.66rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aqua-md-strong {
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+}
+
+.aqua-md-code {
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
 }
 
 .beacon-msg-error {

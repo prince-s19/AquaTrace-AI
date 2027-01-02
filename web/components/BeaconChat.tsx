@@ -11,6 +11,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { FormattedMessage } from "@/components/FormattedMessage";
 import { useLanguage } from "@/components/LanguageProvider";
 import { deriveRouteKey, useScreenContextStore } from "@/components/ScreenContextProvider";
 import { useTheme } from "@/components/ThemeProvider";
@@ -654,7 +655,11 @@ export function BeaconChat({
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.22 }}
                       >
-                        <div className="beacon-msg-text">{msg.text}</div>
+                        {msg.role === "bot" ? (
+                          <FormattedMessage text={msg.text} />
+                        ) : (
+                          <div className="beacon-msg-text">{msg.text}</div>
+                        )}
 
                         {msg.meta?.compareCards && msg.meta.compareCards.length === 2 && (
                           <div className="beacon-compare-grid">
